@@ -1,8 +1,10 @@
 """The seven demo beats. Shared by the CLI (demo.py) and the Flask console."""
 import json
+import os
 import re
 import threading
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Callable
 
 from . import config, db, evals, llm
@@ -39,9 +41,24 @@ class BeatResult:
     cost_usd: float
 
 
+_WIN_PATH = re.compile(r"""[A-Za-z]:[\\/](?:[^\\/\r\n"'<>|]+[\\/])*[^\\/\s"'<>|]*""")
+_UNIX_PATH = re.compile(r"""(?<![\w.])/(?:home|Users|root|tmp|var)/(?:[^/\r\n"'<>|]+/)*[^/\s"'<>|]*""")
+
+
+def _known_prefixes() -> list[str]:
+    vals = {str(Path.home()), os.environ.get("USERPROFILE") or "", str(config.BASE_DIR)}
+    out = set()
+    for v in vals:
+        if v:
+            out.update({v, v.replace("\\", "/"), v.replace("/", "\\")})
+    return sorted(out, key=len, reverse=True)
+
+
 def scrub(text: str) -> str:
-    text = re.sub(r"[A-Za-z]:\\(?:[^\s\\]+\\?)+", "<path>", text)
-    text = re.sub(r"(?<![\w.])/(?:home|Users|root|tmp|var)/[^\s]*", "<path>", text)
+    for v in _known_prefixes():
+        text = re.sub(re.escape(v), "<path>", text, flags=re.IGNORECASE)
+    text = _WIN_PATH.sub("<path>", text)
+    text = _UNIX_PATH.sub("<path>", text)
     text = re.sub(r"req_[A-Za-z0-9]+", "<request-id>", text)
     return re.sub(r"sk-ant-[\w-]+", "<key>", text)
 
@@ -118,8 +135,11 @@ def _start_live_eval(client):
     def work():
         try:
             evals.run_trials(client, 1, out_path=EVAL_LIVE_PATH)
-        except Exception:
-            pass
+        except Exception as e:
+            try:
+                EVAL_LIVE_PATH.write_text(json.dumps({"error": type(e).__name__}), encoding="utf-8")
+            except OSError:
+                pass
     threading.Thread(target=work, daemon=True).start()
 
 
@@ -161,7 +181,9 @@ def _beat7():
     else:
         text = "No recorded results yet — run `python demo.py eval --trials 5`."
     if EVAL_LIVE_PATH.exists():
-        live = evals.format_scorecard(json.loads(EVAL_LIVE_PATH.read_text(encoding="utf-8")))
+        data = json.loads(EVAL_LIVE_PATH.read_text(encoding="utf-8"))
+        live = (f"Live trial failed: {data['error']}" if "error" in data
+                else evals.format_scorecard(data))
     else:
         live = "Live trial still running or not started."
     return f"{text}\n\n### Live trial (k=1)\n\n{live}\n"

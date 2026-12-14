@@ -89,3 +89,31 @@ def test_scrub():
 def test_unknown_beat(tmp_path, tmp_db):
     with pytest.raises(ValueError):
         _run(9, FakeClient(), tmp_path / "test_crm.db")
+
+
+def test_scrub_backslash_path_with_space_in_traceback():
+    s = beats.scrub('File "C:\\Users\\First Last\\proj\\x.py", line 3, in run')
+    assert "Last" not in s and "proj" not in s and "<path>" in s and "line 3" in s
+
+
+def test_scrub_forward_slash_drive_path_with_space():
+    s = beats.scrub("opened C:/Users/First Last/proj/x.py ok")
+    assert "C:" not in s and "Last" not in s
+
+
+def test_scrub_unix_path_with_space_and_home():
+    from pathlib import Path
+    assert "Last" not in beats.scrub("at /Users/First Last/proj/x.py now")
+    assert str(Path.home()) not in beats.scrub(f"home is {Path.home()} here")
+
+
+def test_live_eval_failure_reported(tmp_path, monkeypatch):
+    monkeypatch.setattr(beats.evals, "run_trials", lambda *a, **k: (_ for _ in ()).throw(KeyError("k")))
+    beats._start_live_eval(None)
+    import time
+    for _ in range(50):
+        if beats.EVAL_LIVE_PATH.exists():
+            break
+        time.sleep(0.05)
+    r, _ = _run(7, FakeClient(), tmp_path / "x.db")
+    assert "Live trial failed: KeyError" in r.output_md
