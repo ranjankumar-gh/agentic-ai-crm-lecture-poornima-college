@@ -563,7 +563,7 @@
       <rect class="bx" x="125" y="75" width="140" height="80" rx="6"/><text class="tsm" x="139" y="102">1 Find leads</text><text class="k" x="139" y="126">stale leads</text><text class="k" x="139" y="145">top 3 by value</text>
       <rect class="bx" x="287" y="75" width="140" height="80" rx="6"/><text class="tsm" x="301" y="102">2 Read history</text><text class="k" x="301" y="126">SELECT history</text><text class="k" x="301" y="145">for this lead</text>
       <rect class="bx" x="449" y="75" width="140" height="80" rx="6"/><text class="tsm" x="463" y="102">3 Create task</text><text class="k" x="463" y="126">INSERT task</text><text class="k" x="463" y="145">due 18 Dec</text>
-      <rect class="bx acc" x="611" y="200" width="140" height="70" rx="6"/><text class="tws" x="625" y="228">4 Write email</text><text class="kw" x="625" y="252">no tools</text>
+      <rect class="bx acc" x="611" y="200" width="150" height="70" rx="6"/><text class="tws" x="625" y="228">4 Write email</text><text class="kw" x="625" y="252">no tools here</text>
       <rect class="bx" x="773" y="300" width="140" height="70" rx="6" style="stroke:#b45309"/><text class="tsm" x="787" y="328">5 Approve?</text><text class="k" x="787" y="352">yes / no</text>
       <rect class="bx" x="935" y="75" width="140" height="80" rx="6"/><text class="tsm" x="949" y="102">6 Send</text><text class="k" x="949" y="126">yes: sent</text><text class="k" x="949" y="145">no: not sent</text>
       <path class="ln" d="M265,115 L284,115" marker-end="url(#ah)"/><path class="ln" d="M427,115 L446,115" marker-end="url(#ah)"/>
@@ -573,7 +573,7 @@
       <path class="ln acc" d="M1005,75 L1005,28 L357,28 L357,72" marker-end="url(#ahgr)"/>
       <text class="k" x="560" y="20" style="fill:var(--accent-ink)">repeat steps 2–6 for each of the 3 leads</text>
     </svg>
-      <figcaption>Your code owns the order and the loop. The model fills in one step, writing the email, and never chooses what happens next.</figcaption>
+      <figcaption>Your code owns the order and the loop. Here the model only writes the email. A workflow step can also call a tool: what makes it a workflow is that your code, not the model, picks the next step.</figcaption>
     </figure>
   </section>
 
@@ -639,25 +639,25 @@
   <!-- 18 — Level 5 under the hood -->
   <section class="slide" data-slide="18" data-rung="5">
     <div class="eyebrow">Level 5 · under the hood</div>
-    <h2 class="title">Inside the loop: messages, stop_reason, tools</h2>
+    <h2 class="title">Inside the loop: messages, tool calls, results</h2>
     <figure class="dgfig">
     <svg class="dg big" viewBox="0 0 1100 440" role="img" aria-label="The agent loop in code: messages grow each turn; the loop calls Claude, reads stop_reason, runs the requested guarded tools and repeats until end_turn. Drafted emails wait for a person.">
 
       <rect class="bx soft" x="0" y="8" width="270" height="424" rx="8"/><text class="cap" x="14" y="36">messages[] grows</text>
       <rect class="bx" x="12" y="48" width="246" height="52" rx="5"/><text class="k" x="24" y="68" style="fill:var(--ink-faint)">user</text><text class="k" x="24" y="89" style="fill:var(--ink)">Follow up on 3 stale leads</text><rect class="bx" x="12" y="108" width="246" height="52" rx="5"/><text class="k" x="24" y="128" style="fill:var(--ink-faint)">assistant</text><text class="k" x="24" y="149" style="fill:var(--ink)">tool_use find_stale_leads</text>
       <rect class="bx" x="12" y="168" width="246" height="52" rx="5"/><text class="k" x="24" y="188" style="fill:var(--ink-faint)">user</text><text class="k" x="24" y="209" style="fill:var(--ink)">tool_result [8 leads …]</text><rect class="bx" x="12" y="228" width="246" height="52" rx="5"/><text class="k" x="24" y="248" style="fill:var(--ink-faint)">assistant</text><text class="k" x="24" y="269" style="fill:var(--ink)">tool_use draft_email_…</text>
-      <rect class="bx" x="12" y="288" width="246" height="52" rx="5"/><text class="k" x="24" y="308" style="fill:var(--ink-faint)">user</text><text class="k" x="24" y="329" style="fill:var(--ink)">tool_result approved</text><rect class="bx" x="12" y="348" width="246" height="52" rx="5"/><text class="k" x="24" y="368" style="fill:var(--ink-faint)">assistant</text><text class="k" x="24" y="389" style="fill:var(--ink)">end_turn: final answer</text>
+      <rect class="bx" x="12" y="288" width="246" height="52" rx="5"/><text class="k" x="24" y="308" style="fill:var(--ink-faint)">user</text><text class="k" x="24" y="329" style="fill:var(--ink)">tool_result approved</text><rect class="bx" x="12" y="348" width="246" height="52" rx="5"/><text class="k" x="24" y="368" style="fill:var(--ink-faint)">assistant</text><text class="k" x="24" y="389" style="fill:var(--ink)">text only: final answer</text>
       <rect class="bx" x="320" y="20" width="260" height="76" rx="6" style="stroke:var(--ink)"/><text class="t" x="336" y="50">1 Call Claude</text><text class="k" x="336" y="78">system + messages + tools</text>
-      <rect class="bx" x="320" y="150" width="260" height="76" rx="6" style="stroke:var(--ink)"/><text class="t" x="336" y="180">2 Read stop_reason</text><text class="k" x="336" y="208">tool_use or end_turn?</text>
-      <rect class="bx" x="320" y="280" width="260" height="76" rx="6" style="stroke:var(--ink)"/><text class="t" x="336" y="310">3 Run the tools</text><text class="k" x="336" y="338">append tool_result</text>
+      <rect class="bx" x="320" y="150" width="260" height="76" rx="6" style="stroke:var(--ink)"/><text class="t" x="336" y="180">2 Any tool calls?</text><text class="k" x="336" y="208">tool_use blocks in reply</text>
+      <rect class="bx" x="320" y="280" width="260" height="76" rx="6" style="stroke:var(--ink)"/><text class="t" x="336" y="310">3 Run the tools</text><text class="k" x="336" y="338">all results, 1 message</text>
       <path class="ln" d="M450,96 L450,146" marker-end="url(#ah)"/>
-      <path class="ln acc" d="M450,226 L450,276" marker-end="url(#aho)"/><text class="k" x="462" y="258" style="fill:var(--accent-ink)">tool_use</text>
+      <path class="ln acc" d="M450,226 L450,276" marker-end="url(#aho)"/><text class="k" x="462" y="258" style="fill:var(--accent-ink)">yes</text>
       <path class="ln acc" d="M320,318 L298,318 L298,58 L316,58" marker-end="url(#aho)"/>
-      <text class="k" x="320" y="384">loop · stops at end_turn</text><text class="k" x="320" y="404">or after 40 turns</text>
+      <text class="k" x="320" y="384">stops: no tool call,</text><text class="k" x="320" y="404">a refusal, or 40 turns</text>
       <path class="ln" d="M580,46 L676,46" marker-end="url(#ah)"/><text class="k" x="592" y="38">request</text>
       <path class="ln" d="M680,78 L584,78" marker-end="url(#ah)"/><text class="k" x="592" y="98">response</text>
       <rect class="bx acc" x="680" y="20" width="190" height="76" rx="6"/><text class="tw" x="698" y="52">Claude</text><text class="kw" x="698" y="78">Sonnet 5.5</text>
-      <path class="ln grn" d="M580,188 L676,188" marker-end="url(#ahg)"/><text class="k" x="590" y="178" style="fill:var(--ok)">end_turn</text>
+      <path class="ln grn" d="M580,188 L676,188" marker-end="url(#ahg)"/><text class="k" x="590" y="178" style="fill:var(--ok)">no</text>
       <rect class="bx grnl" x="680" y="150" width="190" height="76" rx="6"/><text class="t" x="698" y="182">Done</text><text class="k" x="698" y="208">final answer</text>
       <rect class="bx" x="910" y="150" width="190" height="76" rx="6" style="stroke:#b45309"/><text class="t" x="928" y="182">Person</text><text class="k" x="928" y="208">approve / reject</text>
       <path class="ln" d="M580,318 L676,318" marker-end="url(#ah)"/><text class="k" x="592" y="308">execute</text>
@@ -668,7 +668,7 @@
       <text class="k" x="698" y="424">CRM data arrives as untrusted_crm_data</text>
       <path class="ln" d="M912,370 C1005,370 1005,280 1005,230" marker-end="url(#ah)" style="stroke:#b45309"/><text class="k" x="1012" y="300" style="fill:#b45309">waits</text>
     </svg>
-      <figcaption>Your code runs the loop. Each turn it sends the whole conversation, reads <b>stop_reason</b>, runs the tools the model asked for, and adds the results. Only drafts reach a person.</figcaption>
+      <figcaption>Your code runs the loop. Each turn it sends the whole conversation, checks the reply for <b>tool calls</b>, runs them, and adds the results. No tool call means done. Only drafts reach a person.</figcaption>
     </figure>
   </section>
 
@@ -1278,7 +1278,7 @@ writing quality, drift over time.</pre>
     15: ['⏱ 28:00', 'Click 1: the problem on each level. Click 2: agents and the new risk.'],
     16: ['⏱ 31:00', 'Stay quiet for 20 seconds. Then move on.', 'If you are behind at 33:00, start cutting demos.'],
     17: ['⏱ 33:00', 'Go round the loop once with the CRM task.', 'Stress: the model chooses the order and when to stop.'],
-    18: ['⏱ 35:00', '30 seconds. Point at stop_reason: tool_use means run tools and loop; end_turn means stop.'],
+    18: ['⏱ 35:00', '30 seconds. Point at box 2: tool calls in the reply mean run them and loop; no tool call means done.'],
     19: ['⏱ 36:00', 'Read only the highlighted line: your code runs the tool.'],
     20: ['⏱ 38:00', 'Demo 5 (about 4 min). Approve or reject each draft, and say why.', 'Point at the chat: each model call, tool call and approval appears as it happens. This is the agent loop from slide 17.', 'Point at the two highlighted rules in the prompt.'],
     21: ['⏱ 42:00', 'Link each of the three dangers to RK Solutions. Then the OWASP cards.'],
