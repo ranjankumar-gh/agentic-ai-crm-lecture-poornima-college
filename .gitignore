@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SDD scratch
+.superpowers/
+
+# Demo
+.env
+*.db
+*.db-wal
+*.db-shm
+activity.log
+.venv/
+recordings/
+scratch/
+eval_live.json
+last_trace.md
