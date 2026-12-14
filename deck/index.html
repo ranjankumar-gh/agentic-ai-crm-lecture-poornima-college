@@ -1054,7 +1054,7 @@ writing quality, drift over time.</pre>
 </div>
 
 <div class="foot">ranjankumar.in</div>
-<div class="hint" id="hint">space / → next · ← back · n notes</div>
+<div class="hint" id="hint">space / → next · ← back · n notes · p presenter</div>
 <div class="notes-panel" id="notesPanel">
   <div class="notes-head"><span>Speaker notes</span><span class="notes-key">n</span></div>
   <div class="notes-body" id="notesBody"></div>
@@ -1156,6 +1156,7 @@ writing quality, drift over time.</pre>
       el.classList.toggle('revealed', list.indexOf(step) !== -1);
     });
     if (location.hash !== '#' + n) { history.replaceState(null, '', '#' + n); }
+    if (typeof updatePresenter === 'function') { updatePresenter(); }
   }
   function maxFor(n){ return maxSteps[n] || 0; }
   function next(){
@@ -1176,6 +1177,60 @@ writing quality, drift over time.</pre>
   function hideHint(){ hint.classList.add('hidden'); }
   function toggleNotes(){ notesOpen = !notesOpen; notesPanel.classList.toggle('open', notesOpen); }
 
+
+  /* Presenter view: press p. A second window (not shared) with notes, next slide and a timer. */
+  var pres = null, presStart = 0, presTimer = null;
+  function slideTitle(i){
+    var sl = slides[i]; if (!sl) return '';
+    var h = sl.querySelector('h1.headline, h2.title, .question');
+    return h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+  function fmt(ms){ var t = Math.floor(ms / 1000); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }
+  function updatePresenter(){
+    if (!pres || pres.closed) return;
+    var d = pres.document, n = slideIndex + 1, item = notes[n] || [], max = maxFor(n);
+    d.getElementById('pNum').textContent = 'Slide ' + n + ' / ' + total + (max ? '  ·  click ' + step + ' / ' + max : '');
+    d.getElementById('pMark').textContent = item[0] || '';
+    d.getElementById('pNow').textContent = slideTitle(slideIndex);
+    var ul = d.getElementById('pNotes'); ul.innerHTML = '';
+    item.slice(1).forEach(function(b){ var li = d.createElement('li'); li.textContent = b; ul.appendChild(li); });
+    d.getElementById('pNext').textContent = step < max ? 'Same slide, next click' : (slideIndex < total - 1 ? (n + 1) + '. ' + slideTitle(slideIndex + 1) : 'End of deck');
+  }
+  function openPresenter(){
+    if (pres && !pres.closed) { pres.focus(); return; }
+    pres = window.open('', 'deck-presenter', 'width=960,height=640');
+    if (!pres) { notesOpen = true; notesPanel.classList.add('open'); notesBody.insertAdjacentHTML('afterbegin', '<p><b>The browser blocked the presenter window.</b> Allow pop-ups for this page, then press p again.</p>'); return; }
+    var d = pres.document;
+    d.open();
+    d.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Presenter view</title><style>' +
+      'body{margin:0;padding:28px 34px;font:18px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:#16131f;background:#f6f4fb}' +
+      '.top{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",monospace;font-size:15px;color:#55516a}' +
+      '#pClock{font-size:34px;color:#16131f}' + 'button{font:inherit;font-size:14px;margin-left:8px;padding:4px 12px;border:1px solid #e3dff0;border-radius:4px;background:#fff;cursor:pointer}' +
+      'h2{font-size:15px;font-family:"IBM Plex Mono",monospace;font-weight:500;color:#7c3aed;letter-spacing:.08em;text-transform:uppercase;margin:24px 0 6px}' +
+      '#pNow{font-size:26px;font-weight:600;margin:0}' + '#pMark{font-family:"IBM Plex Mono",monospace;color:#ea580c;margin-top:6px}' +
+      '#pNotes{font-size:24px;margin:6px 0 0;padding-left:1.1em}#pNotes li{margin:8px 0}#pNext{font-size:20px;color:#55516a}' +
+      '.keys{position:fixed;bottom:14px;left:34px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#8e8aa3}' +
+      '</style></head><body>' +
+      '<div class="top"><span id="pNum"></span><span><span id="pClock">00:00</span><button id="pReset">Reset timer</button><button id="pPrev">◀ Back</button><button id="pFwd">Next ▶</button></span></div>' +
+      '<h2>Now</h2><p id="pNow"></p><div id="pMark"></div>' +
+      '<h2>Notes</h2><ul id="pNotes"></ul>' +
+      '<h2>Next</h2><div id="pNext"></div>' +
+      '<div class="keys">Keep this window off the shared screen · → / space next · ← back</div></body></html>');
+    d.close();
+    presStart = Date.now();
+    d.getElementById('pReset').onclick = function(){ presStart = Date.now(); tick(); };
+    d.getElementById('pPrev').onclick = function(){ prev(); };
+    d.getElementById('pFwd').onclick = function(){ next(); };
+    d.addEventListener('keydown', function(e){
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    });
+    function tick(){ if (!pres || pres.closed) { clearInterval(presTimer); return; } pres.document.getElementById('pClock').textContent = fmt(Date.now() - presStart); }
+    clearInterval(presTimer); presTimer = setInterval(tick, 1000); tick();
+    updatePresenter();
+  }
+
   document.addEventListener('keydown', function(e){
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') { e.preventDefault(); next(); }
@@ -1183,6 +1238,7 @@ writing quality, drift over time.</pre>
     else if (e.key === 'Home' || e.key === 'r') { restart(); }
     else if (e.key === 'End') { go(total); }
     else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+    else if (e.key === 'p' || e.key === 'P') { openPresenter(); }
   });
   document.addEventListener('click', function(e){
     if (e.target.closest('a,button,#notesPanel')) return;
