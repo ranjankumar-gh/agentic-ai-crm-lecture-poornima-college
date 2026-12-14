@@ -234,3 +234,4 @@ activity.log
 .venv/
 recordings/
 scratch/
+eval_live.json
