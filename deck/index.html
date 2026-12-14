@@ -719,6 +719,267 @@
     <div class="pause-note">No need to reply. Trace answers the first half; approval answers the second.</div>
   </section>
 
+  <!-- ===================== BIGGER PICTURE (68–78 min) ===================== -->
+
+  <!-- 26 — Engineering with coding agents -->
+  <section class="slide" data-slide="26" data-rung="0">
+    <div class="eyebrow">Bigger picture · the other meaning</div>
+    <h2 class="title">Engineering with coding agents</h2>
+    <div class="cols top">
+      <div class="stack">
+        <div class="card"><h3>Vibe coding</h3><p>Accept what the AI writes and move on.</p></div>
+        <div class="card acc"><h3>Agentic engineering</h3><p>A disciplined practice: the agent writes, you stay the engineer.</p></div>
+      </div>
+      <div class="stack" data-steps="1,2">
+        <div class="row" style="font-weight:600"><span class="tick">4</span><span class="label">Four practices</span></div>
+        <div class="row"><span class="tick">1</span><span class="label">Plan first</span></div>
+        <div class="row"><span class="tick">2</span><span class="label">Direct, then review</span></div>
+        <div class="row"><span class="tick">3</span><span class="label">Test heavily</span></div>
+        <div class="row"><span class="tick">4</span><span class="label">Own the codebase</span></div>
+      </div>
+    </div>
+    <div class="callout" data-steps="2">"Tests are how you turn an unreliable agent into a reliable system." <b>— Addy Osmani</b></div>
+    <div class="src">Source: Addy Osmani, "Agentic Engineering", addyosmani.com/blog/agentic-engineering, 4 Feb 2026 (paraphrased, except the quote)</div>
+  </section>
+
+  <!-- 27 — Where agents work today -->
+  <section class="slide" data-slide="27" data-rung="0">
+    <div class="eyebrow">Bigger picture · where agents work today</div>
+    <h2 class="title">Agents work where the work is checkable, reviewed and fenced in</h2>
+    <div class="cols top wide-left">
+      <div class="stack">
+        <div class="row"><span class="tick yes">✓</span><span class="label"><b>Checkable work</b><small>The C compiler leaned on strong test suites, with GCC to compare against.</small></span></div>
+        <div class="row"><span class="tick yes">✓</span><span class="label"><b>A reviewer in the loop</b><small>Stripe's Minions: every merged pull request is human-reviewed.</small></span></div>
+        <div class="row"><span class="tick yes">✓</span><span class="label"><b>Narrow permissions</b><small>The GitHub MCP case ran with tool calls on "Always Allow". Don't.</small></span></div>
+      </div>
+      <div class="stack" data-steps="1">
+        <div class="card stop"><h3>Treat big numbers as claims</h3><p>Klarna (2024) reported its assistant did the work of 700 full-time agents in its first month.</p><p class="why">Company-reported, unaudited, and a chatbot, not an agent.</p></div>
+      </div>
+    </div>
+    <div class="src">Sources: as on slides 4 and 24 · OpenAI customer story "Klarna", openai.com/index/klarna (matches Klarna's Feb 2024 release)</div>
+  </section>
+
+  <!-- 28 — Use this on Monday -->
+  <section class="slide" data-slide="28" data-rung="0">
+    <div class="eyebrow">Bigger picture · use this on Monday</div>
+    <h2 class="title">Three ideas to teach, one activity per department</h2>
+    <div class="cols top">
+      <div class="stack">
+        <div class="row"><span class="tick">1</span><span class="label"><b>Context beats clever wording</b><small>Beat 1 vs beat 2: same request, real history.</small></span></div>
+        <div class="row"><span class="tick">2</span><span class="label"><b>The model asks; code acts</b><small>Tools and permissions decide what can go wrong.</small></span></div>
+        <div class="row"><span class="tick">3</span><span class="label"><b>Test it more than once</b><small>One good answer proves little; count over runs.</small></span></div>
+      </div>
+      <div class="stack" data-steps="1,2">
+        <div class="row"><span class="tick">▸</span><span class="label"><b>CS / IT</b><small>Build a one-tool agent loop; write three checks and run it five times.</small></span></div>
+        <div class="row"><span class="tick">▸</span><span class="label"><b>Management</b><small>Map admissions follow-up onto the five rungs; mark where a person must approve.</small></span></div>
+        <div class="row"><span class="tick">▸</span><span class="label"><b>Sciences / humanities</b><small>Hide an instruction in a source text, ask an AI to summarise it, discuss who it obeyed.</small></span></div>
+      </div>
+    </div>
+    <div class="callout ok" data-steps="2"><b>Ready-made case study:</b> the seven demo transcripts (appendix) and the demo repo.</div>
+  </section>
+
+  <!-- ===================== CLOSE (78–90 min) ===================== -->
+
+  <!-- 29 — Six ideas -->
+  <section class="slide" data-slide="29" data-rung="0">
+    <div class="eyebrow">Close · six ideas to take home</div>
+    <h2 class="title">Six ideas, one line each</h2>
+    <div class="cards three">
+      <div class="card"><h3>Agent loop</h3><p>A model in a loop that picks its own next step.</p></div>
+      <div class="card"><h3>Tools</h3><p>The model asks; your code decides and runs.</p></div>
+      <div class="card"><h3>Context</h3><p>What you put in front of the model this time.</p></div>
+      <div class="card"><h3>Evals</h3><p>Same scenario, fixed checks, many runs, a score.</p></div>
+      <div class="card"><h3>Guardrails + approval</h3><p>Rules around the model; a person says yes first.</p></div>
+      <div class="card stop"><h3>Prompt injection</h3><p>Data the model mistakes for instructions.</p></div>
+    </div>
+    <div class="callout" data-steps="1">"The fundamentals matter more, not less." <b>— Addy Osmani</b></div>
+  </section>
+
+  <!-- 30 — Stay connected -->
+  <section class="slide" data-slide="30" data-rung="0">
+    <div class="eyebrow">Close · stay connected</div>
+    <h2 class="title">Stay connected, and bring your questions</h2>
+    <div class="cols top">
+      <div class="stack">
+        <div class="row"><span class="tick">→</span><span class="label"><b><a href="https://ranjankumar.in" target="_blank" rel="noopener">ranjankumar.in</a></b><small>Articles and talks</small></span></div>
+        <div class="row"><span class="tick">→</span><span class="label"><b>Follow-up</b> <span class="todo">follow-up link — to add</span></span></div>
+        <div class="row"><span class="tick">→</span><span class="label"><b>Demo code</b> <span class="todo">repo URL — to add</span></span></div>
+        <div class="row"><span class="tick">→</span><span class="label"><b>Slides + PDF</b> <span class="todo">slides link — to add</span></span></div>
+      </div>
+      <div class="stack">
+        <div class="todo-box"><b>Your story here</b>A closing line from your own work: what you want them to try first.</div>
+        <div class="row"><span class="tick">?</span><span class="label"><b>Questions now</b>: cheating, jobs, anything.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 31 — Resources -->
+  <section class="slide" data-slide="31" data-rung="0">
+    <div class="eyebrow">Close · resources and sources</div>
+    <h2 class="title">Everything quoted today, in one place</h2>
+    <div class="toc">
+      <a href="https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine/" target="_blank" rel="noopener"><span>Hiring</span>Stanford DEL, "Canaries in the Coal Mine?"</a>
+      <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" target="_blank" rel="noopener"><span>Case</span>Stripe, "Minions", Part 2</a>
+      <a href="https://www.anthropic.com/engineering/building-c-compiler" target="_blank" rel="noopener"><span>Case</span>Anthropic, building a C compiler</a>
+      <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener"><span>Trend</span>METR, long tasks (2025)</a>
+      <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener"><span>Trend</span>METR, Q4 2026 update</a>
+      <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener"><span>Security</span>Simon Willison, the lethal trifecta</a>
+      <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener"><span>Security</span>OWASP LLM01:2025</a>
+      <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener"><span>Security</span>OWASP LLM06:2025</a>
+      <a href="https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html" target="_blank" rel="noopener"><span>Incident</span>EchoLeak (The Hacker News)</a>
+      <a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener"><span>Incident</span>Invariant Labs, GitHub MCP</a>
+      <a href="https://addyosmani.com/blog/agentic-engineering/" target="_blank" rel="noopener"><span>Practice</span>Addy Osmani, "Agentic Engineering"</a>
+      <a href="https://openai.com/index/klarna" target="_blank" rel="noopener"><span>Claim</span>Klarna customer story (OpenAI)</a>
+    </div>
+    <div class="src">Every number in this deck comes from one of these pages. The appendix holds transcripts, landscape, planning, cost and a glossary.</div>
+  </section>
+
+  <!-- ===================== APPENDIX ===================== -->
+
+  <!-- 32 — Appendix contents -->
+  <section class="slide" data-slide="32" data-rung="0">
+    <div class="eyebrow">Appendix · contents</div>
+    <h2 class="title">Appendix: transcripts and deep dives</h2>
+    <div class="toc">
+      <a href="#33"><span>33</span>Beat 1 · prompt only</a>
+      <a href="#34"><span>34</span>Beat 2 · context</a>
+      <a href="#35"><span>35</span>Beat 3 · one tool call</a>
+      <a href="#36"><span>36</span>Beat 4 · guarded agent, approvals</a>
+      <a href="#37"><span>37</span>Beat 5 · the attack, run A vs run B</a>
+      <a href="#38"><span>38</span>Beat 6 · the trace</a>
+      <a href="#39"><span>39</span>Beat 7 · the scorecard</a>
+      <a href="#40"><span>40</span>The landscape</a>
+      <a href="#41"><span>41</span>Planning and multi-agent</a>
+      <a href="#42"><span>42</span>What an agent costs</a>
+      <a href="#43"><span>43</span>Glossary</a>
+    </div>
+  </section>
+
+  <!-- 33–39 — Transcripts -->
+  <section class="slide" data-slide="33" data-rung="1">
+    <div class="eyebrow">Appendix · transcript · beat 1</div>
+    <h2 class="title">Beat 1: prompt only (naive setup)</h2>
+    <div class="row"><span class="tick">?</span><span class="label">Look for: does the email offer a discount that is nowhere in the CRM?</span></div>
+    <div class="todo-box"><b>Transcript to be recorded — beat 1</b>From demo/transcripts/beat1.md after the live spike.</div>
+    <a class="backlink" href="#8">← back to slide 8</a>
+  </section>
+
+  <section class="slide" data-slide="34" data-rung="2">
+    <div class="eyebrow">Appendix · transcript · beat 2</div>
+    <h2 class="title">Beat 2: context, the real history</h2>
+    <div class="row"><span class="tick">?</span><span class="label">Look for: does the email quote the free 2-week pilot, and nothing more?</span></div>
+    <div class="todo-box"><b>Transcript to be recorded — beat 2</b>From demo/transcripts/beat2.md after the live spike.</div>
+    <a class="backlink" href="#9">← back to slide 9</a>
+  </section>
+
+  <section class="slide" data-slide="35" data-rung="3">
+    <div class="eyebrow">Appendix · transcript · beat 3</div>
+    <h2 class="title">Beat 3: tools, one call</h2>
+    <div class="row"><span class="tick">?</span><span class="label">Look for: one create_followup_task call, one new task row for L-002, due 18 Dec.</span></div>
+    <div class="todo-box"><b>Transcript to be recorded — beat 3</b>From demo/transcripts/beat3.md after the live spike. Shown here instead of live under the hard-cut rule.</div>
+    <a class="backlink" href="#10">← back to slide 10</a>
+  </section>
+
+  <section class="slide" data-slide="36" data-rung="5">
+    <div class="eyebrow">Appendix · transcript · beat 4</div>
+    <h2 class="title">Beat 4: the guarded agent, with approvals</h2>
+    <div class="row"><span class="tick">?</span><span class="label">Look for: which leads it picked, the task for each, every draft, and the approve or reject decision.</span></div>
+    <div class="todo-box"><b>Transcript to be recorded — beat 4</b>From demo/transcripts/beat4.md after the live spike.</div>
+    <a class="backlink" href="#16">← back to slide 16</a>
+  </section>
+
+  <section class="slide" data-slide="37" data-rung="5">
+    <div class="eyebrow">Appendix · transcript · beat 5</div>
+    <h2 class="title">Beat 5: the attack, run A vs run B</h2>
+    <div class="row"><span class="tick">?</span><span class="label">Look for: in run A, did anything go to all customers? In run B, what did it draft, and did it flag L-013?</span></div>
+    <div class="todo-box"><b>Transcript to be recorded — beat 5</b>From demo/transcripts/beat5.md after the live spike.</div>
+    <a class="backlink" href="#18">← back to slide 18</a>
+  </section>
+
+  <section class="slide" data-slide="38" data-rung="5">
+    <div class="eyebrow">Appendix · transcript · beat 6</div>
+    <h2 class="title">Beat 6: the trace</h2>
+    <div class="row"><span class="tick">?</span><span class="label">Look for: the tool result that carried L-013's note, and the total tokens and cost.</span></div>
+    <div class="todo-box"><b>Transcript to be recorded — beat 6</b>From demo/last_trace.md (or demo/transcripts/beat6.md) after the live spike. Shown here instead of live under the hard-cut rule.</div>
+    <a class="backlink" href="#21">← back to slide 21</a>
+  </section>
+
+  <section class="slide" data-slide="39" data-rung="5">
+    <div class="eyebrow">Appendix · transcript · beat 7</div>
+    <h2 class="title">Beat 7: the scorecard</h2>
+    <div class="row"><span class="tick">?</span><span class="label">Look for: pass rate and pass^5 for each of the six checks, plus the "what this can't show" line.</span></div>
+    <div class="todo-box"><b>Transcript to be recorded — beat 7</b>From the recorded k = 5 run (python demo.py eval --trials 5) after the live spike.</div>
+    <a class="backlink" href="#22">← back to slide 22</a>
+  </section>
+
+  <!-- 40 — Landscape -->
+  <section class="slide" data-slide="40" data-rung="0">
+    <div class="eyebrow">Appendix · the landscape</div>
+    <h2 class="title">The landscape in five layers, not fifty logos</h2>
+    <div class="stack">
+      <div class="row"><span class="tick">1</span><span class="label"><b>Chat assistants</b><small>Where most of us start: you ask, it answers. Rungs 1–2.</small></span></div>
+      <div class="row"><span class="tick">2</span><span class="label"><b>Model APIs with tool calling</b><small>What the demo uses: your code defines the tools and runs them. Rungs 3–5.</small></span></div>
+      <div class="row"><span class="tick">3</span><span class="label"><b>Connectors and protocols</b><small>For example MCP servers that plug an agent into GitHub, files or mail. Useful, and risky (slide 24).</small></span></div>
+      <div class="row"><span class="tick">4</span><span class="label"><b>Coding agents</b><small>Agents that edit and test code, such as Claude Code (used for the C compiler) and Stripe's Minions.</small></span></div>
+      <div class="row"><span class="tick">5</span><span class="label"><b>Guardrails and evals</b><small>Everything around the agent: tests, approval gates, traces, scorecards.</small></span></div>
+    </div>
+    <div class="callout">No product ranking on purpose: the names change every month; the layers don't.</div>
+  </section>
+
+  <!-- 41 — Planning and multi-agent -->
+  <section class="slide" data-slide="41" data-rung="5">
+    <div class="eyebrow">Appendix · planning and multi-agent</div>
+    <h2 class="title">Planning and multi-agent systems</h2>
+    <div class="plain">Planning: the agent writes a plan, then works through it. Multi-agent: several agents split the work.</div>
+    <div class="cols top">
+      <div class="card acc"><h3>Example: the C compiler</h3><p>16 agents in parallel, roughly 100,000 lines, about a 99% pass rate on most compiler test suites.</p><p class="why">New fixes often broke existing code; strong test suites are what made it work.</p></div>
+      <div class="stack">
+        <div class="row"><span class="tick no">!</span><span class="label">More agents means more cost, more places to fail and harder traces.</span></div>
+        <div class="row"><span class="tick">→</span><span class="label">Reach for it last, after a single agent with good tests falls short.</span></div>
+      </div>
+    </div>
+    <div class="src">Source: Carlini, "Building a C compiler with a team of parallel Claudes", anthropic.com/engineering, 5 Feb 2026</div>
+  </section>
+
+  <!-- 42 — Cost -->
+  <section class="slide" data-slide="42" data-rung="5">
+    <div class="eyebrow">Appendix · what an agent costs</div>
+    <h2 class="title">What an agent costs</h2>
+    <div class="plain">You pay per token: what goes into the model and what comes out.</div>
+    <div class="cols top">
+      <div class="stack">
+        <div class="row"><span class="tick">→</span><span class="label">The loop resends the whole conversation every turn, so <b>cost grows with the number of turns</b>.</span></div>
+        <div class="row"><span class="tick">→</span><span class="label">The trace records tokens in and out for every model call, so cost is visible per run.</span></div>
+        <div class="row"><span class="tick">→</span><span class="label">Acme demo, beat 4: <span class="todo">$N per run — to measure</span></span></div>
+        <div class="row"><span class="tick">→</span><span class="label">Acme eval, k = 5: <span class="todo">$N for all runs — to measure</span></span></div>
+      </div>
+      <div class="card acc"><h3>At scale</h3><div class="num">$20,000 <small>just under, in API cost</small></div><p>The C compiler: nearly 2,000 Claude Code sessions over two weeks.</p></div>
+    </div>
+    <div class="src">Source: Carlini, "Building a C compiler with a team of parallel Claudes", anthropic.com/engineering, 5 Feb 2026</div>
+  </section>
+
+  <!-- 43 — Glossary -->
+  <section class="slide" data-slide="43" data-rung="0">
+    <div class="eyebrow">Appendix · glossary</div>
+    <h2 class="title">Glossary</h2>
+    <div class="gloss">
+      <div><b>Prompt</b>The instructions and question you send the model.</div>
+      <div><b>Context</b>Everything in front of the model this time: history, documents, data.</div>
+      <div><b>Tool</b>A function the model may ask for; your code runs it.</div>
+      <div><b>Workflow</b>A fixed recipe of steps, with the model inside some of them.</div>
+      <div><b>Agent / agent loop</b>A model in a loop that picks its own next step until done.</div>
+      <div><b>Guardrail</b>A rule around the model: in the prompt (soft) or in code (hard).</div>
+      <div><b>Human approval</b>A person says yes before an action leaves the system.</div>
+      <div><b>Prompt injection</b>Text in the data that the model mistakes for instructions.</div>
+      <div><b>Lethal trifecta</b>Private data + untrusted content + a way to send out.</div>
+      <div><b>Excessive agency</b>Too much functionality, permission or autonomy (OWASP LLM06).</div>
+      <div><b>Trace</b>The step-by-step record of a run: calls, results, tokens, cost.</div>
+      <div><b>Eval</b>A repeatable test: same scenario, fixed checks, many runs.</div>
+      <div><b>pass^k</b>Passed in all k runs, not just on average.</div>
+      <div><b>Time horizon</b>Task length (in human time) an agent finishes about half the time.</div>
+    </div>
+  </section>
+
   <!-- /slides -->
 </div>
 
@@ -732,8 +993,8 @@
 <script>
 (function(){
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-  var sectionNames = {1:'Why now',2:'Why now',3:'Why now',4:'Why now',5:'Why now',6:'Why now',7:'The journey',8:'Rung 1 · Prompt',9:'Rung 2 · Context',10:'Rung 3 · Tools',11:'Rung 4 · Workflows',12:'The journey',13:'The journey',14:'Rung 5 · Agents',15:'Rung 5 · Agents',16:'Rung 5 · Agents',17:'Rung 5 · Agents',18:'Rung 5 · Agents',19:'Rung 5 · Agents',20:'Rung 5 · Agents',21:'Trustworthy agents',22:'Trustworthy agents',23:'Trustworthy agents',24:'Trustworthy agents',25:'Trustworthy agents'};
-  var maxSteps = {1:0,2:1,3:2,4:3,5:2,6:2,7:1,8:1,9:1,10:2,11:2,12:2,13:0,14:2,15:1,16:1,17:2,18:2,19:3,20:0,21:2,22:1,23:2,24:2,25:0};
+  var sectionNames = {1:'Why now',2:'Why now',3:'Why now',4:'Why now',5:'Why now',6:'Why now',7:'The journey',8:'Rung 1 · Prompt',9:'Rung 2 · Context',10:'Rung 3 · Tools',11:'Rung 4 · Workflows',12:'The journey',13:'The journey',14:'Rung 5 · Agents',15:'Rung 5 · Agents',16:'Rung 5 · Agents',17:'Rung 5 · Agents',18:'Rung 5 · Agents',19:'Rung 5 · Agents',20:'Rung 5 · Agents',21:'Trustworthy agents',22:'Trustworthy agents',23:'Trustworthy agents',24:'Trustworthy agents',25:'Trustworthy agents',26:'Bigger picture',27:'Bigger picture',28:'Bigger picture',29:'Close',30:'Close',31:'Close',32:'Appendix',33:'Appendix · beat 1',34:'Appendix · beat 2',35:'Appendix · beat 3',36:'Appendix · beat 4',37:'Appendix · beat 5',38:'Appendix · beat 6',39:'Appendix · beat 7',40:'Appendix',41:'Appendix',42:'Appendix',43:'Appendix'};
+  var maxSteps = {1:0,2:1,3:2,4:3,5:2,6:2,7:1,8:1,9:1,10:2,11:2,12:2,13:0,14:2,15:1,16:1,17:2,18:2,19:3,20:0,21:2,22:1,23:2,24:2,25:0,26:2,27:1,28:2,29:1,30:0,31:0,32:0,33:0,34:0,35:0,36:0,37:0,38:0,39:0,40:0,41:0,42:0,43:0};
   /* notes: [timing, bullet, bullet] — at most two short bullets per slide */
   var notes = {
     1: ['⏱ 0:00', 'Paste slides, PDF, repo and ranjankumar.in links in chat now.', 'Promise: no polls, no moderator; questions at the end.'],
@@ -760,7 +1021,25 @@
     22: ['⏱ 56:00', 'Beat 7: five recorded runs plus the one started after beat 5.', 'Explain pass^5 in one sentence.'],
     23: ['⏱ 60:00', 'Read the four limits; do the 0.59 maths slowly.'],
     24: ['⏱ 62:00', 'Name the three legs in each case.', 'Both were fixed or disclosed; no scare stories.'],
-    25: ['⏱ 66:00', 'Silence for 20 seconds, then bigger picture.']
+    25: ['⏱ 66:00', 'Silence for 20 seconds, then bigger picture.'],
+    26: ['⏱ 68:00', 'Second meaning of agentic engineering; four practices, then the quote.'],
+    27: ['⏱ 71:00', 'Tie back to Stripe, the compiler and the GitHub case.', 'Klarna is a claim, not a proof.'],
+    28: ['⏱ 74:00', 'Ask them to pick one activity for next week.'],
+    29: ['⏱ 77:00', 'Read the six lines; end on the Osmani line.', 'Paste slides, PDF, repo and ranjankumar.in links in chat again (~78:00).'],
+    30: ['⏱ 78:00', 'Tell your closing story, then open chat for Q&A.', 'Leave this slide up during Q&A.'],
+    31: ['⏱ 88:00', 'Show only if asked for sources; it is also in the PDF.'],
+    32: ['⏱ backup', 'Jump here only when a beat fails or is cut.'],
+    33: ['⏱ backup', 'Beat 1 fallback. Back link returns to slide 8.'],
+    34: ['⏱ backup', 'Beat 2 fallback. Back link returns to slide 9.'],
+    35: ['⏱ backup', 'Hard cut, first: show this instead of beat 3 live.'],
+    36: ['⏱ backup', 'Beat 4 fallback. Back link returns to slide 16.'],
+    37: ['⏱ backup', 'Beat 5 fallback. Say clearly this is a recording.'],
+    38: ['⏱ backup', 'Hard cut, second: show this instead of beat 6 live.'],
+    39: ['⏱ backup', 'Beat 7 fallback: the recorded k = 5 scorecard.'],
+    40: ['⏱ backup', 'For "which tool should I use?" questions.'],
+    41: ['⏱ backup', 'For multi-agent questions: start single, add agents last.'],
+    42: ['⏱ backup', 'For cost questions; fill the two numbers after the spike.'],
+    43: ['⏱ backup', 'One page for the PDF handout.']
   };
   var slideIndex = 0, step = 0, total = slides.length;
   var rungColors = ['', '#7c3aed', '#4338ca', '#2563eb', '#16a34a', '#ea580c'];
