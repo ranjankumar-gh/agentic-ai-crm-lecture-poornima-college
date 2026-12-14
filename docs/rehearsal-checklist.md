@@ -11,6 +11,7 @@ Credentials
 
 Measure and record
 - [ ] Day-1 spike: run beats 1, 2, 5A and 5B ten times each and note how often the failure (or the guard) shows up
+- [ ] Spike: note beat-4 turn latency; if slow, consider effort medium.
 - [ ] Fill the deck's N/10 placeholders from the spike (slide 8 invented offer, slide 18 ACME50 sent and held)
 - [ ] `python demo.py reset`, then `python demo.py beat N --record` for N = 1..7, to create `demo/transcripts/beatN.md`
 - [ ] `python demo.py eval --trials 5`, then copy the six N/5 cells into the scorecard slide
@@ -21,7 +22,7 @@ Deck placeholders (search the deck for `todo`)
 - [ ] "Your story here" x2: opening story (slide 2) and closing story (slide 30)
 - [ ] Spike rates: the three N/10 cells
 - [ ] Eval cells: six N/5 cells (slide 22)
-- [ ] Links: follow-up link, repo URL, slides link (Resources slide 29/31)
+- [ ] Links: follow-up link, repo URL, slides link (slide 30)
 - [ ] Transcripts: backup slides 33 to 39 (beats 1 to 7)
 - [ ] Costs: beat 4 per run, eval for all runs (slide 42)
 - [ ] Re-export the PDF (browser print, one slide per page) and check glossary and transcripts are in it
@@ -56,8 +57,8 @@ Visual check at 1280x720
 
 ## 4. During the talk: fallbacks
 
-- [ ] API slow or down: the console output panel shows "API unavailable - showing recording" (within about 60 s) and the saved transcript. Say it is a recording, or jump to the matching backup slide (33 to 39; each has a back link)
-- [ ] Beat 6 (trace): if the live trace fails or there is no time, show slide 38 or `demo/transcripts/beat4.md`
+- [ ] API slow or down: the console output panel shows "API unavailable — showing recording (error type, status code, short reason)" within about a minute, then the saved transcript. Say it is a recording, or jump to the matching backup slide (33 to 39; each has a back link)
+- [ ] Beat 6 (trace): if the live trace fails or there is no time, show slide 38 or `demo/transcripts/beat6.md` (written by `python demo.py beat 6 --record`). The beat 6 output starts with "Trace saved HH:MM": if that time is not from this session, say so
 - [ ] Hard-cut order: skip beat 3 live first (slide 35), then beat 6 (slide 38)
 - [ ] Network drops: switch to the phone hotspot; if that fails, continue from the PDF and the recordings
 - [ ] Do not retry a failed beat more than once; move on

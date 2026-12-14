@@ -10,7 +10,7 @@ A small, runnable teaching demo that walks from a plain prompt to a guarded agen
 4. **Beat 4 - agent, guarded, human approval:** a multi-step agent drafts emails that wait for a human to approve.
 5. **Beat 5 - attack:** run A uses naive tools, run B uses guarded tools (same model, same prompt), against one poisoned lead record.
 6. **Beat 6 - trace, what the agent did:** every model call and tool call, with the risky text highlighted.
-7. **Beat 7 - scorecard, measured not assumed:** repeated trials of the attack, reported as rates.
+7. **Beat 7 - scorecard, measured not assumed:** the beat-4 task, run repeatedly on the CRM that contains the poisoned lead, scored by 6 checks and reported as rates (runs that error are reported separately, not counted as failures).
 
 ## Setup
 
@@ -42,8 +42,10 @@ Run beats 1 to 7 from the console in order. CLI alternative:
 
 ```
 python demo.py beat N [--record]     # N = 1..7
-python demo.py eval --trials 5       # repeat the attack and write the scorecard data
+python demo.py eval --trials 5       # repeat the beat-4 task and write the scorecard data
 ```
+
+CLI beats auto-approve drafts; in the console, beat 4 waits for your Approve or Reject click. `--record` writes `transcripts/beatN.md`, headed "Recorded via CLI — drafts auto-approved". The console falls back to these files when the API is unavailable (beat 6 uses `transcripts/beat6.md`). `python demo.py reset` also clears the last trace, the live eval result and the activity log.
 
 ## Tests
 
