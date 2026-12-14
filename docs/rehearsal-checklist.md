@@ -19,7 +19,7 @@ Measure and record
 
 Deck placeholders (search the deck for `todo`)
 - [x] About me: role (GM – Software Development, Jio Platforms Limited), books, course, links; photo dropped (slide 2)
-- [ ] "Your story here" x2: opening story (slide 2) and closing story (slide 30)
+- [ ] "Your story here": opening story (slide 2). The closing story on slide 30 was dropped
 - [x] Spike rates: the N/10 cells (filled from the spike results)
 - [x] Eval cells: six N/5 cells (slide 22)
 - [ ] Links: follow-up link, slides link (repo URL filled) (slide 30)
