@@ -18,7 +18,7 @@ Measure and record
 - [ ] Screen-record beats 4 and 5 working into `demo/recordings/` (local only, gitignored). Note the file paths in the deck notes
 
 Deck placeholders (search the deck for `todo`)
-- [ ] About me: current role, two things built or taught, photo (slide 2)
+- [x] About me: role (GM – Software Development, Jio Platforms Limited), books, course, links; photo dropped (slide 2)
 - [ ] "Your story here" x2: opening story (slide 2) and closing story (slide 30)
 - [x] Spike rates: the N/10 cells (filled from the spike results)
 - [x] Eval cells: six N/5 cells (slide 22)
