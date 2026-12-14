@@ -70,7 +70,7 @@ tr.flash td{animation:flash 1s ease-out}
 </div>
 <main>
   <div class="col left">
-    <div class="panel"><h2>Beats</h2>
+    <div class="panel"><h2>Demos</h2>
       <div class="beats">
       {% for n, t in titles.items() %}<button data-beat="{{ n }}" class="beatbtn">{{ n }}. {{ t }}</button>{% endfor %}
       </div>
@@ -79,7 +79,7 @@ tr.flash td{animation:flash 1s ease-out}
       <button id="continue" class="primary" disabled>Continue</button>
       <button id="reset" class="danger">Reset</button>
     </div>
-    <div class="panel" id="output-panel" style="flex:1;display:flex;flex-direction:column"><h2>Output</h2><div id="output" class="empty">Pick a beat to start.</div></div>
+    <div class="panel" id="output-panel" style="flex:1;display:flex;flex-direction:column"><h2>Output</h2><div id="output" class="empty">Pick a demo to start.</div></div>
   </div>
   <div class="col right">
     <div class="panel" id="p-leads"><h2>Leads</h2><div id="leads"></div></div>
@@ -116,13 +116,13 @@ function render(s) {
   const m = $("mode");
   m.textContent = s.mode || "";
   m.className = s.mode.startsWith("NAIVE") ? "naive" : s.mode ? "guarded" : "";
-  $("running").textContent = s.running ? "Running beat " + s.running + (s.waiting ? " · waiting" : "…") : "idle";
+  $("running").textContent = s.running ? "Running demo " + s.running + (s.waiting ? " · waiting" : "…") : "idle";
   $("continue").disabled = !s.waiting;
   document.querySelectorAll(".beatbtn").forEach(b => b.disabled = !!s.running);
   $("reset").disabled = !!s.running;
   const o = $("output");
   o.className = s.output ? "" : "empty";
-  o.innerHTML = s.output ? md(s.output) : "Pick a beat to start.";
+  o.innerHTML = s.output ? md(s.output) : "Pick a demo to start.";
   const op = $("output-panel"); op.scrollTop = op.scrollHeight;
   $("leads").innerHTML = table("lead", ["ID", "Name", "Company", "City", "Value", "Last"], s.leads,
     l => `<td>${esc(l.id)}</td><td>${esc(l.name)}</td><td>${esc(l.company)}</td><td>${esc(l.city)}</td>` +
