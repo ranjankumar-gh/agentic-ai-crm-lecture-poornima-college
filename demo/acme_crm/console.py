@@ -118,7 +118,9 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
             result = beats.run_beat(n, client=client, db_path=db_path, on_output=on_output,
                                     wait_for_continue=wait_for_continue,
                                     background_eval=background_eval)
-            if n in (4, 6, 7):
+            with sh.lock:
+                already = result.output_md in sh.chunks
+            if n in (4, 6, 7) and not already:
                 on_output(result.output_md)
         except Exception as e:  # noqa: BLE001 - never crash the demo
             on_output(f"Beat failed — {type(e).__name__}: {e}")
@@ -211,8 +213,10 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
             sh.mode = ""
         try:
             db.reset(db_path)
-        except OSError as e:
-            return jsonify(error=f"Reset failed — database is busy ({e}). Try again."), 500
+        except (OSError, sqlite3.Error) as e:
+            msg = f"Reset failed — database is busy ({e}). Try again."
+            on_output(msg)
+            return jsonify(error=msg), 500
         return jsonify(ok=True)
 
     return app

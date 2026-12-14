@@ -155,3 +155,23 @@ def test_activity_last_8(tmp_path):
     config.ACTIVITY_LOG.write_text("\n".join(f"line {i}" for i in range(12)) + "\n", encoding="utf-8")
     a = c.get("/api/state").get_json()["activity"]
     assert a == [f"line {i}" for i in range(4, 12)]
+
+
+def test_reset_sqlite_error_500_and_shown(tmp_path, monkeypatch):
+    import sqlite3
+    app, c, _ = make(tmp_path)
+
+    def boom(*a, **k):
+        raise sqlite3.OperationalError("database is locked")
+    monkeypatch.setattr(db, "reset", boom)
+    r = c.post("/api/reset")
+    assert r.status_code == 500 and "Reset failed" in r.get_json()["error"]
+    assert "Reset failed" in c.get("/api/state").get_json()["output"]
+
+
+def test_beat4_api_error_message_not_duplicated(tmp_path):
+    from acme_crm import llm
+    app, c, _ = make(tmp_path, FakeClient([llm.DemoAPIError("down")]))
+    c.post("/api/beat/4")
+    out = wait_idle(c)["output"]
+    assert out.count("API unavailable") == 1
