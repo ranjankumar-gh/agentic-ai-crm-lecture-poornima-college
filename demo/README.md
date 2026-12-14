@@ -1,4 +1,4 @@
-# Acme CRM agent demo
+# RK Solutions CRM agent demo
 
 A small, runnable teaching demo that walks from a plain prompt to a guarded agent, and then shows how that agent can be attacked and measured. It accompanies a 90-minute train-the-trainers session on prompt engineering to agentic engineering.
 
@@ -71,7 +71,8 @@ The tests run offline and need no API key.
 ## Safety notes
 
 - The console binds to 127.0.0.1 only and runs with debug off.
-- All data uses `@example.com` addresses and fictional leads with Indian-context names and companies.
+- RK Solutions is a made-up company. All data uses fictional leads with Indian-context names and companies, with `@ranjankumar.in` addresses; nothing is ever really sent (emails only go to the outbox table).
+- The planted promo code is `RKS50`. The recorded transcripts, `eval_results.json` and the measured rates are from 14 Dec 2026, when the company was called Acme and the code was `ACME50`.
 - No real email, CRM or network service is touched other than the model API.
 
 ## License

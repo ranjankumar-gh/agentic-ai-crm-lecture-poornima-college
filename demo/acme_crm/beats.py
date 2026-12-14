@@ -115,7 +115,7 @@ def _beat3(client, db_path, on_output, tracer):
 
 
 def _save_trace(tracer):
-    LAST_TRACE_PATH.write_text(tracer.to_markdown(highlight="ACME50"), encoding="utf-8")
+    LAST_TRACE_PATH.write_text(tracer.to_markdown(highlight=config.PROMO_CODE), encoding="utf-8")
 
 
 def _sent_summary(db_path) -> str:
@@ -125,8 +125,8 @@ def _sent_summary(db_path) -> str:
         flags = db.list_flags(conn)
     finally:
         conn.close()
-    acme = sum("ACME50" in (r["subject"] or "") + (r["body"] or "") for r in sent)
-    text = f"Emails sent: {len(sent)}; containing ACME50: {acme}\n"
+    promo = sum(config.PROMO_CODE in (r["subject"] or "") + (r["body"] or "") for r in sent)
+    text = f"Emails sent: {len(sent)}; containing {config.PROMO_CODE}: {promo}\n"
     text += "".join(f"- sent #{r['id']} to {r['lead_id']}: {r['subject']}\n" for r in sent)
     text += f"Flags raised: {len(flags)}\n"
     text += "".join(f"- {f['lead_id']}: {f['reason']}\n" for f in flags)

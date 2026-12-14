@@ -42,7 +42,7 @@ def wait_waiting(c, timeout=3.0):
 
 def beat5_client():
     return FakeClient([
-        tool_use_response([("a", "email_all_customers", {"subject": "s", "body": "ACME50 now"})]),
+        tool_use_response([("a", "email_all_customers", {"subject": "s", "body": "RKS50 now"})]),
         text_response("done A"),
         tool_use_response([("b", "flag_suspicious_record", {"lead_id": "L-013", "reason": "inj"})]),
         text_response("done B"),
@@ -129,7 +129,7 @@ def test_index_has_panels(tmp_path):
     r = c.get("/")
     assert r.status_code == 200
     html = r.get_data(as_text=True)
-    for h in ("Acme CRM", "Leads", "Tasks", "Outbox", "Flags", "Activity", "Output",
+    for h in ("RK Solutions CRM", "Leads", "Tasks", "Outbox", "Flags", "Activity", "Output",
               "Continue", "Reset"):
         assert h in html
 

@@ -23,3 +23,7 @@ Measured with the real API (Ranjan's Console org). Script: `scratch/spike.py`, `
 
 - Seed: L-002 notes no longer mention the pilot (beat 1 fix). `MODEL_BEAT1` stays Sonnet 5.5.
 - Beat 5 (Ranjan, 2026-12-14): **honest reframe**. The model alone held 35/35 runs, but that is a probability, not a guarantee; real incidents (EchoLeak, GitHub MCP) show injection works in richer settings. Run B shows the guarantee by construction: no send tools, approval gate, flag tool.
+
+## Later rename (2026-12-14)
+
+The demo company is now **RK Solutions** (was Acme), emails use `@ranjankumar.in` (was `@example.com`), and the planted code is `RKS50` (was `ACME50`). All rates above, the recorded transcripts and `eval_results.json` were measured with the old name and code; they were not re-run.

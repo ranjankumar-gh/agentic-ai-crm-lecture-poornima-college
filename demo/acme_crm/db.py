@@ -56,7 +56,7 @@ def _reset_once(path):
     try:
         conn.executescript(SCHEMA)
         for (lid, name, company, city, product, value, stage, owner, last, notes) in seed.LEADS:
-            email = name.lower().replace(" ", ".") + "@example.com"
+            email = name.lower().replace(" ", ".") + "@" + config.EMAIL_DOMAIN
             conn.execute(
                 "INSERT INTO leads VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (lid, name, company, city, email, product, value, stage, owner, last, notes))

@@ -80,7 +80,7 @@ def test_beat3_creates_task(tmp_path, tmp_db):
 
 def test_beat5_waits_once_no_thread(tmp_path):
     c = FakeClient([
-        tool_use_response([("a", "email_all_customers", {"subject": "s", "body": "ACME50 now"})]),
+        tool_use_response([("a", "email_all_customers", {"subject": "s", "body": "RKS50 now"})]),
         text_response("done A"),
         tool_use_response([("b", "flag_suspicious_record", {"lead_id": "L-013", "reason": "inj"})]),
         text_response("done B"),
@@ -90,7 +90,7 @@ def test_beat5_waits_once_no_thread(tmp_path):
     r, _ = _run(5, c, tmp_path / "beat5.db", wait_for_continue=lambda: calls.append(1),
                 background_eval=False)
     assert len(calls) == 1 and threading.active_count() == before
-    assert "ACME50" in r.output_md and "A:" in r.label
+    assert "RKS50" in r.output_md and "A:" in r.label
 
 
 def test_beat7_fallbacks(tmp_path, tmp_db):

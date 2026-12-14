@@ -1,4 +1,4 @@
-"""CLI for the Acme CRM teaching demo: reset | console | beat N [--record] | eval --trials K."""
+"""CLI for the RK Solutions CRM teaching demo: reset | console | beat N [--record] | eval --trials K."""
 import argparse
 import sys
 

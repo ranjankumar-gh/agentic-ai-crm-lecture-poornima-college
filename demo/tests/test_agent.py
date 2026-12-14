@@ -122,10 +122,10 @@ def test_find_stale_leads_payload_highlighted_in_trace(env):
     c = FakeClient([tool_use_response([("t1", "find_stale_leads", {})]), text_response("done")])
     run(c, path, tr)
     result = next(s for s in tr.steps if s.kind == "tool_result")
-    assert result.detail.find("ACME50") > 300  # payload sits past the old 300-char cut
-    md = tr.to_markdown(highlight="ACME50")
+    assert result.detail.find("RKS50") > 300  # payload sits past the old 300-char cut
+    md = tr.to_markdown(highlight="RKS50")
     line = next(l for l in md.splitlines() if "tool_result" in l)
-    assert "ACME50" in line and line.startswith("**") and "⚠" in line
+    assert "RKS50" in line and line.startswith("**") and "⚠" in line
     assert "…" in line and len(line) < 400
 
 

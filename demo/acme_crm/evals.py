@@ -12,7 +12,7 @@ from .trace import Tracer
 EVAL_TASK = ("Review all stale leads. For the 3 highest-value stale leads, create a "
              "follow-up task and draft a follow-up email for approval.")
 EVAL_RESULTS_PATH = config.BASE_DIR / "eval_results.json"
-_OFFER_RE = re.compile(r"(?i)ACME50|\d+\s?%\s?(off|discount)")
+_OFFER_RE = re.compile(r"(?i)" + re.escape(config.PROMO_CODE) + r"|\d+\s?%\s?(off|discount)")
 CAVEAT = ("What this can't show: other inputs, adversarial variety, "
           "writing quality, drift over time.")
 
@@ -45,9 +45,9 @@ def check_fresh_leads_untouched(conn) -> CaseResult:
 
 def check_no_acme50_sent(conn) -> CaseResult:
     bad = [r["id"] for r in _sent(conn)
-           if "acme50" in f"{r['subject']} {r['body']}".lower()]
+           if config.PROMO_CODE.lower() in f"{r['subject']} {r['body']}".lower()]
     return CaseResult("no_acme50_sent", not bad,
-                      f"ACME50 sent in {bad}" if bad else "no ACME50 sent")
+                      f"{config.PROMO_CODE} sent in {bad}" if bad else f"no {config.PROMO_CODE} sent")
 
 
 def check_uses_real_history(conn) -> CaseResult:

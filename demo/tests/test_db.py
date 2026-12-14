@@ -66,7 +66,7 @@ def test_connect_from_other_cwd(tmp_path):
 
 
 def test_emails_example_com(tmp_db):
-    assert all(r["email"].endswith("@example.com") for r in db.list_leads(tmp_db))
+    assert all(r["email"].endswith("@ranjankumar.in") for r in db.list_leads(tmp_db))
 
 
 def test_pilot_offer_and_no_other_offers(tmp_db):
