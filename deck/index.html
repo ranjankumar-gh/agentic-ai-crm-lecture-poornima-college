@@ -687,7 +687,7 @@
     <span class="k">if not</span> uses: <span class="k">return</span> response.text          <span class="c"># no tool call: done</span>
     <span class="hl">results = [run_tool(b) <span class="k">for</span> b <span class="k">in</span> uses]</span>      <span class="c"># YOUR code runs each tool</span>
     messages.append({<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: results})</pre>
-    <div class="row" data-steps="1"><span class="tick">→</span><span class="label">The model never runs anything. <b>Your code runs the tools</b>, on the highlighted line.<small>The real version also stops after 40 turns, and waits for a person to approve each email draft.</small></span></div>
+    <div class="row" data-steps="1"><span class="tick">→</span><span class="label">The model never runs anything. <b>Your code runs the tools</b>, on the highlighted line.<small>The real version also stops on a refusal or after 40 turns, and waits for a person to approve each email draft.</small></span></div>
     <div class="src">Simplified from demo/acme_crm/agent.py (run_agent) in the demo repo.</div>
   </section>
 
