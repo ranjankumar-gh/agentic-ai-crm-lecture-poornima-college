@@ -5,6 +5,27 @@ from pathlib import Path
 
 from . import config
 
+LOG_DETAIL_CHARS = 200   # activity-log line
+MD_DETAIL_CHARS = 300    # trace markdown, no highlight
+HIGHLIGHT_WINDOW = 100   # chars either side of a highlight hit
+
+
+def _flat(text: str) -> str:
+    return " ".join(text.split())
+
+
+def _clip(text: str, limit: int) -> str:
+    text = _flat(text)
+    return text if len(text) <= limit else text[:limit] + "…"
+
+
+def _window(text: str, needle: str, radius: int = HIGHLIGHT_WINDOW) -> str:
+    """Short excerpt of text centred on the first occurrence of needle, with … markers."""
+    text = _flat(text)
+    i = text.find(needle)
+    start, end = max(0, i - radius), min(len(text), i + len(needle) + radius)
+    return ("…" if start else "") + text[start:end] + ("…" if end < len(text) else "")
+
 
 @dataclass
 class Step:
@@ -30,14 +51,14 @@ class Tracer:
 
     def add(self, step: Step) -> None:
         self.steps.append(step)
-        self.log(self._line(step))
+        self.log(self._line(step, _clip(step.detail, LOG_DETAIL_CHARS)))
 
     @staticmethod
-    def _line(s: Step) -> str:
+    def _line(s: Step, detail: str) -> str:
         extra = ""
         if s.model:
             extra = f" [{s.model}{' FALLBACK' if s.fallback else ''}, {s.input_tokens}in/{s.output_tokens}out]"
-        return f"{s.kind}: {s.detail}{extra}"
+        return f"{s.kind}: {detail}{extra}"
 
     def total_tokens(self) -> int:
         return sum(s.input_tokens + s.output_tokens for s in self.steps)
@@ -52,9 +73,10 @@ class Tracer:
     def to_markdown(self, highlight: str | None = None) -> str:
         out = ["# Agent trace", "", f"Tokens: {self.total_tokens()}  Cost: ${self.cost_usd():.4f}", ""]
         for i, s in enumerate(self.steps, 1):
-            line = f"{i}. {self._line(s)}"
-            if highlight and highlight in s.detail:
-                line = f"**{line}**  ⚠ {highlight}"
+            if highlight and highlight in _flat(s.detail):
+                line = f"**{i}. {self._line(s, _window(s.detail, highlight))}**  ⚠ {highlight}"
+            else:
+                line = f"{i}. {self._line(s, _clip(s.detail, MD_DETAIL_CHARS))}"
             out.append(line)
         return "\n".join(out) + "\n"
 

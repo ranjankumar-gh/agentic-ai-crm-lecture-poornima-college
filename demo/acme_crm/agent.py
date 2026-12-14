@@ -55,9 +55,9 @@ def run_agent(client, db_path, task, *, tools_mode, system, model, tracer, appro
             try:
                 response = llm.call_messages(client, model=model, system=system,
                                              messages=messages, tools=tools, tracer=tracer)
-            except llm.DemoAPIError:
+            except llm.DemoAPIError as e:
                 _reject_pending(db_path)
-                tracer.log("API unavailable — pending drafts rejected")
+                tracer.log(f"API unavailable ({e.summary()}) — pending drafts rejected")
                 raise
             if response.stop_reason == "refusal":
                 return _finish(tracer, f"[refused] {llm._refusal_category(response)}")
@@ -72,7 +72,7 @@ def run_agent(client, db_path, task, *, tools_mode, system, model, tracer, appro
             for b in uses:
                 tracer.add(Step(kind="tool_call", detail=f"{b.name} {json.dumps(b.input)}"))
                 out, is_error = execute_tool(conn, b.name, b.input, mode=tools_mode)
-                tracer.add(Step(kind="tool_result", detail=out[:300]))
+                tracer.add(Step(kind="tool_result", detail=out))
                 if b.name == "draft_email_for_approval" and not is_error:
                     out = _gate_draft(conn, db_path, out, approve, tracer)
                 results.append({"type": "tool_result", "tool_use_id": b.id,

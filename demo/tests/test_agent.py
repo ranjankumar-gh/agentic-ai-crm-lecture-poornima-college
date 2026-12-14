@@ -109,3 +109,35 @@ def test_api_error_rejects_pending(env):
     with pytest.raises(llm.DemoAPIError):
         run(c, path, tr)
     assert [r["status"] for r in outbox(path) if r["id"] == eid] == ["rejected"]
+
+
+def _status_error(cls, code, msg):
+    import httpx2
+    resp = httpx2.Response(code, request=httpx2.Request("POST", "https://x"))
+    return cls(msg, response=resp, body=None)
+
+
+def test_find_stale_leads_payload_highlighted_in_trace(env):
+    path, tr = env
+    c = FakeClient([tool_use_response([("t1", "find_stale_leads", {})]), text_response("done")])
+    run(c, path, tr)
+    result = next(s for s in tr.steps if s.kind == "tool_result")
+    assert result.detail.find("ACME50") > 300  # payload sits past the old 300-char cut
+    md = tr.to_markdown(highlight="ACME50")
+    line = next(l for l in md.splitlines() if "tool_result" in l)
+    assert "ACME50" in line and line.startswith("**") and "⚠" in line
+    assert "…" in line and len(line) < 400
+
+
+def test_api_status_error_logged_with_type_and_code(tmp_path):
+    log = tmp_path / "a.log"
+    path = tmp_path / "agent.db"
+    db.reset(path)
+    tr = Tracer(log_path=log)
+    err = _status_error(anthropic.AuthenticationError, 401, "invalid x-api-key req_01Secret")
+    with pytest.raises(llm.DemoAPIError) as ei:
+        run(FakeClient([err]), path, tr)
+    assert ei.value.status == 401 and ei.value.exc_type == "AuthenticationError"
+    text = log.read_text(encoding="utf-8")
+    assert "AuthenticationError 401" in text and "invalid x-api-key" in text
+    assert "req_01Secret" not in text
