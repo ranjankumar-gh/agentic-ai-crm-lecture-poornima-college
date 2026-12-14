@@ -620,19 +620,19 @@
     <h2 class="title">The agent loop: decide, act, check the result, repeat</h2>
     <div class="plain">An agent is a model that runs in a loop. It chooses its own next step until the job is done.</div>
     <svg class="dg" viewBox="0 0 1000 280" role="img" aria-label="Agent loop: your task goes to the model; the model either finishes or asks for a tool; your code runs the tool; the result goes back to the model; repeat.">
-      <rect class="bx" x="0" y="110" width="170" height="60" rx="6"/><text class="t" x="16" y="137">Your task</text><text class="s" x="16" y="160">goal + tools</text>
+      <rect class="bx" x="0" y="110" width="170" height="60" rx="6"/><text class="t" x="16" y="137">1 Your task</text><text class="s" x="16" y="160">goal + tools</text>
       <path class="ln" d="M170,130 C230,120 240,50 286,45" marker-end="url(#ah)"/>
-      <rect class="bx acc" x="290" y="10" width="270" height="66" rx="6"/><text class="tw" x="308" y="38">Model decides</text><text class="sw" x="308" y="62">the next step</text>
+      <rect class="bx acc" x="290" y="10" width="270" height="66" rx="6"/><text class="tw" x="308" y="38">2 Model decides</text><text class="sw" x="308" y="62">the next step</text>
       <g data-steps="1,2">
         <path class="ln acc" d="M520,76 C580,112 650,130 716,140" marker-end="url(#aho)"/><text class="m" x="560" y="140">tool call</text>
-        <rect class="bx" x="720" y="110" width="280" height="66" rx="6" style="stroke:#16131f"/><text class="t" x="738" y="138">Your code runs</text><text class="s" x="738" y="162">the tool it asked for</text>
+        <rect class="bx" x="720" y="110" width="280" height="66" rx="6" style="stroke:#16131f"/><text class="t" x="738" y="138">3 Your code runs</text><text class="s" x="738" y="162">the tool it asked for</text>
         <path class="ln" d="M860,176 C860,236 700,250 566,240" marker-end="url(#ah)"/><text class="m" x="720" y="266">result</text>
-        <rect class="bx soft" x="290" y="204" width="270" height="66" rx="6"/><text class="t" x="308" y="232">Result goes back in</text><text class="s" x="308" y="256">as the next message</text>
+        <rect class="bx soft" x="290" y="204" width="270" height="66" rx="6"/><text class="t" x="308" y="232">4 Result goes back</text><text class="s" x="308" y="256">in as the next message</text>
         <path class="ln acc" d="M310,204 C250,170 250,110 300,80" marker-end="url(#aho)"/><text class="m" x="196" y="214">repeat</text>
       </g>
       <g data-steps="2">
         <path class="ln grn" d="M560,38 L716,38" marker-end="url(#ahg)"/><text class="m grn" x="574" y="28">no tool call</text>
-        <rect class="bx grnl" x="720" y="10" width="280" height="56" rx="6"/><text class="t grn" x="738" y="45">Done: final answer</text>
+        <rect class="bx grnl" x="720" y="10" width="280" height="56" rx="6"/><text class="t grn" x="738" y="45">5 Done: final answer</text>
       </g>
     </svg>
     <div class="row" data-steps="2"><span class="tick">→</span><span class="label">You give the goal and the tools. <b>The model chooses the order, and when to stop.</b></span></div>
@@ -1279,7 +1279,7 @@ writing quality, drift over time.</pre>
     14: ['⏱ 27:30', '30 seconds. Point at the lanes: code, model, person. Only step 4 uses the model.'],
     15: ['⏱ 28:00', 'Click 1: the problem on each level. Click 2: agents and the new risk.'],
     16: ['⏱ 31:00', 'Stay quiet for 20 seconds. Then move on.', 'If you are behind at 33:00, start cutting demos.'],
-    17: ['⏱ 33:00', 'Go round the loop once with the CRM task.', 'Stress: the model chooses the order and when to stop.'],
+    17: ['⏱ 33:00', 'Go round the loop once with the CRM task: 1 task, 2 model decides, 3 code runs the tool, 4 result goes back, then 2 again. 5 when no tool call.', 'Stress: the model chooses the order and when to stop.'],
     18: ['⏱ 35:00', '30 seconds. Point at box 2: tool calls in the reply mean run them and loop; no tool call means done.'],
     19: ['⏱ 36:00', 'Read only the highlighted line: your code runs the tool.'],
     20: ['⏱ 38:00', 'Demo 5 (about 4 min). Approve or reject each draft, and say why.', 'Point at the chat: each model call, tool call and approval appears as it happens. This is the agent loop from slide 17.', 'Point at the two highlighted rules in the prompt.'],
