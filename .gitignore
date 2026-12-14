@@ -235,3 +235,4 @@ activity.log
 recordings/
 scratch/
 eval_live.json
+last_trace.md
