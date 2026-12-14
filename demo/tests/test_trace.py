@@ -27,9 +27,10 @@ def test_markdown_highlight_and_save(tmp_path):
     t.add(Step("tool", "read lead L-001"))
     t.add(Step("tool", "send_email code ACME50"))
     md = t.to_markdown(highlight="ACME50")
-    lines = [l for l in md.splitlines() if "ACME50" in l]
-    assert lines and "**" in lines[0] or "⚠" in lines[0]
-    assert not any(("**" in l or "⚠" in l) for l in md.splitlines() if "L-001" in l)
+    hit = [l for l in md.splitlines() if "ACME50" in l]
+    assert len(hit) == 1 and "**" in hit[0] and "⚠" in hit[0]
+    miss = [l for l in md.splitlines() if "L-001" in l]
+    assert len(miss) == 1 and "**" not in miss[0] and "⚠" not in miss[0]
     p = tmp_path / "t.md"
     t.save(p)
     assert "ACME50" in p.read_text(encoding="utf-8")
@@ -93,7 +94,8 @@ def test_refusal_recorded_and_returned():
     r = llm.call_messages(FakeClient([refusal_response("bio")]), model=SONNET, system="s",
                           messages=[], tracer=t)
     assert r.stop_reason == "refusal"
-    assert "refus" in t.steps[0].detail.lower()
+    assert t.steps[0].kind == "refusal"
+    assert "cyber" not in t.steps[0].detail and "bio" in t.steps[0].detail
 
 
 def test_timeout_wrapped():
@@ -105,3 +107,9 @@ def test_timeout_wrapped():
 def test_tool_use_response_builder():
     r = tool_use_response([("t1", "list_leads", {})])
     assert r.content[0].name == "list_leads"
+
+
+def test_refusal_without_details_is_unknown():
+    r = refusal_response("x")
+    r.stop_details = None
+    assert llm.ask(FakeClient([r]), model=SONNET, system="s", user="q") == "[refused] unknown"

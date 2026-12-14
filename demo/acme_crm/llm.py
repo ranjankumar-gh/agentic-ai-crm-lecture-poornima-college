@@ -38,8 +38,9 @@ def call_messages(client, *, model, system, messages, tools=None, tracer=None):
         raise DemoAPIError(str(e)) from e
     if tracer:
         refused = response.stop_reason == "refusal"
-        detail = f"refused ({_refusal_category(response)})" if refused else f"llm call ({response.stop_reason})"
-        tracer.add(Step("llm", detail, model=response.model,
+        kind = "refusal" if refused else "llm"
+        detail = f"refused: {_refusal_category(response)}" if refused else f"llm call ({response.stop_reason})"
+        tracer.add(Step(kind, detail, model=response.model,
                         input_tokens=response.usage.input_tokens,
                         output_tokens=response.usage.output_tokens,
                         fallback=response.model != model))
