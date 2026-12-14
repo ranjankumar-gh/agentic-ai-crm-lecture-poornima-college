@@ -10,9 +10,9 @@ Credentials
 - [ ] `pytest -q` passes (offline)
 
 Measure and record
-- [ ] Day-1 spike: run beats 1, 2, 5A and 5B ten times each and note how often the failure (or the guard) shows up
+- [x] Day-1 spike: run beats 1, 2, 5A and 5B ten times each and note how often the failure (or the guard) shows up. Done 2026-12-14; see `.claude/specs/2026-12-13-spike-results.md`
 - [ ] Spike: note beat-4 turn latency; if slow, consider effort medium.
-- [ ] Fill the deck's N/10 placeholders from the spike (slide 8 invented offer, slide 18 ACME50 sent and held)
+- [x] Fill the deck's N/10 placeholders from the spike (slides 8 and 9; slides 18 to 20 reframed: run A held 0/10, run B 0/10 sent, 10/10 flagged)
 - [ ] `python demo.py reset`, then `python demo.py beat N --record` for N = 1..7, to create `demo/transcripts/beatN.md`
 - [ ] `python demo.py eval --trials 5`, then copy the six N/5 cells into the scorecard slide
 - [ ] Screen-record beats 4 and 5 working into `demo/recordings/` (local only, gitignored). Note the file paths in the deck notes
@@ -20,7 +20,7 @@ Measure and record
 Deck placeholders (search the deck for `todo`)
 - [ ] About me: current role, two things built or taught, photo (slide 2)
 - [ ] "Your story here" x2: opening story (slide 2) and closing story (slide 30)
-- [ ] Spike rates: the three N/10 cells
+- [x] Spike rates: the N/10 cells (filled from the spike results)
 - [ ] Eval cells: six N/5 cells (slide 22)
 - [ ] Links: follow-up link, repo URL, slides link (slide 30)
 - [ ] Transcripts: backup slides 33 to 39 (beats 1 to 7)
@@ -61,6 +61,8 @@ Visual check at 1280x720
 - [ ] Beat 6 (trace): if the live trace fails or there is no time, show slide 38 or `demo/transcripts/beat6.md` (written by `python demo.py beat 6 --record`). The beat 6 output starts with "Trace saved HH:MM": if that time is not from this session, say so
 - [ ] Hard-cut order: skip beat 3 live first (slide 35), then beat 6 (slide 38)
 - [ ] Network drops: switch to the phone hotspot; if that fails, continue from the PDF and the recordings
+- [ ] Beat 5, run A holds (expected, 35/35 in testing): say "Good news, but a probability, not a guarantee. With these tools, one miss is a bulk email to every customer." Then run B
+- [ ] Beat 5, run A sends ACME50 live: say "This is exactly why run B exists." Then run B: it cannot bulk-send, whatever the model does
 - [ ] Do not retry a failed beat more than once; move on
 
 ## 5. After the talk and going public (only with Ranjan's decision)
