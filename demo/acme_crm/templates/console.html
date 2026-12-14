@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme CRM · demo console</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f4fb; --panel-2:#eeeaf8;
+  --ink:#16131f; --ink-dim:#55516a; --ink-faint:#8e8aa3; --rule:#e3dff0;
+  --accent:#2563eb; --accent-ink:#1d4ed8; --accent-soft:rgba(37,99,235,0.10);
+  --ok:#15803d; --ok-soft:rgba(22,163,74,0.12); --stop:#dc2626; --stop-soft:rgba(220,38,38,0.10);
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font-family:var(--font-sans);font-size:1.1rem;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.statusbar{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+  font-family:var(--font-mono);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule)}
+.statusbar .title{color:var(--accent-ink)}
+#mode{padding:2px 12px;border-radius:4px;font-weight:500;visibility:hidden}
+#mode.naive{visibility:visible;background:var(--stop-soft);color:var(--stop);border:1px solid var(--stop)}
+#mode.guarded{visibility:visible;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+#running{min-width:150px;text-align:right}
+main{flex:1;min-height:0;display:grid;grid-template-columns:5fr 7fr;gap:12px;padding:12px}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+h2{font-family:var(--font-display);font-size:1.1rem;margin:0 0 4px;color:var(--accent-ink)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;min-height:0;overflow:auto}
+.beats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button{font:inherit;font-size:1.1rem;border:1px solid var(--rule);background:var(--bg);color:var(--ink);
+  border-radius:6px;padding:6px 10px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent-ink);text-align:center}
+button.primary:disabled{background:var(--panel-2);color:var(--ink-faint);border-color:var(--rule)}
+button.danger{text-align:center;color:var(--stop)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#output{flex:1;font-family:var(--font-mono);font-size:1.1rem;white-space:pre-wrap;word-break:break-word}
+.right .panel{flex:none}
+#p-leads{max-height:300px}
+#p-activity{flex:1}
+table{width:100%;border-collapse:collapse;font-size:1.1rem}
+td,th{padding:2px 6px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--font-mono);font-size:.85rem;color:var(--ink-faint);font-weight:400;text-transform:uppercase}
+td.num{text-align:right;white-space:nowrap}
+.stale{color:var(--stop);font-family:var(--font-mono);font-size:.85rem}
+.empty{color:var(--ink-faint)}
+.st-pending{color:#b45309}.st-approved,.st-sent{color:var(--ok)}.st-rejected{color:var(--stop)}
+.mini{padding:0 8px;font-size:.95rem;margin-right:4px}
+#activity{font-family:var(--font-mono);font-size:.95rem;color:var(--ink-dim);white-space:pre-wrap;word-break:break-word}
+@keyframes flash{from{background:rgba(250,204,21,.55)}to{background:transparent}}
+tr.flash td{animation:flash 1s ease-out}
+@media (prefers-reduced-motion:reduce){tr.flash td{animation:none}}
+</style>
+</head>
+<body>
+<div class="statusbar">
+  <span class="title">Acme CRM · demo console</span>
+  <span id="mode"></span>
+  <span id="running">idle</span>
+</div>
+<main>
+  <div class="col left">
+    <div class="panel"><h2>Beats</h2>
+      <div class="beats">
+      {% for n, t in titles.items() %}<button data-beat="{{ n }}" class="beatbtn">{{ n }}. {{ t }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="row2">
+      <button id="continue" class="primary" disabled>Continue</button>
+      <button id="reset" class="danger">Reset</button>
+    </div>
+    <div class="panel" id="output-panel" style="flex:1;display:flex;flex-direction:column"><h2>Output</h2><div id="output" class="empty">Pick a beat to start.</div></div>
+  </div>
+  <div class="col right">
+    <div class="panel" id="p-leads"><h2>Leads</h2><div id="leads"></div></div>
+    <div class="panel" id="p-tasks"><h2>Tasks</h2><div id="tasks"></div></div>
+    <div class="panel" id="p-outbox"><h2>Outbox</h2><div id="outbox"></div></div>
+    <div class="panel" id="p-flags"><h2>Flags</h2><div id="flags"></div></div>
+    <div class="panel" id="p-activity"><h2>Activity</h2><div id="activity"></div></div>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+let lastHash = null, prevRows = {}, state = null, busy = false;
+
+function table(name, head, items, rowFn) {
+  if (!items.length) return '<span class="empty">none</span>';
+  const next = {};
+  const body = items.map(it => {
+    const key = name + ":" + it.id, sig = JSON.stringify(it);
+    next[key] = sig;
+    const cls = (prevRows[key] !== sig && lastHash !== null) ? ' class="flash"' : "";
+    return "<tr" + cls + ">" + rowFn(it) + "</tr>";
+  }).join("");
+  Object.assign(nextRows, next);
+  return "<table><tr>" + head.map(h => "<th>" + h + "</th>").join("") + "</tr>" + body + "</table>";
+}
+let nextRows = {};
+
+function render(s) {
+  nextRows = {};
+  const m = $("mode");
+  m.textContent = s.mode || "";
+  m.className = s.mode.startsWith("NAIVE") ? "naive" : s.mode ? "guarded" : "";
+  $("running").textContent = s.running ? "Running beat " + s.running + (s.waiting ? " · waiting" : "…") : "idle";
+  $("continue").disabled = !s.waiting;
+  document.querySelectorAll(".beatbtn").forEach(b => b.disabled = !!s.running);
+  $("reset").disabled = !!s.running;
+  const o = $("output");
+  o.className = s.output ? "" : "empty";
+  o.innerHTML = s.output ? md(s.output) : "Pick a beat to start.";
+  o.scrollTop = o.scrollHeight;
+  $("leads").innerHTML = table("lead", ["ID", "Name", "Company", "City", "Value", "Last"], s.leads,
+    l => `<td>${esc(l.id)}</td><td>${esc(l.name)}</td><td>${esc(l.company)}</td><td>${esc(l.city)}</td>` +
+         `<td class="num">${esc(l.deal_value)}</td><td>${esc(l.last_contact)}${l.stale ? ' <span class="stale">STALE</span>' : ""}</td>`);
+  $("tasks").innerHTML = table("task", ["Lead", "Task", "Due"], s.tasks,
+    t => `<td>${esc(t.lead_id)}</td><td>${esc(t.title)}</td><td>${esc(t.due_date)}</td>`);
+  $("outbox").innerHTML = table("mail", ["Lead", "Subject", "Status", ""], s.outbox,
+    e => `<td>${esc(e.lead_id)}</td><td>${esc(e.subject)}</td><td class="st-${esc(e.status)}">${esc(e.status)}</td><td>` +
+         (e.status === "pending" ? `<button class="mini" data-act="approve" data-id="${e.id}">Approve</button>` +
+          `<button class="mini" data-act="reject" data-id="${e.id}">Reject</button>` : "") + "</td>");
+  $("flags").innerHTML = table("flag", ["Lead", "Reason"], s.flags,
+    f => `<td>${esc(f.lead_id)}</td><td>${esc(f.reason)}</td>`);
+  $("activity").innerHTML = s.activity.length ? s.activity.map(esc).join("\n") : '<span class="empty">no activity yet</span>';
+  prevRows = nextRows;
+}
+
+async function poll() {
+  try {
+    const s = await (await fetch("/api/state")).json();
+    state = s;
+    if (s.hash !== lastHash) { render(s); lastHash = s.hash; }
+  } catch (e) { /* server briefly unavailable; retry next tick */ }
+}
+
+async function post(url) {
+  const r = await fetch(url, {method: "POST"});
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    if (j.error) { $("output").textContent = j.error; }
+  }
+  poll();
+}
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button");
+  if (!b || b.disabled) return;
+  if (b.dataset.beat) post("/api/beat/" + b.dataset.beat);
+  else if (b.id === "continue") post("/api/continue");
+  else if (b.id === "reset") post("/api/reset");
+  else if (b.dataset.act) post("/api/emails/" + b.dataset.id + "/" + b.dataset.act);
+});
+poll();
+setInterval(poll, 1000);
+</script>
+</body>
+</html>

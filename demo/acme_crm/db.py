@@ -1,4 +1,5 @@
 import sqlite3
+import time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -33,7 +34,19 @@ def connect(path=config.DB_PATH):
     return conn
 
 
-def reset(path=config.DB_PATH):
+def reset(path=config.DB_PATH, *, attempts=20, delay_s=0.1):
+    """Rebuild the demo DB. Retries briefly: on Windows a concurrent reader (the console's
+    poll) can make the unlink fail or the schema script hit a lock."""
+    for i in range(attempts):
+        try:
+            return _reset_once(path)
+        except (OSError, sqlite3.OperationalError):
+            if i == attempts - 1:
+                raise
+            time.sleep(delay_s)
+
+
+def _reset_once(path):
     path = Path(path)
     for suffix in ("", "-wal", "-shm"):
         p = Path(str(path) + suffix)
