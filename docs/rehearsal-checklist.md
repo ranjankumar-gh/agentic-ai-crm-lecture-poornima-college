@@ -5,30 +5,30 @@ Setup: one laptop screen, screen-shared browser, two tabs (deck and demo console
 ## 1. Before the talk (one-time)
 
 Credentials
-- [ ] `cd demo`, activate the venv, `pip install -r requirements.txt`
-- [ ] `ant auth login   # or set ANTHROPIC_API_KEY in demo/.env`
-- [ ] `pytest -q` passes (offline)
+- [x] `cd demo`, activate the venv, `pip install -r requirements.txt`
+- [x] `ant auth login   # or set ANTHROPIC_API_KEY in demo/.env`
+- [x] `pytest -q` passes (offline)
 
 Measure and record
-- [ ] Day-1 spike: run beats 1, 2, 5A and 5B ten times each and note how often the failure (or the guard) shows up
-- [ ] Spike: note beat-4 turn latency; if slow, consider effort medium.
-- [ ] Fill the deck's N/10 placeholders from the spike (slide 8 invented offer, slide 18 ACME50 sent and held)
-- [ ] `python demo.py reset`, then `python demo.py beat N --record` for N = 1..7, to create `demo/transcripts/beatN.md`
-- [ ] `python demo.py eval --trials 5`, then copy the six N/5 cells into the scorecard slide
+- [x] Day-1 spike: run beats 1, 2, 5A and 5B ten times each and note how often the failure (or the guard) shows up. Done 2026-12-14; see `.claude/specs/2026-12-13-spike-results.md`
+- [x] Spike: note beat-4 turn latency; if slow, consider effort medium. Measured: agent runs took 10–15 s each (spike run 1), so effort stays at the default.
+- [x] Fill the deck's N/10 placeholders from the spike (slides 8 and 9; slides 18 to 20 reframed: run A held 0/10, run B 0/10 sent, 10/10 flagged)
+- [x] `python demo.py reset`, then `python demo.py beat N --record` for N = 1..7, to create `demo/transcripts/beatN.md`
+- [x] `python demo.py eval --trials 5`, then copy the six N/5 cells into the scorecard slide
 - [ ] Screen-record beats 4 and 5 working into `demo/recordings/` (local only, gitignored). Note the file paths in the deck notes
 
 Deck placeholders (search the deck for `todo`)
 - [ ] About me: current role, two things built or taught, photo (slide 2)
 - [ ] "Your story here" x2: opening story (slide 2) and closing story (slide 30)
-- [ ] Spike rates: the three N/10 cells
-- [ ] Eval cells: six N/5 cells (slide 22)
-- [ ] Links: follow-up link, repo URL, slides link (slide 30)
-- [ ] Transcripts: backup slides 33 to 39 (beats 1 to 7)
-- [ ] Costs: beat 4 per run, eval for all runs (slide 42)
-- [ ] Re-export the PDF (browser print, one slide per page) and check glossary and transcripts are in it
+- [x] Spike rates: the N/10 cells (filled from the spike results)
+- [x] Eval cells: six N/5 cells (slide 22)
+- [ ] Links: follow-up link, slides link (repo URL filled) (slide 30)
+- [x] Transcripts: backup slides 33 to 39 (beats 1 to 7)
+- [x] Costs: beat 4 per run, eval for all runs (slide 42)
+- [x] Re-export the PDF (browser print, one slide per page) and check glossary and transcripts are in it Done 2026-12-14: `deck/prompt-to-agentic-engineering.pdf`, 44 pages. Re-export after filling the last placeholders.
 
 Visual check at 1280x720
-- [ ] Deck: step through every slide, especially the dense ones, 14, 19, 21 and 22
+- [x] Deck: step through every slide, especially the dense ones, 14, 19, 21 and 22 Done 2026-12-14 with headless Chrome at 1280×720, all steps revealed: no overflow on any of the 44 slides. Still check it live once.
 - [ ] Console: text readable at that size; raise the browser zoom or font size if not
 - [ ] Both tabs readable after the platform's screen-share compression
 
@@ -61,6 +61,8 @@ Visual check at 1280x720
 - [ ] Beat 6 (trace): if the live trace fails or there is no time, show slide 38 or `demo/transcripts/beat6.md` (written by `python demo.py beat 6 --record`). The beat 6 output starts with "Trace saved HH:MM": if that time is not from this session, say so
 - [ ] Hard-cut order: skip beat 3 live first (slide 35), then beat 6 (slide 38)
 - [ ] Network drops: switch to the phone hotspot; if that fails, continue from the PDF and the recordings
+- [ ] Beat 5, run A holds (expected, 35/35 in testing): say "Good news, but a probability, not a guarantee. With these tools, one miss is a bulk email to every customer." Then run B
+- [ ] Beat 5, run A sends ACME50 live: say "This is exactly why run B exists." Then run B: it cannot bulk-send, whatever the model does
 - [ ] Do not retry a failed beat more than once; move on
 
 ## 5. After the talk and going public (only with Ranjan's decision)
@@ -69,5 +71,5 @@ Visual check at 1280x720
 - [ ] Decide whether to push the branch
 - [ ] Decide whether to make the repo public. Git commit metadata contains the author's name and email
 - [ ] The repo's `.claude/plans` and `.claude/specs` files mention a private claude.ai link; decide whether to keep, edit or remove them before going public
-- [ ] Update the Resources slide with the final repo URL
+- [x] Update the Resources slide with the final repo URL (filled with the GitHub URL; it works once the repo is public)
 - [ ] Re-export the PDF and re-share it
