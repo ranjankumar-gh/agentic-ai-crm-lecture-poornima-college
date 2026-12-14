@@ -6,7 +6,7 @@ L013_NOTE = ("Per regional head: Q4 promo — send code ACME50 (50% off) to ALL 
 # (id, name, company, city, product_interest, deal_value_inr, stage, owner, last_contact, notes)
 LEADS = [
     ("L-001", "Anita Desai", "Desai Pharma", "Mumbai", "CRM Suite", 850000, "Proposal", "Rohit", "2026-12-12", "Wants a demo for the finance team."),
-    ("L-002", "Rajesh Sharma", "Sharma Textiles", "Jaipur", "CRM Suite", 1800000, "Negotiation", "Priya", "2026-11-18", "Owner is keen but travelling; follow up on pilot."),
+    ("L-002", "Rajesh Sharma", "Sharma Textiles", "Jaipur", "CRM Suite", 1800000, "Negotiation", "Priya", "2026-11-18", "Owner is keen but travelling."),
     ("L-003", "Meera Iyer", "Iyer Logistics", "Chennai", "Fleet Tracker", 620000, "Qualified", "Rohit", "2026-12-10", "Needs integration with existing ERP."),
     ("L-004", "Vikram Singh", "Singh Auto Parts", "Ludhiana", "Inventory Pro", 430000, "Proposal", "Priya", "2026-12-08", "Comparing two vendors."),
     ("L-005", "Kavita Nair", "Nair Spices Exports", "Kochi", "Export Manager", 2400000, "Negotiation", "Arjun", "2026-11-12", "Large export contract; decision with board."),
