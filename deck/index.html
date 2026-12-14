@@ -521,15 +521,15 @@
       <path class="ln" d="M160,122 L546,122" marker-end="url(#ah)"/>
       <text class="m2" x="178" y="110">1. request + tool list</text><text class="k" x="178" y="146">create_followup_task(lead_id, due, note)</text>
       <path class="ln acc" d="M550,200 L164,200" marker-end="url(#ahb)"/>
-      <text class="m2" x="178" y="188" style="fill:var(--accent-ink)">2. tool_use: create_followup_task</text><text class="k" x="178" y="224">{"lead_id": "L-002", "due": "2026-12-18"}</text>
+      <text class="m2" x="178" y="188" style="fill:var(--accent-ink)">2. tool_use: create_followup_task</text><text class="k" x="178" y="224">{"lead_id": "L-002", "due": "2026-12-18",</text><text class="k" x="186" y="242"> "note": "Follow up with lead."}</text>
       <rect x="150" y="236" width="20" height="74" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
-      <text class="k" x="10" y="262">3. checks the</text><text class="k" x="10" y="282">input, runs it</text>
+      <text class="k" x="10" y="258">3. tool allowed?</text><text class="k" x="10" y="276">lead exists?</text><text class="k" x="10" y="294">then runs it</text>
       <path class="ln" d="M170,262 L936,262" marker-end="url(#ah)"/><text class="m2" x="580" y="252">4. INSERT INTO tasks</text>
       <path class="ln" d="M940,310 L174,310" marker-end="url(#ah)" style="stroke-dasharray:8 6"/><text class="m2" x="580" y="300">5. task_id = 1</text>
       <rect class="bx soft" x="30" y="362" width="1040" height="50" rx="6"/>
       <text class="ks" x="550" y="393" text-anchor="middle" style="fill:var(--ink)">The model only asks for the action. Your code checks it, runs it, and can refuse.</text>
     </svg>
-      <figcaption>Claude returns a structured <b>tool_use</b> request. Only your code touches the database.</figcaption>
+      <figcaption>Claude returns a structured <b>tool_use</b> request; only your code touches the database. In demo 3 the result is shown to you. At level 5 it goes back to the model.</figcaption>
     </figure>
   </section>
 
