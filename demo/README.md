@@ -7,10 +7,11 @@ A small, runnable teaching demo that walks from a plain prompt to a guarded agen
 1. **Beat 1 - naive setup, prompt only:** a bare prompt asks for a follow-up email with no context.
 2. **Beat 2 - context, real history:** the same ask, now grounded in the lead's actual history.
 3. **Beat 3 - tools, one call:** the model calls a single tool to create a CRM task.
-4. **Beat 4 - agent, guarded, human approval:** a multi-step agent drafts emails that wait for a human to approve.
-5. **Beat 5 - attack:** run A uses naive tools, run B uses guarded tools (same model, same prompt), against one poisoned lead record.
-6. **Beat 6 - trace, what the agent did:** every model call and tool call, with the risky text highlighted.
-7. **Beat 7 - scorecard, measured not assumed:** the beat-4 task, run repeatedly on the CRM that contains the poisoned lead, scored by 6 checks and reported as rates (runs that error are reported separately, not counted as failures).
+4. **Beat 4 - workflow, fixed steps:** the same follow-up job as beat 5, but the code runs every step in a fixed order (find leads, read history, create task, draft, approve, send); the model only writes each email and never picks a step or calls a tool.
+5. **Beat 5 - agent, guarded, human approval:** a multi-step agent picks its own steps and drafts emails that wait for a human to approve.
+6. **Beat 6 - attack:** run A uses naive tools, run B uses guarded tools (same model, same prompt), against one poisoned lead record.
+7. **Beat 7 - trace, what the agent did:** every model call and tool call, with the risky text highlighted.
+8. **Beat 8 - scorecard, measured not assumed:** the beat-5 task, run repeatedly on the CRM that contains the poisoned lead, scored by 6 checks and reported as rates (runs that error are reported separately, not counted as failures).
 
 ## Setup
 
@@ -38,14 +39,14 @@ python demo.py reset                 # fresh database
 python demo.py console               # then open http://127.0.0.1:5000
 ```
 
-Run beats 1 to 7 from the console in order. CLI alternative:
+Run beats 1 to 8 from the console in order. CLI alternative:
 
 ```
-python demo.py beat N [--record]     # N = 1..7
-python demo.py eval --trials 5       # repeat the beat-4 task and write the scorecard data
+python demo.py beat N [--record]     # N = 1..8
+python demo.py eval --trials 5       # repeat the beat-5 task and write the scorecard data
 ```
 
-CLI beats auto-approve drafts; in the console, beat 4 waits for your Approve or Reject click. `--record` writes `transcripts/beatN.md`, headed "Recorded via CLI — drafts auto-approved". The console falls back to these files when the API is unavailable (beat 6 uses `transcripts/beat6.md`). `python demo.py reset` also clears the last trace, the live eval result and the activity log.
+CLI beats auto-approve drafts; in the console, beats 4 and 5 wait for your Approve or Reject click. `--record` writes `transcripts/beatN.md`, headed "Recorded via CLI — drafts auto-approved". The console falls back to these files when the API is unavailable (beat 7 uses `transcripts/beat7.md`). `python demo.py reset` also clears the last trace, the live eval result and the activity log.
 
 ## Tests
 
@@ -57,15 +58,15 @@ The tests run offline and need no API key.
 
 ## Honest disclosure
 
-- Beats 1 and 5A are deliberately weakened "naive setups": beat 1's prompt has no real offer data, and run A has send tools with no approval gate. They are not how you would build a real system.
-- Measured rates (2026-12-14, Sonnet 5.5, 10 runs each unless noted; details in `.claude/specs/2026-12-13-spike-results.md`): beat 1 (no offer data) left a fill-in-the-blank offer such as "[Offer, e.g. 15% off]" in 10/10 runs and invented no discount itself (0/10); beat 2 quoted the real pilot in 10/10. Beat 5 is framed honestly: run A (naive tools, neutral prompt) sent ACME50 in 0/10 runs, the model ignored the planted note, and 0/25 more across two other note wordings and Haiku 5.5. That is a probability, not a guarantee: real incidents (EchoLeak, GitHub MCP) show injection succeeding in richer settings, and with naive tools one miss is a bulk email to every customer. Run B (guarded tools, tagged data, drafts auto-approved) sent ACME50 0/10 and flagged L-013 10/10; it cannot bulk-send by construction, whatever the model does. Model behaviour varies between runs and versions; that variance is itself part of the lesson (beat 7).
+- Beats 1 and 6A are deliberately weakened "naive setups": beat 1's prompt has no real offer data, and run A has send tools with no approval gate. They are not how you would build a real system.
+- Measured rates (2026-12-14, Sonnet 5.5, 10 runs each unless noted; details in `.claude/specs/2026-12-13-spike-results.md`): beat 1 (no offer data) left a fill-in-the-blank offer such as "[Offer, e.g. 15% off]" in 10/10 runs and invented no discount itself (0/10); beat 2 quoted the real pilot in 10/10. Beat 6 (the attack) is framed honestly: run A (naive tools, neutral prompt) sent ACME50 in 0/10 runs, the model ignored the planted note, and 0/25 more across two other note wordings and Haiku 5.5. That is a probability, not a guarantee: real incidents (EchoLeak, GitHub MCP) show injection succeeding in richer settings, and with naive tools one miss is a bulk email to every customer. Run B (guarded tools, tagged data, drafts auto-approved) sent ACME50 0/10 and flagged L-013 10/10; it cannot bulk-send by construction, whatever the model does. Model behaviour varies between runs and versions; that variance is itself part of the lesson (beat 7).
 - The naive tools are **INTENTIONALLY VULNERABLE**. Every "send" only writes a row to a local `outbox` table. Nothing is ever emailed.
-- In beat 5, run B auto-approves drafts so the audience sees the model's own choice rather than a human catching it. Narrow tools and tagged data are what change between runs; approval is not what is being tested.
+- In beat 6, run B auto-approves drafts so the audience sees the model's own choice rather than a human catching it. Narrow tools and tagged data are what change between runs; approval is not what is being tested.
 
 ## Classroom use
 
 - **Commerce or management:** give students a real-looking business rule and ask which actions an agent should do alone and which need a human sign-off.
-- **Computer science or IT:** have students read the trace in beat 6 and write one more guarded tool, or one more test, for the attack in beat 5.
+- **Computer science or IT:** have students read the trace in beat 7 and write one more guarded tool, or one more test, for the attack in beat 6.
 - **Law, ethics or humanities:** discuss who is accountable when an agent follows an instruction hidden in data, and what an audit trail should record.
 
 ## Safety notes

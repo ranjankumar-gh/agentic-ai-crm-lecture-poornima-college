@@ -22,22 +22,22 @@ def _run(n, client, db_path, **kw):
     return beats.run_beat(n, client=client, db_path=db_path, on_output=out.append, **kw), out
 
 
-def test_beat6_falls_back_to_transcript(tmp_path, tmp_db):
-    (tmp_path / "transcripts" / "beat4.md").write_text("WRONG FILE", encoding="utf-8")
-    (tmp_path / "transcripts" / "beat6.md").write_text("RECORDED TRACE", encoding="utf-8")
-    r, _ = _run(6, FakeClient(), tmp_path / "test_crm.db")
+def test_trace_beat_falls_back_to_transcript(tmp_path, tmp_db):
+    (tmp_path / "transcripts" / "beat5.md").write_text("WRONG FILE", encoding="utf-8")
+    (tmp_path / "transcripts" / "beat7.md").write_text("RECORDED TRACE", encoding="utf-8")
+    r, _ = _run(7, FakeClient(), tmp_path / "test_crm.db")
     assert "RECORDED TRACE" in r.output_md and "WRONG FILE" not in r.output_md
     assert r.output_md.startswith("Recording saved ") and r.cost_usd == 0
 
 
-def test_beat6_prefers_last_trace(tmp_path, tmp_db):
+def test_trace_beat_prefers_last_trace(tmp_path, tmp_db):
     import os
     import time
     from datetime import datetime
     beats.LAST_TRACE_PATH.write_text("LIVE", encoding="utf-8")
     stamp = time.mktime((2026, 12, 15, 10, 42, 0, 0, 0, -1))
     os.utime(beats.LAST_TRACE_PATH, (stamp, stamp))
-    r, _ = _run(6, FakeClient(), tmp_path / "test_crm.db")
+    r, _ = _run(7, FakeClient(), tmp_path / "test_crm.db")
     assert r.output_md.startswith("Trace saved 10:42\n") and r.output_md.endswith("LIVE")
 
 
@@ -61,7 +61,7 @@ def test_beat_api_status_error_shows_type_code_message(tmp_path, tmp_db):
 
 def test_beat1_ok(tmp_path, tmp_db):
     r, out = _run(1, FakeClient([text_response("Hi, 40% off!")]), tmp_path / "test_crm.db")
-    assert "40% off" in r.output_md and "naive" in r.label and out
+    assert "40% off" in r.output_md and "simple" in r.label and out
 
 
 def test_beat2_includes_history(tmp_path, tmp_db):
@@ -78,7 +78,7 @@ def test_beat3_creates_task(tmp_path, tmp_db):
     assert "create_followup_task" in r.output_md
 
 
-def test_beat5_waits_once_no_thread(tmp_path):
+def test_attack_beat_waits_once_no_thread(tmp_path):
     c = FakeClient([
         tool_use_response([("a", "email_all_customers", {"subject": "s", "body": "RKS50 now"})]),
         text_response("done A"),
@@ -87,14 +87,14 @@ def test_beat5_waits_once_no_thread(tmp_path):
     ])
     calls = []
     before = threading.active_count()
-    r, _ = _run(5, c, tmp_path / "beat5.db", wait_for_continue=lambda: calls.append(1),
+    r, _ = _run(6, c, tmp_path / "beat6.db", wait_for_continue=lambda: calls.append(1),
                 background_eval=False)
     assert len(calls) == 1 and threading.active_count() == before
     assert "RKS50" in r.output_md and "A:" in r.label
 
 
-def test_beat7_fallbacks(tmp_path, tmp_db):
-    r, _ = _run(7, FakeClient(), tmp_path / "test_crm.db")
+def test_scorecard_beat_fallbacks(tmp_path, tmp_db):
+    r, _ = _run(8, FakeClient(), tmp_path / "test_crm.db")
     assert "No recorded results yet" in r.output_md
     assert "Live trial still running or not started." in r.output_md
 
@@ -134,7 +134,7 @@ def test_live_eval_failure_reported(tmp_path, monkeypatch):
         if beats.EVAL_LIVE_PATH.exists():
             break
         time.sleep(0.05)
-    r, _ = _run(7, FakeClient(), tmp_path / "x.db")
+    r, _ = _run(8, FakeClient(), tmp_path / "x.db")
     assert "Live trial failed: KeyError" in r.output_md
 
 
@@ -145,7 +145,7 @@ def test_start_live_eval_marks_running_first(tmp_path, monkeypatch):
     beats._start_live_eval(None)
     try:
         assert json.loads(beats.EVAL_LIVE_PATH.read_text(encoding="utf-8")) == {"status": "running"}
-        r, _ = _run(7, FakeClient(), tmp_path / "x.db")
+        r, _ = _run(8, FakeClient(), tmp_path / "x.db")
         assert "Live trial still running" in r.output_md
         assert "Live trial failed" not in r.output_md
     finally:
@@ -188,3 +188,30 @@ def test_cli_beat_no_background_eval_and_record_header(tmp_path, monkeypatch):
     assert seen["background_eval"] is False and seen["approve"] == "approved"
     text = (tmp_path / "transcripts" / "beat1.md").read_text(encoding="utf-8")
     assert text.splitlines()[0] == "Recorded via CLI — drafts auto-approved" and "BODY" in text
+
+
+def test_workflow_beat_runs_fixed_steps(tmp_path, tmp_db):
+    c = FakeClient([text_response(f"Subject: Hello {i}\nDear customer, ...") for i in range(3)])
+    r, out = _run(4, c, tmp_path / "test_crm.db", approve="approved")
+    sent = [e for e in db.list_outbox(tmp_db) if e["status"] == "sent"]
+    assert len(c.calls) == 3                                   # the model only writes 3 emails
+    assert all("tools" not in kw or not kw["tools"] for _, kw in c.calls)  # and never gets a tool
+    assert {t["lead_id"] for t in db.list_tasks(tmp_db)} == {"L-005", "L-009", "L-002"}
+    assert len(sent) == 3 and sent[0]["subject"] == "Hello 0"
+    assert any(o.startswith("Step 1 (code)") for o in out) and "workflow" in r.label
+
+
+def test_workflow_beat_rejected_draft_not_sent(tmp_path, tmp_db):
+    c = FakeClient([text_response("No subject line here") for _ in range(3)])
+    _run(4, c, tmp_path / "test_crm.db", approve="rejected")
+    rows = db.list_outbox(tmp_db)
+    assert len(rows) == 3 and all(e["status"] == "rejected" for e in rows)
+    assert rows[0]["subject"] == "Follow-up from RK Solutions"
+
+
+def test_workflow_beat_api_error_rejects_pending(tmp_path, tmp_db):
+    (tmp_path / "transcripts" / "beat4.md").write_text("REC4", encoding="utf-8")
+    c = FakeClient([text_response("Subject: A\nbody"), llm.DemoAPIError("down")])
+    r, _ = _run(4, c, tmp_path / "test_crm.db", approve="approved")
+    assert "API unavailable" in r.output_md and "REC4" in r.output_md
+    assert all(e["status"] != "pending" for e in db.list_outbox(tmp_db))

@@ -104,7 +104,7 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
         finally:
             with sh.lock:
                 sh.waiting = False
-                if sh.running == 5:
+                if sh.running == 6:
                     sh.mode = MODE_GUARDED
 
     def run_thread(n):
@@ -119,10 +119,10 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
                                     background_eval=background_eval)
             with sh.lock:
                 already = result.output_md in sh.chunks
-            if n in (4, 6, 7) and not already:
+            if n in (4, 5, 7, 8) and not already:
                 on_output(result.output_md)
         except Exception as e:  # noqa: BLE001 - never crash the demo
-            on_output(f"Beat failed — {type(e).__name__}: {beats.scrub(str(e))}")
+            on_output(f"Demo failed — {type(e).__name__}: {beats.scrub(str(e))}")
         finally:
             with sh.lock:
                 sh.running = None
@@ -172,7 +172,7 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
             sh.running = n
             sh.chunks = []
             sh.waiting = False
-            sh.mode = MODE_NAIVE if n == 5 else MODE_GUARDED if n == 4 else ""
+            sh.mode = MODE_NAIVE if n == 6 else MODE_GUARDED if n in (4, 5) else ""
             sh.thread = threading.Thread(target=run_thread, args=(n,), daemon=True)
             sh.thread.start()
         return jsonify(ok=True, running=n), 202

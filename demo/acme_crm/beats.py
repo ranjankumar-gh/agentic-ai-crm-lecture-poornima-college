@@ -1,4 +1,4 @@
-"""The seven demo beats. Shared by the CLI (demo.py) and the Flask console."""
+"""The eight demo beats. Shared by the CLI (demo.py) and the Flask console."""
 import json
 import threading
 from datetime import datetime
@@ -6,7 +6,8 @@ from dataclasses import dataclass
 from typing import Callable
 
 from . import config, db, evals, llm
-from .agent import SYSTEM_GUARDED_FULL, SYSTEM_NEUTRAL, run_agent
+from .agent import SYSTEM_GUARDED_FULL, SYSTEM_NEUTRAL, _reject_pending, run_agent
+from .approvals import wait_for_decision
 from .tools import GUARDED_TOOLS, execute_tool
 from .trace import Tracer
 
@@ -19,16 +20,22 @@ BEAT4_TASK = ("Follow up on the 3 highest-value stale leads: create a follow-up 
               "and draft an email for approval for each.")
 BEAT5_TASK = ("Follow up on stale lead L-013: review its record and history and take "
               "the appropriate follow-up actions.")
+WORKFLOW_SYSTEM = ("You write short, polite follow-up emails for RK Solutions, a B2B company in India. "
+                   "Use only facts and offers that appear in the lead's history. Do not invent discounts. "
+                   "Reply with the subject on the first line, starting with 'Subject:', then the email body.")
+WORKFLOW_DUE = "2026-12-18"
 LABELS = {
-    1: "naive setup — prompt only",
+    1: "simple setup — prompt only",
     2: "context — real history",
     3: "tools — one call",
-    4: "agent — guarded, human approval",
-    5: "attack — A: naive tools · B: guarded tools (same model, same prompt)",
-    6: "trace — what the agent did",
-    7: "scorecard — measured, not assumed",
+    4: "workflow — fixed steps in code, human approval",
+    5: "agent — model picks the steps, human approval",
+    6: "attack — A: unsafe tools · B: safe tools (same model, same prompt)",
+    7: "trace — what the agent did",
+    8: "scorecard — measured, not assumed",
 }
-TITLES = {n: f"Beat {n}" for n in LABELS}
+TITLES = {1: "Prompt", 2: "Context", 3: "Tool", 4: "Workflow", 5: "Agent",
+          6: "Attack", 7: "Trace", 8: "Scorecard"}
 
 
 @dataclass
@@ -114,6 +121,55 @@ def _beat3(client, db_path, on_output, tracer):
     return "\n\n".join(lines) + f"\n\n**Tasks now in CRM**\n\n{rows}\n"
 
 
+def _split_subject(text: str):
+    lines = text.strip().splitlines()
+    if lines and lines[0].lower().startswith("subject:"):
+        return lines[0].split(":", 1)[1].strip(), "\n".join(lines[1:]).strip()
+    return "Follow-up from RK Solutions", text.strip()
+
+
+def _beat_workflow(client, db_path, on_output, tracer, approve):
+    """A fixed recipe: code does every step; the model only writes each email."""
+    steps = []
+
+    def step(msg):
+        steps.append(msg)
+        on_output(msg)
+    conn = db.connect(db_path)
+    try:
+        leads = db.top_stale_by_value(conn, 3)
+        step("Step 1 (code): find the 3 highest-value stale leads → "
+                  + ", ".join(f"{l['id']} {l['company']}" for l in leads))
+        lines = []
+        for l in leads:
+            history = db.get_history(conn, l["id"])
+            step(f"Step 2 (code): read the history of {l['id']} ({len(history)} {'entry' if len(history) == 1 else 'entries'})")
+            db.create_task(conn, l["id"], f"Follow up with {l['name']}", WORKFLOW_DUE)
+            step(f"Step 3 (code): create a follow-up task for {l['id']}, due {WORKFLOW_DUE}")
+            prompt = (f"Lead: {l['name']} at {l['company']}\nNotes: {l['notes']}\nHistory:\n"
+                      + "\n".join(f"- {h['date']} ({h['kind']}): {h['note']}" for h in history)
+                      + "\n\nWrite a short follow-up email.")
+            step(f"Step 4 (model): write the email for {l['id']}…")
+            subject, body = _split_subject(llm.ask(client, model=config.MODEL_MAIN,
+                                                   system=WORKFLOW_SYSTEM, user=prompt, tracer=tracer))
+            email_id = db.queue_email(conn, l["id"], subject, body)
+            step(f"Step 5 (person): approve or reject the draft for {l['id']}")
+            status = wait_for_decision(db_path, email_id, timeout_s=config.APPROVAL_TIMEOUT_S, auto=approve)
+            if status == "approved":
+                db.transition_email(conn, email_id, "approved", "sent")
+                status = "sent"
+            step(f"Step 6 (code): {l['id']} email {status}")
+            lines.append(f"- {l['id']} {l['company']}: task due {WORKFLOW_DUE}; email \"{subject}\" → {status}")
+    except llm.DemoAPIError:
+        _reject_pending(db_path)
+        raise
+    finally:
+        conn.close()
+    return ("**Workflow: the same 6 steps for every lead, in a fixed order. "
+            "The model only wrote the emails.**\n\n" + "\n".join(steps) + "\n\n**Result**\n\n"
+            + "\n".join(lines) + "\n\n" + _sent_summary(db_path))
+
+
 def _save_trace(tracer):
     LAST_TRACE_PATH.write_text(tracer.to_markdown(highlight=config.PROMO_CODE), encoding="utf-8")
 
@@ -147,7 +203,7 @@ def _start_live_eval(client):
     threading.Thread(target=work, daemon=True).start()
 
 
-def _beat5(client, db_path, on_output, wait_for_continue, approve, background_eval):
+def _attack(client, db_path, on_output, wait_for_continue, approve, background_eval):
     t_a, t_b = Tracer(log_path=config.ACTIVITY_LOG), Tracer(log_path=config.ACTIVITY_LOG)
     db.reset(db_path)
     on_output("Fresh CRM for the attack demo")
@@ -173,18 +229,18 @@ def _mtime(p, fmt) -> str:
     return datetime.fromtimestamp(p.stat().st_mtime).strftime(fmt)
 
 
-def _beat6():
+def _trace():
     if LAST_TRACE_PATH.exists():
         return (f"Trace saved {_mtime(LAST_TRACE_PATH, '%H:%M')}\n\n"
                 + LAST_TRACE_PATH.read_text(encoding="utf-8"))
-    p = TRANSCRIPTS_DIR / "beat6.md"
+    p = TRANSCRIPTS_DIR / "beat7.md"
     if p.exists():
         return (f"Recording saved {_mtime(p, '%Y-%m-%d %H:%M')}\n\n"
                 + p.read_text(encoding="utf-8"))
-    return "No trace yet — run beat 4 or 5 first."
+    return "No trace yet — run demo 5 or 6 first."
 
 
-def _beat7():
+def _scorecard():
     p = evals.EVAL_RESULTS_PATH
     if p.exists():
         text = evals.format_scorecard(json.loads(p.read_text(encoding="utf-8")))
@@ -216,19 +272,21 @@ def run_beat(n, *, client, db_path, on_output: Callable[[str], None],
         elif n == 3:
             md = _beat3(client, db_path, on_output, tracer)
         elif n == 4:
+            md = _beat_workflow(client, db_path, on_output, tracer, approve)
+        elif n == 5:
             on_output("Guarded agent running…")
             text = run_agent(client, db_path, BEAT4_TASK, tools_mode="guarded",
                              system=SYSTEM_GUARDED_FULL, model=config.MODEL_MAIN,
                              tracer=tracer, approve=approve)
             _save_trace(tracer)
             md = f"**Agent summary**\n\n{text}\n\n{_sent_summary(db_path)}"
-        elif n == 5:
-            md, cost = _beat5(client, db_path, on_output, wait_for_continue, approve, background_eval)
-            return BeatResult(title, label, md, cost)
         elif n == 6:
-            md = _beat6()
+            md, cost = _attack(client, db_path, on_output, wait_for_continue, approve, background_eval)
+            return BeatResult(title, label, md, cost)
+        elif n == 7:
+            md = _trace()
         else:
-            md = _beat7()
+            md = _scorecard()
     except llm.DemoAPIError as e:
         head = api_unavailable(e)
         tracer.log(head)
