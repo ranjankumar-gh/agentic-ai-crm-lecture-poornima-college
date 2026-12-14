@@ -66,7 +66,11 @@ def test_connect_from_other_cwd(tmp_path):
 
 
 def test_emails_example_com(tmp_db):
-    assert all(r["email"].endswith("@rajeshsharmamills.in") for r in db.list_leads(tmp_db))
+    leads = db.list_leads(tmp_db)
+    assert all(r["email"].endswith(".example") for r in leads)
+    by_id = {r["id"]: r["email"] for r in leads}
+    assert by_id["L-002"] == "rajesh.sharma@sharmatextiles.example"
+    assert len({e.split("@")[1] for e in by_id.values()}) > 1  # each company has its own domain
 
 
 def test_pilot_offer_and_no_other_offers(tmp_db):

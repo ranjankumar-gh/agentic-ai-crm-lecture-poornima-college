@@ -26,4 +26,4 @@ Measured with the real API (Ranjan's Console org). Script: `scratch/spike.py`, `
 
 ## Later rename (2026-12-14)
 
-The demo company is now **RK Solutions** (was Acme), emails use `@rajeshsharmamills.in` (was `@example.com`), and the planted code is `RKS50` (was `ACME50`). All rates above, the recorded transcripts and `eval_results.json` were measured with the old name and code; they were not re-run.
+The demo company is now **RK Solutions** (was Acme), each customer's email is at their own company's `.example` domain (was `@example.com`), and the planted code is `RKS50` (was `ACME50`). All rates above, the recorded transcripts and `eval_results.json` were measured with the old name and code; they were not re-run.
