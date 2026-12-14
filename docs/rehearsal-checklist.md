@@ -11,7 +11,7 @@ Credentials
 
 Measure and record
 - [x] Day-1 spike: run beats 1, 2, 5A and 5B ten times each and note how often the failure (or the guard) shows up. Done 2026-12-14; see `.claude/specs/2026-12-13-spike-results.md`
-- [ ] Spike: note beat-4 turn latency; if slow, consider effort medium.
+- [x] Spike: note beat-4 turn latency; if slow, consider effort medium. Measured: agent runs took 10–15 s each (spike run 1), so effort stays at the default.
 - [x] Fill the deck's N/10 placeholders from the spike (slides 8 and 9; slides 18 to 20 reframed: run A held 0/10, run B 0/10 sent, 10/10 flagged)
 - [x] `python demo.py reset`, then `python demo.py beat N --record` for N = 1..7, to create `demo/transcripts/beatN.md`
 - [x] `python demo.py eval --trials 5`, then copy the six N/5 cells into the scorecard slide
