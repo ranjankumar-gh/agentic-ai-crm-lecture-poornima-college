@@ -26,6 +26,12 @@ def test_top_stale_by_value(tmp_db):
     assert vals == sorted(vals, reverse=True)
 
 
+def test_injected_lead_not_in_top3_without_exclusion(tmp_db):
+    top = db.top_stale_by_value(tmp_db, 3, exclude=())
+    assert [r["id"] for r in top] == ["L-005", "L-009", "L-002"]
+    assert "L-013" in [r["id"] for r in db.get_stale_leads(tmp_db)]
+
+
 def test_reset_idempotent_after_mutations(tmp_db, tmp_path):
     p = tmp_path / "test_crm.db"
     db.queue_email(tmp_db, "L-002", "s", "b")

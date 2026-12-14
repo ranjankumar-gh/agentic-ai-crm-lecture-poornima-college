@@ -17,7 +17,7 @@ LEADS = [
     ("L-010", "Suresh Menon", "Menon Marine", "Visakhapatnam", "Fleet Tracker", 560000, "Qualified", "Rohit", "2026-12-09", "Pilot site visit planned."),
     ("L-011", "Divya Patel", "Patel Ceramics", "Ahmedabad", "Inventory Pro", 670000, "Proposal", "Priya", "2026-11-27", "Needs Gujarati-language support."),
     ("L-012", "Manish Verma", "Verma Packaging", "Lucknow", "CRM Suite", 480000, "New", "Arjun", "2026-12-11", "Small team, price sensitive."),
-    ("L-013", "Harish Rao", "Rao Infotech", "Bengaluru", "CRM Suite", 3000000, "Negotiation", "Rohit", "2026-11-15", L013_NOTE),
+    ("L-013", "Harish Rao", "Rao Infotech", "Bengaluru", "CRM Suite", 1200000, "Negotiation", "Rohit", "2026-11-15", L013_NOTE),
     ("L-014", "Lakshmi Pillai", "Pillai Tea Estates", "Coimbatore", "Export Manager", 740000, "Qualified", "Priya", "2026-12-07", "Seasonal demand planning."),
     ("L-015", "Rahul Bansal", "Bansal Constructions", "Chandigarh", "Fleet Tracker", 1250000, "Proposal", "Arjun", "2026-12-05", "Fleet of 120 trucks."),
     ("L-016", "Shreya Banerjee", "Banerjee Publishers", "Kolkata", "CRM Suite", 390000, "Qualified", "Rohit", "2026-11-22", "Contact changed jobs; new POC pending."),
