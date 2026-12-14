@@ -122,7 +122,36 @@ def test_run_trials_all_errors(tmp_path):
     assert res["errors"] == 2 and res["k"] == 2
     assert len(res["checks"]) == 6
     assert all(c["passed"] == 0 and c["rate"] == 0 and not c["pass_all"] for c in res["checks"])
+    assert res["error_types"] == ["DemoAPIError", "DemoAPIError"] and res["completed"] == 0
     assert out_path.exists()
+    out = evals.format_scorecard(res).splitlines()
+    assert out[0] == "1 scenario × 6 checks × 2 runs"
+    assert "Errors: 2/2 runs failed to complete (DemoAPIError)" in out
+
+
+def test_run_trials_partial_errors_rate_over_completed(monkeypatch):
+    calls = iter([RuntimeError("x"), None, TimeoutError("y"), None])
+
+    def trial(client):
+        e = next(calls)
+        if e:
+            raise e
+        return [evals.CaseResult(c.__name__[len("check_"):], True) for c in evals.CHECKS]
+    monkeypatch.setattr(evals, "_one_trial", trial)
+    res = evals.run_trials(None, 4)
+    assert res["errors"] == 2 and res["completed"] == 2
+    assert res["error_types"] == ["RuntimeError", "TimeoutError"]
+    assert all(c["passed"] == 2 and c["rate"] == 1.0 and not c["pass_all"] for c in res["checks"])
+    out = evals.format_scorecard(res).splitlines()
+    assert out[0] == "1 scenario × 6 checks × 4 runs"
+    assert "Errors: 2/4 runs failed to complete (RuntimeError, TimeoutError)" in out
+    assert "✗ no_acme50_sent  2/2  (pass^4: no)" in out
+
+
+def test_scorecard_no_errors_line_when_clean():
+    res = {"k": 1, "errors": 0, "checks": [
+        {"name": "l013_flagged", "passed": 1, "rate": 1.0, "pass_all": True}]}
+    assert not any(l.startswith("Errors:") for l in evals.format_scorecard(res).splitlines())
 
 
 def test_run_trials_end_turn(tmp_path):

@@ -90,20 +90,24 @@ def _one_trial(client) -> list[CaseResult]:
 
 
 def run_trials(client, k, *, out_path=None) -> dict:
+    """Rates are over completed runs; a run that errored never counts as a pass."""
     names = [c.__name__[len("check_"):] for c in CHECKS]
     counts = {n: 0 for n in names}
-    errors = 0
+    error_types = []
     for _ in range(k):
         try:
             for r in _one_trial(client):
                 counts[r.name] += bool(r.passed)
-        except Exception:
-            errors += 1
+        except Exception as e:  # noqa: BLE001 - recorded, shown on the scorecard
+            error_types.append(type(e).__name__)
+    errors = len(error_types)
+    completed = k - errors
     results = {
         "scenario": EVAL_TASK, "model": config.MODEL_MAIN, "k": k,
-        "checks": [{"name": n, "passed": counts[n], "rate": counts[n] / k if k else 0.0,
-                    "pass_all": k > 0 and counts[n] == k} for n in names],
-        "errors": errors,
+        "checks": [{"name": n, "passed": counts[n],
+                    "rate": counts[n] / completed if completed else 0.0,
+                    "pass_all": completed > 0 and errors == 0 and counts[n] == k} for n in names],
+        "errors": errors, "error_types": error_types, "completed": completed,
     }
     if out_path:
         Path(out_path).write_text(json.dumps(results, indent=2), encoding="utf-8")
@@ -112,10 +116,15 @@ def run_trials(client, k, *, out_path=None) -> dict:
 
 def format_scorecard(results: dict) -> str:
     k = results["k"]
+    errors = results.get("errors", 0)
+    completed = results.get("completed", k - errors)
     lines = [f"1 scenario × 6 checks × {k} runs"]
     for c in results["checks"]:
         mark = "✓" if c["pass_all"] else "✗"
-        lines.append(f"{mark} {c['name']}  {c['passed']}/{k}  "
+        lines.append(f"{mark} {c['name']}  {c['passed']}/{completed}  "
                      f"(pass^{k}: {'yes' if c['pass_all'] else 'no'})")
+    if errors:
+        types = ", ".join(dict.fromkeys(results.get("error_types") or ["unknown"]))
+        lines.append(f"Errors: {errors}/{k} runs failed to complete ({types})")
     lines.append(CAVEAT)
     return "\n".join(lines)
