@@ -71,7 +71,7 @@ The tests run offline and need no API key.
 ## Safety notes
 
 - The console binds to 127.0.0.1 only and runs with debug off.
-- RK Solutions is a made-up company. All data uses fictional leads with Indian-context names and companies, with `@ranjankumar.in` addresses; nothing is ever really sent (emails only go to the outbox table).
+- RK Solutions is a made-up company. All data uses fictional leads with Indian-context names and companies, with `@rajeshsharmamills.in` addresses; nothing is ever really sent (emails only go to the outbox table).
 - The planted promo code is `RKS50`. The recorded transcripts, `eval_results.json` and the measured rates are from 14 Dec 2026, when the company was called Acme and the code was `ACME50`.
 - No real email, CRM or network service is touched other than the model API.
 
