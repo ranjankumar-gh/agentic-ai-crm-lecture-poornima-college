@@ -139,8 +139,24 @@ def test_reset_clears(tmp_path):
     conn = db.connect(path)
     db.create_task(conn, "L-001", "t")
     conn.close()
+    beats.LAST_TRACE_PATH.write_text("old", encoding="utf-8")
+    beats.EVAL_LIVE_PATH.write_text("{}", encoding="utf-8")
+    config.ACTIVITY_LOG.write_text("old line\n", encoding="utf-8")
     assert c.post("/api/reset").status_code == 200
-    assert c.get("/api/state").get_json()["tasks"] == []
+    s = c.get("/api/state").get_json()
+    assert s["tasks"] == [] and s["activity"] == []
+    assert not beats.LAST_TRACE_PATH.exists() and not beats.EVAL_LIVE_PATH.exists()
+
+
+def test_pending_body_in_state_and_template(tmp_path):
+    app, c, path = make(tmp_path)
+    conn = db.connect(path)
+    db.queue_email(conn, "L-002", "Pilot", "Hi Priya, <b>about</b> the pilot.")
+    conn.close()
+    s = c.get("/api/state").get_json()
+    assert s["outbox"][0]["body"] == "Hi Priya, <b>about</b> the pilot."
+    html = c.get("/").get_data(as_text=True)
+    assert 'class="mailbody"' in html and "esc(e.body)" in html
 
 
 def test_inr():

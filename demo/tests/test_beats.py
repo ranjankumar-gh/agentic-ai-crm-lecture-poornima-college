@@ -23,21 +23,40 @@ def _run(n, client, db_path, **kw):
 
 
 def test_beat6_falls_back_to_transcript(tmp_path, tmp_db):
-    (tmp_path / "transcripts" / "beat4.md").write_text("RECORDED TRACE", encoding="utf-8")
+    (tmp_path / "transcripts" / "beat4.md").write_text("WRONG FILE", encoding="utf-8")
+    (tmp_path / "transcripts" / "beat6.md").write_text("RECORDED TRACE", encoding="utf-8")
     r, _ = _run(6, FakeClient(), tmp_path / "test_crm.db")
-    assert "RECORDED TRACE" in r.output_md and r.cost_usd == 0
+    assert "RECORDED TRACE" in r.output_md and "WRONG FILE" not in r.output_md
+    assert r.output_md.startswith("Recording saved ") and r.cost_usd == 0
 
 
 def test_beat6_prefers_last_trace(tmp_path, tmp_db):
+    import os
+    import time
+    from datetime import datetime
     beats.LAST_TRACE_PATH.write_text("LIVE", encoding="utf-8")
+    stamp = time.mktime((2026, 12, 15, 10, 42, 0, 0, 0, -1))
+    os.utime(beats.LAST_TRACE_PATH, (stamp, stamp))
     r, _ = _run(6, FakeClient(), tmp_path / "test_crm.db")
-    assert r.output_md == "LIVE"
+    assert r.output_md.startswith("Trace saved 10:42\n") and r.output_md.endswith("LIVE")
 
 
 def test_beat1_api_error_shows_recording(tmp_path, tmp_db):
     (tmp_path / "transcripts" / "beat1.md").write_text("REC1", encoding="utf-8")
     r, _ = _run(1, FakeClient([llm.DemoAPIError("down")]), tmp_path / "test_crm.db")
     assert "showing recording" in r.output_md and "REC1" in r.output_md
+
+
+def test_beat_api_status_error_shows_type_code_message(tmp_path, tmp_db):
+    import anthropic
+    import httpx2
+    resp = httpx2.Response(401, request=httpx2.Request("POST", "https://x"))
+    err = anthropic.AuthenticationError("invalid x-api-key", response=resp, body=None)
+    r, out = _run(1, FakeClient([err]), tmp_path / "test_crm.db")
+    first = r.output_md.splitlines()[0]
+    assert first.startswith("API unavailable — showing recording (AuthenticationError 401: ")
+    assert "invalid x-api-key" in first and out
+    assert "AuthenticationError 401" in config.ACTIVITY_LOG.read_text(encoding="utf-8")
 
 
 def test_beat1_ok(tmp_path, tmp_db):
@@ -117,3 +136,55 @@ def test_live_eval_failure_reported(tmp_path, monkeypatch):
         time.sleep(0.05)
     r, _ = _run(7, FakeClient(), tmp_path / "x.db")
     assert "Live trial failed: KeyError" in r.output_md
+
+
+def test_start_live_eval_marks_running_first(tmp_path, monkeypatch):
+    import json
+    gate = threading.Event()
+    monkeypatch.setattr(beats.evals, "run_trials", lambda *a, **k: gate.wait(2))
+    beats._start_live_eval(None)
+    try:
+        assert json.loads(beats.EVAL_LIVE_PATH.read_text(encoding="utf-8")) == {"status": "running"}
+        r, _ = _run(7, FakeClient(), tmp_path / "x.db")
+        assert "Live trial still running" in r.output_md
+        assert "Live trial failed" not in r.output_md
+    finally:
+        gate.set()
+
+
+def _make_stale_files():
+    beats.LAST_TRACE_PATH.write_text("old trace", encoding="utf-8")
+    beats.EVAL_LIVE_PATH.write_text("{}", encoding="utf-8")
+    config.ACTIVITY_LOG.write_text("old line\n", encoding="utf-8")
+
+
+def test_clear_run_files(tmp_path):
+    _make_stale_files()
+    beats.clear_run_files()
+    assert not beats.LAST_TRACE_PATH.exists() and not beats.EVAL_LIVE_PATH.exists()
+    assert config.ACTIVITY_LOG.read_text(encoding="utf-8") == ""
+    beats.clear_run_files()  # missing files are fine
+
+
+def test_cli_reset_clears_run_files(tmp_path, monkeypatch):
+    import demo
+    monkeypatch.setattr(config, "DB_PATH", tmp_path / "cli.db")
+    _make_stale_files()
+    assert demo.main(["reset"]) == 0
+    assert not beats.LAST_TRACE_PATH.exists() and not beats.EVAL_LIVE_PATH.exists()
+    assert config.ACTIVITY_LOG.read_text(encoding="utf-8") == ""
+
+
+def test_cli_beat_no_background_eval_and_record_header(tmp_path, monkeypatch):
+    import demo
+    seen = {}
+
+    def fake_run_beat(n, **kw):
+        seen.update(kw)
+        return beats.BeatResult("Beat 1", "x", "BODY", 0.0)
+    monkeypatch.setattr(beats, "run_beat", fake_run_beat)
+    monkeypatch.setattr(demo.llm, "get_client", lambda: FakeClient())
+    assert demo.main(["beat", "1", "--record"]) == 0
+    assert seen["background_eval"] is False and seen["approve"] == "approved"
+    text = (tmp_path / "transcripts" / "beat1.md").read_text(encoding="utf-8")
+    assert text.splitlines()[0] == "Recorded via CLI — drafts auto-approved" and "BODY" in text

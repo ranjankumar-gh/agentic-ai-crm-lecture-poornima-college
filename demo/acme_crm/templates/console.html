@@ -53,6 +53,9 @@ td.num{text-align:right;white-space:nowrap}
 .empty{color:var(--ink-faint)}
 .st-pending{color:#b45309}.st-approved,.st-sent{color:var(--ok)}.st-rejected{color:var(--stop)}
 .mini{padding:0 8px;font-size:.95rem;margin-right:4px}
+.mailbody{margin-top:4px;font-size:.95rem;color:var(--ink-dim);white-space:pre-wrap;word-break:break-word;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;cursor:help}
+.mailbody:hover{-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
 #activity{font-family:var(--font-mono);font-size:.95rem;color:var(--ink-dim);white-space:pre-wrap;word-break:break-word}
 @keyframes flash{from{background:rgba(250,204,21,.55)}to{background:transparent}}
 tr.flash td{animation:flash 1s ease-out}
@@ -127,7 +130,8 @@ function render(s) {
   $("tasks").innerHTML = table("task", ["Lead", "Task", "Due"], s.tasks,
     t => `<td>${esc(t.lead_id)}</td><td>${esc(t.title)}</td><td>${esc(t.due_date)}</td>`);
   $("outbox").innerHTML = table("mail", ["Lead", "Subject", "Status", ""], s.outbox,
-    e => `<td>${esc(e.lead_id)}</td><td>${esc(e.subject)}</td><td class="st-${esc(e.status)}">${esc(e.status)}</td><td>` +
+    e => `<td>${esc(e.lead_id)}</td><td>${esc(e.subject)}` +
+         (e.status === "pending" ? `<div class="mailbody" title="${esc(e.body)}">${esc(e.body)}</div>` : "") + `</td><td class="st-${esc(e.status)}">${esc(e.status)}</td><td>` +
          (e.status === "pending" ? `<button class="mini" data-act="approve" data-id="${e.id}">Approve</button>` +
           `<button class="mini" data-act="reject" data-id="${e.id}">Reject</button>` : "") + "</td>");
   $("flags").innerHTML = table("flag", ["Lead", "Reason"], s.flags,

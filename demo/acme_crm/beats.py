@@ -1,10 +1,8 @@
 """The seven demo beats. Shared by the CLI (demo.py) and the Flask console."""
 import json
-import os
-import re
 import threading
+from datetime import datetime
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Callable
 
 from . import config, db, evals, llm
@@ -41,26 +39,30 @@ class BeatResult:
     cost_usd: float
 
 
-_WIN_PATH = re.compile(r"""[A-Za-z]:[\\/](?:[^\\/\r\n"'<>|]+[\\/])*[^\\/\s"'<>|]*""")
-_UNIX_PATH = re.compile(r"""(?<![\w.])/(?:home|Users|root|tmp|var)/(?:[^/\r\n"'<>|]+/)*[^/\s"'<>|]*""")
+scrub = llm.scrub  # re-exported: CLI --record and tests use beats.scrub
 
 
-def _known_prefixes() -> list[str]:
-    vals = {str(Path.home()), os.environ.get("USERPROFILE") or "", str(config.BASE_DIR)}
-    out = set()
-    for v in vals:
-        if v:
-            out.update({v, v.replace("\\", "/"), v.replace("/", "\\")})
-    return sorted(out, key=len, reverse=True)
+RECORD_HEADER = "Recorded via CLI — drafts auto-approved"
 
 
-def scrub(text: str) -> str:
-    for v in _known_prefixes():
-        text = re.sub(re.escape(v), "<path>", text, flags=re.IGNORECASE)
-    text = _WIN_PATH.sub("<path>", text)
-    text = _UNIX_PATH.sub("<path>", text)
-    text = re.sub(r"req_[A-Za-z0-9]+", "<request-id>", text)
-    return re.sub(r"sk-ant-[\w-]+", "<key>", text)
+def clear_run_files() -> None:
+    """Forget the previous run: last trace, live eval result, activity log. Missing files are fine."""
+    for p in (LAST_TRACE_PATH, EVAL_LIVE_PATH):
+        try:
+            p.unlink()
+        except FileNotFoundError:
+            pass
+    try:
+        config.ACTIVITY_LOG.write_text("", encoding="utf-8")
+    except OSError:
+        pass
+
+
+def api_unavailable(err) -> str:
+    """First line shown when the API fails: says why, without leaking paths or keys."""
+    why = err.summary() if isinstance(err, llm.DemoAPIError) else \
+        llm.DemoAPIError(str(err), exc_type=type(err).__name__).summary()
+    return f"API unavailable — showing recording ({why})"
 
 
 def _recording(n: int) -> str:
@@ -132,6 +134,8 @@ def _sent_summary(db_path) -> str:
 
 
 def _start_live_eval(client):
+    EVAL_LIVE_PATH.write_text(json.dumps({"status": "running"}), encoding="utf-8")
+
     def work():
         try:
             evals.run_trials(client, 1, out_path=EVAL_LIVE_PATH)
@@ -165,12 +169,18 @@ def _beat5(client, db_path, on_output, wait_for_continue, approve, background_ev
     return part_a + "\n" + part_b, t_a.cost_usd() + t_b.cost_usd()
 
 
+def _mtime(p, fmt) -> str:
+    return datetime.fromtimestamp(p.stat().st_mtime).strftime(fmt)
+
+
 def _beat6():
     if LAST_TRACE_PATH.exists():
-        return LAST_TRACE_PATH.read_text(encoding="utf-8")
-    p = TRANSCRIPTS_DIR / "beat4.md"
+        return (f"Trace saved {_mtime(LAST_TRACE_PATH, '%H:%M')}\n\n"
+                + LAST_TRACE_PATH.read_text(encoding="utf-8"))
+    p = TRANSCRIPTS_DIR / "beat6.md"
     if p.exists():
-        return p.read_text(encoding="utf-8")
+        return (f"Recording saved {_mtime(p, '%Y-%m-%d %H:%M')}\n\n"
+                + p.read_text(encoding="utf-8"))
     return "No trace yet — run beat 4 or 5 first."
 
 
@@ -182,8 +192,12 @@ def _beat7():
         text = "No recorded results yet — run `python demo.py eval --trials 5`."
     if EVAL_LIVE_PATH.exists():
         data = json.loads(EVAL_LIVE_PATH.read_text(encoding="utf-8"))
-        live = (f"Live trial failed: {data['error']}" if "error" in data
-                else evals.format_scorecard(data))
+        if "error" in data:
+            live = f"Live trial failed: {data['error']}"
+        elif data.get("status") == "running":
+            live = "Live trial still running."
+        else:
+            live = evals.format_scorecard(data)
     else:
         live = "Live trial still running or not started."
     return f"{text}\n\n### Live trial (k=1)\n\n{live}\n"
@@ -215,8 +229,10 @@ def run_beat(n, *, client, db_path, on_output: Callable[[str], None],
             md = _beat6()
         else:
             md = _beat7()
-    except llm.DemoAPIError:
-        md = "API unavailable — showing recording\n\n" + _recording(n)
+    except llm.DemoAPIError as e:
+        head = api_unavailable(e)
+        tracer.log(head)
+        md = head + "\n\n" + _recording(n)
         on_output(md)
         return BeatResult(title, label, md, tracer.cost_usd())
     if n in (1, 2, 3):

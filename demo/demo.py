@@ -19,7 +19,8 @@ def main(argv=None) -> int:
 
     if args.cmd == "reset":
         db.reset(config.DB_PATH)
-        print("CRM reset.")
+        beats.clear_run_files()
+        print("CRM reset (last trace, live eval result and activity log cleared).")
     elif args.cmd == "console":
         try:
             from acme_crm.console import create_app
@@ -30,12 +31,13 @@ def main(argv=None) -> int:
     elif args.cmd == "beat":
         result = beats.run_beat(
             args.n, client=llm.get_client(), db_path=config.DB_PATH, on_output=print,
-            wait_for_continue=lambda: input("Press Enter to continue…"), approve="approved")
+            wait_for_continue=lambda: input("Press Enter to continue…"), approve="approved",
+            background_eval=False)
         print(f"\n{result.title} — {result.label}\n\n{result.output_md}\nCost: ${result.cost_usd:.4f}")
         if args.record:
             beats.TRANSCRIPTS_DIR.mkdir(exist_ok=True)
             (beats.TRANSCRIPTS_DIR / f"beat{args.n}.md").write_text(
-                beats.scrub(result.output_md), encoding="utf-8")
+                f"{beats.RECORD_HEADER}\n\n{beats.scrub(result.output_md)}", encoding="utf-8")
     elif args.cmd == "eval":
         results = evals.run_trials(llm.get_client(), args.trials, out_path=evals.EVAL_RESULTS_PATH)
         print(evals.format_scorecard(results))

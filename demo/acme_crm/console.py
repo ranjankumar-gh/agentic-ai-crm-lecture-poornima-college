@@ -112,8 +112,7 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
             try:
                 client = get_client()
             except Exception as e:  # noqa: BLE001 - e.g. missing credentials
-                on_output("API unavailable — showing recording\n\n" + beats._recording(n)
-                          + f"\n\n({type(e).__name__}: {e})")
+                on_output(beats.api_unavailable(e) + "\n\n" + beats._recording(n))
                 return
             result = beats.run_beat(n, client=client, db_path=db_path, on_output=on_output,
                                     wait_for_continue=wait_for_continue,
@@ -123,7 +122,7 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
             if n in (4, 6, 7) and not already:
                 on_output(result.output_md)
         except Exception as e:  # noqa: BLE001 - never crash the demo
-            on_output(f"Beat failed — {type(e).__name__}: {e}")
+            on_output(f"Beat failed — {type(e).__name__}: {beats.scrub(str(e))}")
         finally:
             with sh.lock:
                 sh.running = None
@@ -213,6 +212,7 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
             sh.mode = ""
         try:
             db.reset(db_path)
+            beats.clear_run_files()
         except (OSError, sqlite3.Error) as e:
             msg = f"Reset failed — database is busy ({e}). Try again."
             on_output(msg)
