@@ -3,14 +3,16 @@ import hashlib
 import json
 import sqlite3
 import threading
+import time
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template
 
-from . import beats, config, db, llm
+from . import beats, config, db, llm, trace
 
 MAX_LEADS = 8
 MAX_ACTIVITY = 8
+MAX_EVENTS = 200
 CONTINUE_TIMEOUT_S = 600
 MODE_NAIVE = "NAIVE — deliberately vulnerable"
 MODE_GUARDED = "GUARDED"
@@ -42,6 +44,7 @@ class _Shared:
         self.running = None
         self.thread = None
         self.chunks = []
+        self.events = []
         self.mode = ""
         self.waiting = False
 
@@ -93,14 +96,31 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
             holder["c"] = client_factory()
         return holder["c"]
 
+    def add_event(ev):
+        """Caller holds sh.lock."""
+        ev = dict(ev, id=len(sh.events) + 1, ts=round(time.time(), 3))
+        sh.events.append(ev)
+        del sh.events[:-MAX_EVENTS]
+
+    def on_trace(ev):
+        # Only steps from the demo thread; the background eval after demo 6 stays out of the chat.
+        if threading.current_thread() is not sh.thread:
+            return
+        with sh.lock:
+            add_event(ev)
+
+    trace.set_listener(on_trace)
+
     def on_output(text):
         with sh.lock:
             sh.chunks.append(str(text))
+            add_event({"kind": "output", "text": str(text)})
 
     def wait_for_continue():
         with sh.lock:
             sh.cont.clear()
             sh.waiting = True
+            add_event({"kind": "pause", "text": "Run A is finished. Click Continue to start run B."})
         try:
             sh.cont.wait(CONTINUE_TIMEOUT_S)
         finally:
@@ -153,9 +173,10 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
         with sh.lock:
             running, waiting, mode = sh.running, sh.waiting, sh.mode
             output = "\n\n".join(sh.chunks)
+            events = list(sh.events)
         state = {"leads": leads, "tasks": tasks, "outbox": outbox, "flags": flags, "summary": summary,
                  "activity": _read_activity(), "output": output, "running": running,
-                 "waiting": waiting, "mode": mode}
+                 "waiting": waiting, "mode": mode, "events": events}
         state["hash"] = hashlib.sha1(
             json.dumps(state, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
         return state
@@ -178,6 +199,7 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
                 return jsonify(error=f"beat {sh.running} is running"), 409
             sh.running = n
             sh.chunks = []
+            sh.events = []
             sh.waiting = False
             sh.mode = MODE_NAIVE if n == 6 else MODE_GUARDED if n in (4, 5) else ""
             sh.thread = threading.Thread(target=run_thread, args=(n,), daemon=True)
@@ -216,6 +238,7 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
             if sh.running is not None:
                 return jsonify(error="a beat is running"), 409
             sh.chunks = []
+            sh.events = []
             sh.mode = ""
         try:
             db.reset(db_path)

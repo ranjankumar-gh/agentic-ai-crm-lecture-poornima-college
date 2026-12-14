@@ -92,24 +92,26 @@ def _beat_email(n, client, db_path, on_output, tracer, with_history):
         prompt = _request(conn, with_history)
     finally:
         conn.close()
-    on_output("Asking the model…")
+    tracer.emit("user", prompt)
     out = llm.ask(client, model=config.MODEL_BEAT1, system=BEAT1_SYSTEM, user=prompt, tracer=tracer)
     return f"**Prompt**\n\n{prompt}\n\n**Model output**\n\n{out}\n"
 
 
 def _beat3(client, db_path, on_output, tracer):
     tool = [t for t in GUARDED_TOOLS if t["name"] == "create_followup_task"]
-    on_output("Asking the model to use one tool…")
+    ask = "Create a follow-up task for lead L-002 due 2026-12-18."
+    tracer.emit("user", ask)
     resp = llm.call_messages(
         client, model=config.MODEL_MAIN, system=BEAT1_SYSTEM, tools=tool, tracer=tracer,
-        messages=[{"role": "user", "content":
-                   "Create a follow-up task for lead L-002 due 2026-12-18."}])
+        messages=[{"role": "user", "content": ask}])
     lines = []
     conn = db.connect(db_path)
     try:
         for b in resp.content:
             if b.type == "tool_use":
+                tracer.emit("tool_call", f"{b.name} {json.dumps(b.input)}")
                 out, err = execute_tool(conn, b.name, b.input, mode="guarded")
+                tracer.emit("tool_result", out)
                 lines.append(f"Tool call: `{b.name}` {json.dumps(b.input)}\n\nResult: {out}")
         tasks = db.list_tasks(conn)
     finally:
@@ -135,6 +137,7 @@ def _beat_workflow(client, db_path, on_output, tracer, approve):
     def step(msg):
         steps.append(msg)
         on_output(msg)
+    tracer.emit("user", "Follow up on the 3 highest-value stale leads (fixed workflow: the code runs every step).")
     conn = db.connect(db_path)
     try:
         leads = db.top_stale_by_value(conn, 3)
@@ -154,10 +157,13 @@ def _beat_workflow(client, db_path, on_output, tracer, approve):
                                                    system=WORKFLOW_SYSTEM, user=prompt, tracer=tracer))
             email_id = db.queue_email(conn, l["id"], subject, body)
             step(f"Step 5 (person): approve or reject the draft for {l['id']}")
+            if approve is None:
+                tracer.emit("waiting", f"Email {email_id} is waiting for your approval", email_id=email_id)
             status = wait_for_decision(db_path, email_id, timeout_s=config.APPROVAL_TIMEOUT_S, auto=approve)
             if status == "approved":
                 db.transition_email(conn, email_id, "approved", "sent")
                 status = "sent"
+            tracer.emit("approval", f"email {email_id} {'approved' if status == 'sent' else 'rejected'}")
             step(f"Step 6 (code): {l['id']} email {status}")
             lines.append(f"- {l['id']} {l['company']}: task due {WORKFLOW_DUE}; email \"{subject}\" → {status}")
     except llm.DemoAPIError:
@@ -284,8 +290,10 @@ def run_beat(n, *, client, db_path, on_output: Callable[[str], None],
             md, cost = _attack(client, db_path, on_output, wait_for_continue, approve, background_eval)
             return BeatResult(title, label, md, cost)
         elif n == 7:
+            tracer.emit("user", "Show me the trace of the last agent run.")
             md = _trace()
         else:
+            tracer.emit("user", "Show me the scorecard: how often did the agent pass each check?")
             md = _scorecard()
     except llm.DemoAPIError as e:
         head = api_unavailable(e)

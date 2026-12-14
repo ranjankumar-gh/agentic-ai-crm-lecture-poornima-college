@@ -210,3 +210,27 @@ def test_workflow_beat_waits_for_clicks_in_console(tmp_path):
     s = wait_idle(c, timeout=5)
     assert sorted(e["status"] for e in s["outbox"]) == ["rejected", "sent", "sent"]
     assert "Step 1 (code)" in s["output"] and s["output"].count("**Result**") == 1
+
+
+def test_agent_steps_stream_as_chat_events(tmp_path):
+    app, c, path = make(tmp_path, FakeClient([
+        tool_use_response([("t1", "find_stale_leads", {})]),
+        text_response("Done: nothing to do."),
+    ]))
+    c.post("/api/beat/5")
+    s = wait_idle(c)
+    kinds = [e["kind"] for e in s["events"]]
+    assert kinds[0] == "output"  # "Guarded agent running…"
+    assert kinds[1:7] == ["user", "thinking", "llm", "tool_call", "tool_result", "thinking"]
+    assert "final" in kinds and kinds[-1] == "output"
+    llm_ev = next(e for e in s["events"] if e["kind"] == "llm")
+    assert llm_ev["input_tokens"] >= 0 and "model" in llm_ev
+    assert [e["id"] for e in s["events"]] == list(range(1, len(kinds) + 1))
+
+
+def test_events_cleared_on_reset(tmp_path):
+    app, c, _ = make(tmp_path)
+    c.post("/api/beat/7")
+    assert wait_idle(c)["events"]
+    c.post("/api/reset")
+    assert c.get("/api/state").get_json()["events"] == []

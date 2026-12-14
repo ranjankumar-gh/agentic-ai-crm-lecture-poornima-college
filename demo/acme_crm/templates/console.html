@@ -126,15 +126,67 @@ td.last{white-space:nowrap}
 #continue:disabled{background:var(--line-2);border-color:var(--line);color:var(--faint)}
 #reset{border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--dim);font-weight:600;padding:7px;font-size:14px}
 #reset:disabled{opacity:.5}
-#output-panel{flex:1;min-height:0;overflow:auto;padding:12px 16px;background:#fbfcfe}
-.bubble{background:var(--card);border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:10px 12px;
-  font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 2px rgba(15,23,42,.04)}
-.bubble b{font-weight:600}
-#output.empty{color:var(--faint)}
-.typing{display:none;margin-top:8px;font-size:13px;color:var(--dim)}
-.typing.on{display:block}
-.act{flex:none;border-top:1px solid var(--line);padding:8px 16px 10px;max-height:150px;overflow:auto}
-#activity{font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:pre-wrap;word-break:break-word;line-height:1.5}
+#output-panel{flex:1;min-height:0;overflow:auto;padding:10px 14px 14px;background:#f8fafc}
+#chat{display:flex;flex-direction:column;gap:8px}
+.ev{animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.who-l{font-size:11.5px;font-weight:600;color:var(--faint);margin:0 0 3px 2px;display:flex;gap:6px;align-items:center}
+.who-l .tm{font-weight:400;margin-left:auto;font-family:var(--mono)}
+.msg{max-width:92%;border-radius:12px;padding:8px 11px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.me{align-self:flex-end;text-align:left}
+.me .msg{background:var(--brand);color:#fff;border-radius:12px 12px 3px 12px;max-width:100%}
+.me .who-l{justify-content:flex-end}
+.ai .msg{background:var(--card);border:1px solid var(--line);border-radius:3px 12px 12px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.ai.final .msg{border-color:#b7e2c7;background:#f6fcf8}
+.msg b{font-weight:600}
+.caret::after{content:"▍";color:var(--brand);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.step{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);
+  border-radius:8px;padding:6px 10px}
+.step .ic{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:12px;flex:none;font-weight:700}
+.step .meta{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--dim);white-space:nowrap}
+.step.llm .ic{background:var(--violet-soft);color:var(--violet)}
+.step.llm.pending{border-style:dashed}
+.step.llm.failed{border-color:#f3b4b4;background:var(--stop-soft)}
+.spin{width:12px;height:12px;border:2px solid #c4b5fd;border-top-color:var(--violet);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tool{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:8px;padding:7px 10px;font-size:13px}
+.tool .hd{display:flex;align-items:center;gap:8px}
+.tool .hd .ic{width:20px;height:20px;border-radius:6px;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;font-size:12px}
+.tool .nm{font-family:var(--mono);font-weight:500;color:var(--brand-ink)}
+.tool .args,.tool .res{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-top:4px;word-break:break-word;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;cursor:help}
+.tool .res{color:var(--dim);border-top:1px dashed var(--line);padding-top:4px}
+.tool .res::before{content:"↳ result  ";color:var(--ok);font-weight:500}
+.tool.err{border-left-color:var(--stop)}
+.tool.err .res::before{content:"↳ error  ";color:var(--stop)}
+.wait{background:var(--warn-soft);border:1px solid #f5d08a;border-radius:8px;padding:8px 10px;font-size:13.5px}
+.wait .t{font-weight:600;color:var(--warn)}
+.wait .s{margin:2px 0 6px;color:var(--ink-2)}
+.wait.done{background:var(--card);border-color:var(--line)}
+.decision{font-size:13px;font-weight:600;padding:2px 2px}
+.decision.yes{color:var(--ok)}.decision.no{color:var(--stop)}
+.sys{align-self:center;font-size:12.5px;color:var(--dim);background:var(--line-2);border-radius:999px;padding:3px 12px;text-align:center}
+.sys.warn{background:var(--stop-soft);color:var(--stop);font-weight:600}
+.sys.pause{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.wf{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink-2)}
+.actor{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:5px;padding:2px 7px;flex:none;width:64px;text-align:center}
+.actor.code{background:#f1f5f9;color:#475569}.actor.model{background:var(--violet-soft);color:var(--violet)}.actor.person{background:var(--warn-soft);color:var(--warn)}
+details.result{background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:13px}
+details.result summary{cursor:pointer;padding:6px 10px;font-weight:600;color:var(--ink-2)}
+details.result .body{padding:0 10px 8px;white-space:pre-wrap;word-break:break-word;line-height:1.45;max-height:none}
+.hello{color:var(--faint);font-size:14px;text-align:center;margin-top:30px;line-height:1.6}
+.act{flex:none;border-top:1px solid var(--line);padding:8px 14px 8px;height:132px;overflow:auto;background:var(--card)}
+#activity{font-family:var(--mono);font-size:11.5px;line-height:1.55}
+.al{display:flex;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+.al .ts{color:var(--faint);flex:none}
+.al .k{flex:none;border-radius:4px;padding:0 5px;font-weight:500}
+.al .d{overflow:hidden;text-overflow:ellipsis}
+.k-thinking,.k-llm{background:var(--violet-soft);color:var(--violet)}
+.k-tool_call,.k-tool_result{background:var(--brand-soft);color:var(--brand-ink)}
+.k-approval,.k-final{background:var(--ok-soft);color:var(--ok)}
+.k-refusal,.k-log{background:var(--stop-soft);color:var(--stop)}
+.al.new{animation:rise .3s ease-out}
 
 @keyframes flash{from{background:rgba(250,204,21,.45)}to{background:transparent}}
 .flash,.flash td{animation:flash 1.2s ease-out}
@@ -208,9 +260,8 @@ td.last{white-space:nowrap}
     <button id="reset">Reset data</button>
   </div>
   <div id="output-panel">
-    <div class="lbl">Output</div>
-    <div class="bubble"><div id="output" class="empty">Pick a demo to start.</div></div>
-    <div class="typing" id="typing">Assistant is working…</div>
+    <div class="lbl">Output · live steps</div>
+    <div id="chat"><div class="hello">Pick a demo to start.<br>Each step appears here as it happens:<br>model calls, tool calls, approvals, answers.</div></div>
   </div>
   <div class="act">
     <div class="lbl">Activity</div>
@@ -241,6 +292,158 @@ function mark(key, it) {
   return (lastHash !== null && prevRows[key] !== sig) ? " flash" : "";
 }
 
+/* ---------- live chat ---------- */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let chatIds = 0, chatTs0 = null, pendingLLM = null, lastTool = null, stepsShown = false, firstRender = true;
+const modelName = m => {
+  if (!m) return "Claude";
+  const p = m.replace(/^claude-/, "").split("-");
+  const name = p.filter(x => !/^\d+$/.test(x)).map(x => x[0].toUpperCase() + x.slice(1)).join(" ");
+  return ("Claude " + name + " " + p.filter(x => /^\d+$/.test(x)).join(".")).trim();
+};
+const STOP = {tool_use: "asked for a tool", end_turn: "finished", max_tokens: "hit the length limit"};
+const hhmmss = ts => new Date(ts * 1000).toTimeString().slice(0, 8);
+const clip = (t, n) => (t = String(t)).length > n ? t.slice(0, n) + "…" : t;
+
+function scrollChat(force) {
+  const op = $("output-panel");
+  if (force || op.scrollHeight - op.scrollTop - op.clientHeight < 160) op.scrollTop = op.scrollHeight;
+}
+function addEl(cls, html, live) {
+  const d = document.createElement("div");
+  d.className = cls + (live ? " ev" : "");
+  d.innerHTML = html;
+  $("chat").appendChild(d);
+  return d;
+}
+function addLocal(cls, html) { addEl(cls, html, true); scrollChat(true); }
+
+function typeInto(el, text, live) {
+  if (!live || reduceMotion || text.length < 2) { el.innerHTML = md(text); return; }
+  const step = Math.max(2, Math.ceil(text.length / 70));
+  let i = 0;
+  el.classList.add("caret");
+  const t = setInterval(() => {
+    i = Math.min(text.length, i + step);
+    el.textContent = text.slice(0, i);
+    scrollChat();
+    if (i >= text.length) { clearInterval(t); el.classList.remove("caret"); el.innerHTML = md(text); scrollChat(); }
+  }, 16);
+}
+
+function bubble(ev, live, label, cls) {
+  const d = addEl("ai " + (cls || ""), `<div class="who-l">${label}<span class="tm">${hhmmss(ev.ts)}</span></div><div class="msg"></div>`, live);
+  typeInto(d.querySelector(".msg"), ev.text || "(empty reply)", live);
+}
+
+function addEvent(ev, live, s) {
+  const k = ev.kind;
+  if (k === "user") {
+    addEl("me", `<div class="who-l"><span class="tm">${hhmmss(ev.ts)}</span>You</div><div class="msg">${esc(ev.text)}</div>`, live);
+  } else if (k === "thinking") {
+    pendingLLM = addEl("step llm pending", `<span class="ic"><span class="spin"></span></span>` +
+      `<span>Calling Claude…</span><span class="meta" data-t0="${ev.ts}">0.0s</span>`, live);
+    stepsShown = true;
+  } else if (k === "llm" || k === "refusal") {
+    const el = pendingLLM || addEl("step llm", "", live);
+    const t0 = pendingLLM ? +el.querySelector(".meta").dataset.t0 : ev.ts;
+    const stop = (ev.text.match(/\((\w+)\)/) || [])[1];
+    el.className = "step llm" + (k === "refusal" ? " failed" : "");
+    el.innerHTML = `<span class="ic">${k === "refusal" ? "!" : "✓"}</span><span><b>${esc(modelName(ev.model))}</b> ` +
+      (k === "refusal" ? esc(ev.text) : (STOP[stop] || esc(stop || "replied"))) + `</span>` +
+      `<span class="meta" title="input tokens → output tokens · time">${(ev.input_tokens || 0).toLocaleString("en-IN")} → ${(ev.output_tokens || 0).toLocaleString("en-IN")} tok · ${(ev.ts - t0).toFixed(1)}s</span>`;
+    pendingLLM = null; stepsShown = true;
+  } else if (k === "say") {
+    bubble(ev, live, "Claude");
+  } else if (k === "reply") {
+    bubble(ev, live, "Claude");
+  } else if (k === "final") {
+    bubble(ev, live, "Claude · final answer", "final");
+  } else if (k === "tool_call") {
+    const sp = ev.text.indexOf(" ");
+    const name = sp < 0 ? ev.text : ev.text.slice(0, sp), args = sp < 0 ? "{}" : ev.text.slice(sp + 1);
+    lastTool = addEl("tool", `<div class="hd"><span class="ic">⚙</span>Tool call <span class="nm">${esc(name)}</span></div>` +
+      `<div class="args" title="${esc(args)}">${esc(args)}</div>`, live);
+    stepsShown = true;
+  } else if (k === "tool_result") {
+    const err = /^\s*\{?\s*"?error/i.test(ev.text);
+    const host = lastTool || addEl("tool", "", live);
+    if (err) host.classList.add("err");
+    host.insertAdjacentHTML("beforeend", `<div class="res" title="${esc(ev.text)}">${esc(clip(ev.text, 400))}</div>`);
+    lastTool = null;
+  } else if (k === "waiting") {
+    const d = addEl("wait", `<div class="t">⏸ Waiting for your approval</div><div class="s"></div>` +
+      `<div class="acts"><button class="btn approve" data-act="approve" data-id="${ev.email_id}">Approve &amp; send</button>` +
+      `<button class="btn reject" data-act="reject" data-id="${ev.email_id}">Reject</button></div>`, live);
+    d.dataset.email = ev.email_id;
+  } else if (k === "approval") {
+    const yes = /approved/.test(ev.text);
+    addEl("decision " + (yes ? "yes" : "no"), (yes ? "✓ You approved " : "✕ You rejected ") + esc(ev.text.replace(/ (approved|rejected)$/, "")) + (yes ? " — sent" : " — not sent"), live);
+  } else if (k === "pause") {
+    addEl("sys pause", "⏸ " + esc(ev.text), live);
+  } else if (k === "log") {
+    if (/API unavailable/.test(ev.text)) addEl("sys warn", "⚠ " + esc(ev.text), live);
+  } else if (k === "output") {
+    const t = ev.text, m = t.match(/^Step (\d+) \((code|model|person)\): (.*)$/);
+    if (m) {
+      addEl("wf", `<span class="actor ${m[2]}">${m[2]}</span><span>${m[1]}. ${esc(m[3])}</span>`, live);
+    } else if (!t.includes("\n") && t.length < 140) {
+      addEl("sys" + (/^API unavailable|failed/.test(t) ? " warn" : ""), esc(t), live);
+    } else {
+      const open = !stepsShown || /^(### Run|API unavailable)/.test(t);
+      const title = /^API unavailable/.test(t) ? "Recording (API unavailable)" : stepsShown ? "Run summary" : "Output";
+      addEl("", `<details class="result"${open ? " open" : ""}><summary>${title}</summary><div class="body">${md(t)}</div></details>`, live);
+    }
+  }
+}
+
+function renderChat(s) {
+  const evs = s.events || [];
+  const ts0 = evs.length ? evs[0].ts : null;
+  if (evs.length < chatIds || ts0 !== chatTs0) {        // new run or reset: start a fresh chat
+    $("chat").innerHTML = evs.length ? "" : '<div class="hello">Pick a demo to start.<br>Each step appears here as it happens:<br>model calls, tool calls, approvals, answers.</div>';
+    chatIds = 0; pendingLLM = null; lastTool = null; stepsShown = false; chatTs0 = ts0;
+  }
+  const live = !firstRender;
+  for (const ev of evs) if (ev.id > chatIds) { addEvent(ev, live, s); chatIds = ev.id; }
+  // approval cards follow the outbox
+  const byId = Object.fromEntries(s.outbox.map(e => [String(e.id), e]));
+  document.querySelectorAll(".wait[data-email]").forEach(w => {
+    const e = byId[w.dataset.email];
+    if (e) w.querySelector(".s").textContent = "“" + e.subject + "”";
+    if (e && e.status !== "pending" && !w.classList.contains("done")) {
+      w.classList.add("done");
+      w.querySelector(".t").textContent = "Email " + e.id + ": " + (e.status === "rejected" ? "rejected" : "approved");
+      w.querySelector(".acts").remove();
+    }
+  });
+  if (!s.running && pendingLLM) { pendingLLM.className = "step llm failed"; pendingLLM.querySelector("span:nth-child(2)").textContent = "Call did not finish"; pendingLLM = null; }
+  scrollChat(true);
+  firstRender = false;
+}
+
+function tickTimers() {
+  if (!pendingLLM) return;
+  const m = pendingLLM.querySelector(".meta");
+  m.textContent = (Date.now() / 1000 - +m.dataset.t0).toFixed(1) + "s";
+}
+
+let actSeen = new Set();
+function renderActivity(lines) {
+  const box = $("activity");
+  if (!lines.length) { box.innerHTML = '<span style="color:var(--faint)">No activity yet.</span>'; actSeen = new Set(); return; }
+  box.innerHTML = lines.map(l => {
+    const m = l.match(/^(\d\d:\d\d:\d\d) (\w+): (.*)$/) || l.match(/^(\d\d:\d\d:\d\d) ()(.*)$/);
+    const [ts, k, d] = m ? [m[1], m[2], m[3]] : ["", "", l];
+    const isNew = !actSeen.has(l);
+    return `<div class="al${isNew && actSeen.size ? " new" : ""}" title="${esc(l)}"><span class="ts">${ts}</span>` +
+      (k ? `<span class="k k-${esc(k)}">${esc(k)}</span>` : d === "thinking…" ? `<span class="k k-thinking">thinking</span>` : "") +
+      `<span class="d">${d === "thinking…" ? "calling the model…" : esc(d)}</span></div>`;
+  }).join("");
+  actSeen = new Set(lines.length ? lines : []);
+  box.scrollTop = box.scrollHeight;
+}
+
 function render(s) {
   nextRows = {};
   const leadById = Object.fromEntries(s.leads.map(l => [l.id, l]));
@@ -250,17 +453,13 @@ function render(s) {
   m.className = naive ? "naive" : s.mode ? "guarded" : "";
   $("naive-bar").className = "naive-bar" + (naive ? " on" : "");
   $("running").textContent = s.running ? "Running demo " + s.running + (s.waiting ? " · paused" : "") : "Idle";
-  $("typing").className = "typing" + (s.running && !s.waiting ? " on" : "");
   $("continue").disabled = !s.waiting;
   document.querySelectorAll(".beatbtn").forEach(b => {
     b.disabled = !!s.running;
     b.classList.toggle("cur", String(s.running) === b.dataset.beat);
   });
   $("reset").disabled = !!s.running;
-  const o = $("output");
-  o.className = s.output ? "" : "empty";
-  o.innerHTML = s.output ? md(s.output) : "Pick a demo to start.";
-  const op = $("output-panel"); op.scrollTop = op.scrollHeight;
+  renderChat(s);
 
   const sm = s.summary || {};
   const pend = s.outbox.filter(e => e.status === "pending").length;
@@ -304,7 +503,7 @@ function render(s) {
     `<div class="flag${mark("flag:" + f.id, f)}"><b>⚑ ${esc(f.lead_id)}</b><span>${esc(f.reason)}</span></div>`).join("")
     : '<div class="empty">Nothing flagged.</div>';
 
-  $("activity").innerHTML = s.activity.length ? s.activity.map(esc).join("\n") : '<span style="color:var(--faint)">No activity yet.</span>';
+  renderActivity(s.activity);
   prevRows = nextRows;
 }
 
@@ -319,7 +518,7 @@ async function post(url) {
   const r = await fetch(url, {method: "POST"});
   if (!r.ok) {
     const j = await r.json().catch(() => ({}));
-    if (j.error) { $("output").textContent = j.error; }
+    if (j.error) { addLocal("sys warn", esc(j.error)); }
   }
   poll();
 }
@@ -333,7 +532,8 @@ document.addEventListener("click", ev => {
   else if (b.dataset.act) post("/api/emails/" + b.dataset.id + "/" + b.dataset.act);
 });
 poll();
-setInterval(poll, 1000);
+setInterval(poll, 500);
+setInterval(tickTimers, 100);
 </script>
 </body>
 </html>

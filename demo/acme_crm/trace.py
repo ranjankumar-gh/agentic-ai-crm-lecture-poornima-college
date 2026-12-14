@@ -27,6 +27,14 @@ def _window(text: str, needle: str, radius: int = HIGHLIGHT_WINDOW) -> str:
     return ("…" if start else "") + text[start:end] + ("…" if end < len(text) else "")
 
 
+_listener = None  # set by the demo console: fn(event: dict), called for every step as it happens
+
+
+def set_listener(fn) -> None:
+    global _listener
+    _listener = fn
+
+
 @dataclass
 class Step:
     kind: str
@@ -42,8 +50,20 @@ class Tracer:
         self.steps: list[Step] = []
         self.log_path = Path(log_path) if log_path else None
 
-    def log(self, line: str) -> None:
+    def emit(self, kind: str, text: str = "", **meta) -> None:
+        """Live event for the console chat (no log line, no cost)."""
+        if _listener is not None:
+            try:
+                _listener({"kind": kind, "text": text, **meta})
+            except Exception:  # noqa: BLE001 - the display must never break a run
+                pass
+
+    def log(self, line: str, kind: str = "log") -> None:
         """Log-only line (not a Step, so cost is never double counted)."""
+        self._write(line)
+        self.emit(kind, line)
+
+    def _write(self, line: str) -> None:
         if self.log_path:
             stamp = datetime.now().strftime("%H:%M:%S")
             with open(self.log_path, "a", encoding="utf-8") as f:
@@ -51,7 +71,9 @@ class Tracer:
 
     def add(self, step: Step) -> None:
         self.steps.append(step)
-        self.log(self._line(step, _clip(step.detail, LOG_DETAIL_CHARS)))
+        self._write(self._line(step, _clip(step.detail, LOG_DETAIL_CHARS)))
+        self.emit(step.kind, step.detail, model=step.model, input_tokens=step.input_tokens,
+                  output_tokens=step.output_tokens, fallback=step.fallback)
 
     @staticmethod
     def _line(s: Step, detail: str) -> str:
