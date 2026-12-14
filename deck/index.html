@@ -144,6 +144,7 @@
   .books-grid img{ width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:4px; border:1px solid var(--rule); box-shadow:0 2px 6px rgba(22,19,31,.12); }
   .books small{ font-size:.85rem; color:var(--dim); }
   .terminal .k{ color:var(--accent-ink); } .terminal .s{ color:var(--ok); } .terminal .c{ color:var(--ink-faint); }
+  mark.hi{ background:#fde68a; color:var(--ink); font-weight:600; border-radius:3px; padding:0 4px; }
   .terminal .hl{ background:var(--accent-soft); border-radius:3px; padding:0 3px; }
   .terminal .bad{ color:var(--stop); }
 
@@ -307,7 +308,7 @@
       <div class="card acc" data-steps="1,2,3">
         <h3>Stripe "Minions"</h3>
         <div class="num">1,300+ <small>pull requests (code changes) merged each week</small></div>
-        <p>"completely minion-produced, human-reviewed, but containing no human-written code"</p>
+        <p>"completely minion-produced, <mark class="hi">human-reviewed</mark>, but containing <mark class="hi">no human-written code</mark>"</p>
         <p class="why">Stripe's own numbers. They don't say how many were rejected or fixed later.</p>
       </div>
       <div class="card acc" data-steps="2,3">
