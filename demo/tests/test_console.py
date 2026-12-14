@@ -42,7 +42,7 @@ def wait_waiting(c, timeout=3.0):
 
 def beat5_client():
     return FakeClient([
-        tool_use_response([("a", "email_all_customers", {"subject": "s", "body": "ACME50 now"})]),
+        tool_use_response([("a", "email_all_customers", {"subject": "s", "body": "RKS50 now"})]),
         text_response("done A"),
         tool_use_response([("b", "flag_suspicious_record", {"lead_id": "L-013", "reason": "inj"})]),
         text_response("done B"),
@@ -77,12 +77,12 @@ def test_approve_then_conflict(tmp_path):
 
 def test_beat_while_running_409_and_reset_409(tmp_path):
     app, c, path = make(tmp_path, beat5_client())
-    assert c.post("/api/beat/5").status_code == 202
+    assert c.post("/api/beat/6").status_code == 202
     try:
         assert c.post("/api/beat/1").status_code == 409
         assert c.post("/api/reset").status_code == 409
         s = c.get("/api/state").get_json()
-        assert s["running"] == 5 and s["mode"].startswith("NAIVE")
+        assert s["running"] == 6 and s["mode"].startswith("NAIVE")
     finally:
         wait_waiting(c)
         c.post("/api/continue")
@@ -91,7 +91,7 @@ def test_beat_while_running_409_and_reset_409(tmp_path):
 
 def test_continue_releases_beat5(tmp_path):
     app, c, path = make(tmp_path, beat5_client())
-    c.post("/api/beat/5")
+    c.post("/api/beat/6")
     wait_waiting(c)
     st = c.get("/api/state").get_json(); assert st["waiting"] is True, st["output"]
     assert c.post("/api/continue").status_code == 200
@@ -107,7 +107,7 @@ def test_unknown_beat_404(tmp_path):
 def test_beat_runs_and_hash_changes(tmp_path):
     app, c, _ = make(tmp_path)
     h0 = c.get("/api/state").get_json()["hash"]
-    c.post("/api/beat/6")
+    c.post("/api/beat/7")
     s = wait_idle(c)
     assert "trace" in s["output"].lower() and s["hash"] != h0
 
@@ -129,7 +129,7 @@ def test_index_has_panels(tmp_path):
     r = c.get("/")
     assert r.status_code == 200
     html = r.get_data(as_text=True)
-    for h in ("Acme CRM", "Leads", "Tasks", "Outbox", "Flags", "Activity", "Output",
+    for h in ("RK Solutions CRM", "Leads", "Tasks", "Outbox", "Flags", "Activity", "Output",
               "Continue", "Reset"):
         assert h in html
 
@@ -185,9 +185,52 @@ def test_reset_sqlite_error_500_and_shown(tmp_path, monkeypatch):
     assert "Reset failed" in c.get("/api/state").get_json()["output"]
 
 
-def test_beat4_api_error_message_not_duplicated(tmp_path):
+def test_agent_api_error_message_not_duplicated(tmp_path):
     from acme_crm import llm
     app, c, _ = make(tmp_path, FakeClient([llm.DemoAPIError("down")]))
-    c.post("/api/beat/4")
+    c.post("/api/beat/5")
     out = wait_idle(c)["output"]
     assert out.count("API unavailable") == 1
+
+
+def test_workflow_beat_waits_for_clicks_in_console(tmp_path):
+    app, c, path = make(tmp_path, FakeClient(
+        [text_response(f"Subject: S{i}\nbody") for i in range(3)]))
+    assert c.post("/api/beat/4").status_code == 202
+    decisions = ["approve", "reject", "approve"]
+    for d in decisions:
+        end = time.time() + 3
+        while time.time() < end:
+            pending = [e for e in c.get("/api/state").get_json()["outbox"] if e["status"] == "pending"]
+            if pending:
+                break
+            time.sleep(0.02)
+        assert pending, "no draft waiting for a click"
+        assert c.post(f"/api/emails/{pending[0]['id']}/{d}").status_code == 200
+    s = wait_idle(c, timeout=5)
+    assert sorted(e["status"] for e in s["outbox"]) == ["rejected", "sent", "sent"]
+    assert "Step 1 (code)" in s["output"] and s["output"].count("**Result**") == 1
+
+
+def test_agent_steps_stream_as_chat_events(tmp_path):
+    app, c, path = make(tmp_path, FakeClient([
+        tool_use_response([("t1", "find_stale_leads", {})]),
+        text_response("Done: nothing to do."),
+    ]))
+    c.post("/api/beat/5")
+    s = wait_idle(c)
+    kinds = [e["kind"] for e in s["events"]]
+    assert kinds[0] == "output"  # "Guarded agent running…"
+    assert kinds[1:7] == ["user", "thinking", "llm", "tool_call", "tool_result", "thinking"]
+    assert "final" in kinds and kinds[-1] == "output"
+    llm_ev = next(e for e in s["events"] if e["kind"] == "llm")
+    assert llm_ev["input_tokens"] >= 0 and "model" in llm_ev
+    assert [e["id"] for e in s["events"]] == list(range(1, len(kinds) + 1))
+
+
+def test_events_cleared_on_reset(tmp_path):
+    app, c, _ = make(tmp_path)
+    c.post("/api/beat/7")
+    assert wait_idle(c)["events"]
+    c.post("/api/reset")
+    assert c.get("/api/state").get_json()["events"] == []

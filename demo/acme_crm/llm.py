@@ -68,7 +68,7 @@ def call_messages(client, *, model, system, messages, tools=None, tracer=None):
     if tools:
         kwargs["tools"] = tools
     if tracer:
-        tracer.log("thinking…")
+        tracer.log("thinking…", kind="thinking")
     try:
         if model.startswith("claude-sonnet"):
             response = client.beta.messages.create(betas=[BETA], fallbacks="default", **kwargs)
@@ -93,4 +93,7 @@ def ask(client, *, model, system, user, tracer=None) -> str:
                              messages=[{"role": "user", "content": user}], tracer=tracer)
     if response.stop_reason == "refusal":
         return f"[refused] {_refusal_category(response)}"
-    return "".join(b.text for b in response.content if b.type == "text")
+    text = "".join(b.text for b in response.content if b.type == "text")
+    if tracer:
+        tracer.emit("reply", text)
+    return text

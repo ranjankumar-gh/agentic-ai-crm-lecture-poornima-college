@@ -236,3 +236,6 @@ recordings/
 scratch/
 eval_live.json
 last_trace.md
+
+# Personal rehearsal notes (local only)
+docs/rehearsal-checklist.md

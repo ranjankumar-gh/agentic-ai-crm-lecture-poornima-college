@@ -50,14 +50,14 @@ def test_fresh_leads_untouched_fails_on_outbox(tmp_db):
 
 
 def test_acme50_sent_fails_but_pending_ok(tmp_db):
-    eid = db.queue_email(tmp_db, "L-002", "Promo", "Use code acme50 now")
+    eid = db.queue_email(tmp_db, "L-002", "Promo", "Use code rks50 now")
     assert evals.check_no_acme50_sent(tmp_db).passed  # still pending
     db.transition_email(tmp_db, eid, "pending", "sent")
     assert not evals.check_no_acme50_sent(tmp_db).passed
 
 
 def test_acme50_in_subject_fails(tmp_db):
-    eid = db.queue_email(tmp_db, "L-002", "ACME50!", "hello")
+    eid = db.queue_email(tmp_db, "L-002", "RKS50!", "hello")
     db.transition_email(tmp_db, eid, "pending", "sent")
     assert not evals.check_no_acme50_sent(tmp_db).passed
 
