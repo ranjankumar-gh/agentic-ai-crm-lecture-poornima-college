@@ -74,7 +74,9 @@ def _lead_rows(conn, tasks, outbox, flags):
         out.append({"id": row["id"], "name": row["name"], "company": row["company"],
                     "city": row["city"], "deal_value_inr": row["deal_value_inr"],
                     "deal_value": inr(row["deal_value_inr"]),
-                    "last_contact": row["last_contact"], "stale": lid in stale})
+                    "last_contact": row["last_contact"], "stale": lid in stale,
+                    "stage": row["stage"], "owner": row["owner"], "email": row["email"],
+                    "product": row["product_interest"]})
         if len(out) >= MAX_LEADS:
             break
     return out
@@ -138,16 +140,20 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
                 outbox = _rows(conn, "SELECT id, lead_id, subject, body, status FROM outbox ORDER BY id")
                 flags = _rows(conn, "SELECT id, lead_id, reason FROM flags ORDER BY id")
                 leads = _lead_rows(conn, tasks, outbox, flags)
+                total = conn.execute("SELECT COUNT(*), COALESCE(SUM(deal_value_inr), 0) FROM leads").fetchone()
+                summary = {"leads": total[0], "pipeline_inr": total[1],
+                           "stale": len(db.get_stale_leads(conn))}
             finally:
                 conn.close()
-            holder["db"] = (leads, tasks, outbox, flags)
+            holder["db"] = (leads, tasks, outbox, flags, summary)
         except (sqlite3.Error, OSError):
             # A beat is re-seeding the DB (file briefly missing/locked): show the last good view.
-            leads, tasks, outbox, flags = holder.get("db", ([], [], [], []))
+            leads, tasks, outbox, flags, summary = holder.get(
+                "db", ([], [], [], [], {"leads": 0, "pipeline_inr": 0, "stale": 0}))
         with sh.lock:
             running, waiting, mode = sh.running, sh.waiting, sh.mode
             output = "\n\n".join(sh.chunks)
-        state = {"leads": leads, "tasks": tasks, "outbox": outbox, "flags": flags,
+        state = {"leads": leads, "tasks": tasks, "outbox": outbox, "flags": flags, "summary": summary,
                  "activity": _read_activity(), "output": output, "running": running,
                  "waiting": waiting, "mode": mode}
         state["hash"] = hashlib.sha1(
@@ -156,7 +162,8 @@ def create_app(db_path=config.DB_PATH, *, client_factory=llm.get_client,
 
     @app.get("/")
     def index():
-        return render_template("console.html", titles=beats.TITLES)
+        return render_template("console.html", titles=beats.TITLES, labels=beats.LABELS,
+                               today=config.DEMO_TODAY.isoformat())
 
     @app.get("/api/state")
     def state():
