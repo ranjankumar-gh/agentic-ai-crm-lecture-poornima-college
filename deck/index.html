@@ -346,6 +346,8 @@
   .qa-card{ display:flex; align-items:center; gap:14px; padding:12px 16px; border-radius:12px; background:linear-gradient(120deg,#7c3aed,#ea580c); color:#fff; margin-bottom:12px; }
   .qa-ic{ flex:none; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.22); display:grid; place-items:center; font:700 1.4rem var(--font-display); }
   .qa-card b{ display:block; font:700 1.25rem var(--font-display); } .qa-card span{ opacity:.92; }
+  .harness{ display:flex; align-items:center; gap:12px; margin:10px 0 6px; padding:10px 14px; border-radius:10px; border:1.5px solid rgba(67,56,202,.4); background:rgba(67,56,202,.06); font-size:clamp(1rem,1.3vw,1.12rem); line-height:1.4; }
+  .hk{ flex:none; font:700 .8rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:#fff; background:#4338ca; padding:4px 10px; border-radius:999px; }
   .about-books{ background:linear-gradient(160deg,rgba(124,58,237,.08),rgba(37,99,235,.06) 60%,rgba(234,88,12,.07)); border:1.5px solid var(--rule); border-radius:12px; padding:6px 18px 12px; }
   .about-books .books-grid{ max-width:none; }
   .books-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:480px; margin-bottom:8px; }
@@ -966,6 +968,7 @@
       <div class="cl n3"><i>4</i><div><b>Add the results</b><span>and go round again</span></div></div>
     </div></div>
     <div class="row" data-steps="1"><span class="tick">→</span><span class="label">The model never runs anything. <b>Your code runs the tools</b>, on the highlighted line.<small>The real version also stops on a refusal or after 40 turns, and waits for a person to approve each email draft.</small></span></div>
+    <div class="harness" data-steps="1"><span class="hk">Harness</span><span>Everything here except the model call: <b>your code around the model</b>. The loop, running the tools, the checks, the approval step, the trace.</span></div>
     <div class="src">Simplified from demo/acme_crm/agent.py (run_agent) in the demo repo.</div>
   </section>
 
@@ -1057,7 +1060,7 @@
         <rect class="bx grnl" style="stroke-width:2.5" x="600" y="238" width="400" height="58" rx="6"/><text class="s grn" x="616" y="262">approval step: drafts wait for a yes</text><text class="s" x="616" y="286">approved automatically in this run</text>
       </g>
     </svg>
-    <div class="src" style="font-size:.95rem"><span class="lg soft">dashed = soft: the model may ignore it</span> <span class="lg hard">solid = hard: your code always enforces it</span><br> Run A resisted 35 of 35 times with only the dashed layers. Only the solid layers make it a promise.</div>
+    <div class="src" style="font-size:.95rem"><span class="lg soft">dashed = the prompt (soft): the model may ignore it</span> <span class="lg hard">solid = the harness (hard): your code always enforces it</span><br> Run A resisted 35 of 35 times with only the dashed layers. Only the solid layers make it a promise.</div>
     <div class="callout stop" data-steps="3"><b>Approval limits the damage. It does not remove it.</b> A tired person can still click approve.</div>
   </section>
 
@@ -1168,7 +1171,7 @@
     <div class="cols top">
       <div class="stack">
         <div class="card vibe"><h3>✗ Vibe coding</h3><p>My short description: keep prompting until it seems to work, without checking the code carefully.</p></div>
-        <div class="card good"><h3>✓ Agentic engineering</h3><p>Osmani: a careful, disciplined way of working. Different from vibe coding.</p></div>
+        <div class="card good"><h3>✓ Agentic engineering</h3><p>Osmani: a careful, disciplined way of working. Different from vibe coding.</p><p class="why">Claude Code is a ready-made <b>harness</b> for this: it runs the loop, the tools and the tests for you.</p></div>
       </div>
       <div class="stack" data-steps="1,2">
         <div class="row" style="font-weight:600"><span class="tick">4</span><span class="label">Four habits</span></div>
@@ -1536,6 +1539,7 @@ writing quality, drift over time.</pre>
       <div><b>MCP</b>Model Context Protocol: a standard way to connect tools to an agent.</div>
       <div><b>Workflow</b>A fixed list of steps. The model does some of them.</div>
       <div><b>Agent / agent loop</b>A model in a loop that chooses its own next step until done.</div>
+      <div><b>Harness</b>The code around the model: the loop, tool checks, approval, trace.</div>
       <div><b>Time horizon</b>The task length (in human time) that an agent finishes about half the time.</div>
     </div>
   </section>
@@ -1595,11 +1599,11 @@ writing quality, drift over time.</pre>
     15: ['⏱ 25:00', 'Stay quiet for 20 seconds. Then move on.', 'If you are behind at 27:00, start cutting demos.'],
     16: ['⏱ 27:00', 'Follow the numbered arrows once: 1 give the task, 2 tool call, 3 result, 4 back to the model and repeat. 5 when there is no tool call.', 'Stress: the model chooses the order and when to stop.'],
     17: ['⏱ 29:00', '30 seconds. Point at box 2: tool calls in the reply mean run them and loop; no tool call means done.'],
-    18: ['⏱ 30:00', 'Read only the highlighted line: your code runs the tool.'],
+    18: ['⏱ 30:00', 'Read only the highlighted line: your code runs the tool.', 'Then name it once: the harness. The model is the horse; the harness steers it and holds it back.'],
     19: ['⏱ 32:00', 'Demo 5 (about 4 min). Approve or reject each draft, and say why.', 'Point at the chat: each model call, tool call and approval appears as it happens. This is the agent loop from slide 16.', 'Point at the two highlighted rules in the prompt.'],
     20: ['⏱ 36:00', 'Link each of the three dangers to RK Solutions. Then the OWASP cards.'],
     21: ['⏱ 39:00', 'Run A. Pause and ask the room. It will probably resist. Say: "35 of 35 in testing. Good, but it is a chance, not a promise. One mistake emails every customer." Then run B.', 'If run A sends RKS50, say: "This is why run B exists." Run B cannot email everyone.', 'Point at the chat: find the tool result that carries the L-013 note, and see which tool the agent calls next.'],
-    22: ['⏱ 43:00', 'Dashed can fail. Solid is enforced by code. Say: "The model resisted 35 times out of 35. With safe tools, it is also safe on the day it doesn\'t."', 'End with: approval limits the damage. It does not remove it.'],
+    22: ['⏱ 43:00', 'Dashed is the prompt and can fail. Solid is the harness, enforced by code. Run A and run B: same model, same prompt, different harness. Say: "The model resisted 35 times out of 35. With safe tools, it is also safe on the day it doesn\'t."', 'End with: approval limits the damage. It does not remove it.'],
     23: ['⏱ 45:00', 'Stay quiet for 20 seconds.', 'If asked: more good runs never make it a promise. Removing the tool does.'],
     24: ['⏱ 46:00', 'Demo 7. Find the tool result with the L-013 note. Read the tokens and cost.', 'If you are still late: skip demo 7 and show slide 42.'],
     25: ['⏱ 50:00', 'Demo 8. Five recorded runs, plus the one started after demo 6.', 'Explain pass^5 in one sentence.'],
@@ -1610,7 +1614,7 @@ writing quality, drift over time.</pre>
     30: ['⏱ 65:00', 'Stripe and the compiler are new here: one line each.', 'Klarna is a claim, not proof.'],
     31: ['⏱ 68:00', 'Ask everyone to pick one activity for next week.'],
     32: ['⏱ 71:00', 'Read the six lines. End with the Osmani quote.'],
-    33: ['⏱ 72:00', 'Paste the links in chat again. Then open chat for questions.', 'Keep this slide on screen during questions.'],
+    33: ['⏱ 72:00', 'Paste the links in chat again. Then open chat for questions.', 'Keep this slide on screen during questions.', 'If asked for more: harness engineering, building that code around the model well, is the topic of my book Harness Engineering.'],
     34: ['⏱ 82:00', 'Show only if someone asks for sources. It is also in the PDF.'],
     35: ['⏱ backup', 'Come here only if a demo fails or is cut.'],
     36: ['⏱ backup', 'Recording of demo 1. The back link goes to slide 6.'],
