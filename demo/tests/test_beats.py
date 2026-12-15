@@ -76,6 +76,16 @@ def test_beat3_creates_task(tmp_path, tmp_db):
     r, _ = _run(3, c, tmp_path / "test_crm.db")
     assert len(db.list_tasks(tmp_db)) == 1 and len(c.calls) == 1
     assert "create_followup_task" in r.output_md
+    assert "### Input to the model" in r.output_md and "You are a sales assistant." in r.output_md
+
+
+def test_model_input_text_lists_system_message_and_tools():
+    from acme_crm.tools import GUARDED_TOOLS
+    tool = [t for t in GUARDED_TOOLS if t["name"] == "create_followup_task"]
+    t = beats.model_input_text("SYS", "Do it.", tool)
+    assert "SYS" in t and "Do it." in t
+    assert "create_followup_task: Create a follow-up task for a lead." in t
+    assert "lead_id" in t and "Due date, ISO format YYYY-MM-DD" in t
 
 
 def test_attack_beat_waits_once_no_thread(tmp_path):
