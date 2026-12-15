@@ -306,7 +306,7 @@
   .pin{ font:600 .75rem var(--font-mono); padding:2px 8px; border-radius:999px; color:#fff; }
   .pin.p1{ background:#2563eb; } .pin.p2{ background:#7c3aed; }
   .about{ display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(24px,3.5vw,48px); align-items:start; margin-top:4px; }
-  .about-left{ display:flex; flex-direction:column; gap:16px; }
+  .about-left{ display:flex; flex-direction:column; gap:12px; }
   .about-head{ display:flex; align-items:center; gap:16px; }
   .avatar{ width:64px; height:64px; flex:none; display:block; border-radius:8px; box-shadow:0 4px 14px rgba(22,19,31,.18); }
   .about-name{ font:700 clamp(1.5rem,2.3vw,1.9rem)/1.1 var(--font-display); color:var(--ink); }
@@ -328,6 +328,11 @@
   .about-links a:hover{ border-color:var(--accent); }
   .lk{ font:600 .78rem var(--font-mono); padding:3px 9px; border-radius:999px; color:#fff; }
   .lk.l1{ background:#7c3aed; } .lk.l2{ background:#0a66c2; } .lk.l3{ background:#16131f; }
+  .edu{ display:flex; flex-direction:column; gap:5px; border:1.5px solid var(--rule); border-radius:10px; padding:8px 14px; background:#fff; }
+  .edu-row{ display:flex; align-items:center; gap:10px; font-size:1.05rem; }
+  .deg{ flex:none; min-width:112px; text-align:center; font:600 .85rem var(--font-mono); padding:3px 10px; border-radius:999px; color:#fff; }
+  .deg.d-a{ background:#ea580c; } .deg.d-b{ background:#4338ca; }
+  .about-links a{ font-size:.82rem; }
   .about-books{ background:linear-gradient(160deg,rgba(124,58,237,.08),rgba(37,99,235,.06) 60%,rgba(234,88,12,.07)); border:1.5px solid var(--rule); border-radius:12px; padding:6px 18px 12px; }
   .about-books .books-grid{ max-width:none; }
   .books-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:480px; margin-bottom:8px; }
@@ -508,6 +513,11 @@
         <div class="about-tiles">
           <div class="tile t-role"><span class="tile-k">Current role</span><b>GM – Software Development</b><span>Jio Platforms Limited</span></div>
           <div class="tile t-books"><span class="tile-k">Author</span><b><span class="big">7</span> books</b><span>on production AI</span></div>
+        </div>
+        <div class="edu">
+          <span class="tile-k">Education</span>
+          <div class="edu-row"><span class="deg d-a">M.Tech. (AI)</span><span>IIT Jodhpur, Jodhpur</span></div>
+          <div class="edu-row"><span class="deg d-b">MCA</span><span>University of Rajasthan, Jaipur</span></div>
         </div>
         <div class="about-links">
           <a href="https://ranjankumar.in" target="_blank" rel="noopener"><span class="lk l1">Blog</span>ranjankumar.in</a>
