@@ -512,6 +512,7 @@
       <div class="stack">
         <div class="row"><span class="tick">→</span><span class="label">Same request, but now we also paste L-002's real history.</span></div>
         <div class="row"><span class="tick">→</span><span class="label">The history says: <b>"free 2-week pilot approved by sales manager"</b>.<small>Good facts help more than clever wording.</small></span></div>
+        <div class="row"><span class="tick">→</span><span class="label">Too many facts to paste? Your code first <b>searches</b> for the relevant ones, then adds them. That is <b>RAG</b> (retrieval-augmented generation).<small>Here we look up one lead by its ID. RAG usually searches documents by meaning.</small></span></div>
       </div>
       <div class="stack">
         <a class="demo" href="#37"><b>▶ Demo 2</b><span>transcript · slide 37</span></a>
@@ -530,8 +531,9 @@
 
       <rect class="bx soft" x="0" y="20" width="200" height="80" rx="6"/><text class="t" x="16" y="54">CRM database</text><text class="k" x="16" y="80">history table</text>
       <path class="ln acc" d="M100,100 L100,176" marker-end="url(#ahi)"/>
-      <text class="k" x="112" y="132">SELECT history</text><text class="k" x="112" y="152">lead = L-002</text>
+      <text class="k" x="112" y="124" style="fill:var(--accent-ink);font-weight:600">retrieve</text><text class="k" x="112" y="144">SELECT history</text><text class="k" x="112" y="162">lead = L-002</text>
       <rect class="bx" x="0" y="180" width="200" height="80" rx="6"/><text class="t" x="16" y="214">Your app</text><text class="k" x="16" y="240">builds the context</text>
+      <rect class="bx soft" x="0" y="290" width="200" height="100" rx="6" style="stroke-dasharray:6 5"/><text class="tsm" x="14" y="318" style="fill:var(--accent-ink)">The "R" in RAG</text><text class="k" x="14" y="344">here: by lead ID</text><text class="k" x="14" y="368">RAG: by meaning</text>
       <path class="ln" d="M200,220 L266,220" marker-end="url(#ah)"/>
       <rect class="bx soft" x="270" y="10" width="450" height="380" rx="8"/>
       <text class="cap" x="290" y="40">Context window · 1 request</text>
@@ -1343,7 +1345,7 @@ writing quality, drift over time.</pre>
     6: ['⏱ 7:00', 'Demo 1 (about 2 min). Say: "The prompt has no real offer in it."', 'In testing it left "[Offer, e.g. 15% off]" blank 10 of 10 times. Read the blank aloud. Ask: who fills it in?', 'Before the talk, in a terminal: cd demo → .venv\\Scripts\\activate → python demo.py reset → python demo.py console. Then open http://127.0.0.1:5000 in a tab next to the deck.'],
     7: ['⏱ 9:30', '30 seconds. Point at the dashed box: the real offer is in the CRM history, and the model never sees it.'],
     8: ['⏱ 11:00', 'Demo 2 (about 2 min). Same request plus the history. The email offers the real pilot (10 of 10 in testing).'],
-    9: ['⏱ 13:30', '30 seconds. Point at the highlighted history box: that is the only change from level 1.'],
+    9: ['⏱ 13:30', '30 seconds. Point at the highlighted history box: that is the only change from level 1.', 'Point at "retrieve": finding the right facts first is what RAG means. Same idea, bigger search.'],
     10: ['⏱ 15:00', 'Demo 3 (about 2 min). One tool call. A new task appears.', 'If you are late: skip demo 3 and show slide 38.'],
     11: ['⏱ 17:30', '30 seconds. Point at step 3: the model never touches the database itself.'],
     12: ['⏱ 19:00', 'Demo 4 (about 2 min). Point out: the code does every step; the model only writes the emails.', 'Point at the chat: each step is tagged CODE, MODEL or PERSON as it happens.', 'If you are late: skip demo 4 and show slide 39.'],
