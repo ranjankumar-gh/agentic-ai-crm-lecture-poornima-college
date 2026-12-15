@@ -1570,13 +1570,13 @@ writing quality, drift over time.</pre>
       <div><b>API</b>How your code talks to the model (or any service).</div>
       <div><b>Prompt</b>The instructions and question you send the model.</div>
       <div><b>Context</b>The information you give the model each time: history, documents, data.</div>
+      <div><b>Embedding</b>A list of numbers for the meaning of a text. Similar meaning, nearby numbers (slide 11).</div>
       <div><b>Tool</b>A function the model can ask to use. Your code runs it.</div>
       <div><b>Action</b>What an agent does to change its environment. In an LLM agent, a tool call.</div>
       <div><b>MCP</b>Model Context Protocol: a standard way to connect tools to an agent.</div>
       <div><b>Workflow</b>A fixed list of steps. The model does some of them.</div>
       <div><b>Agent / agent loop</b>A model in a loop that chooses its own next step until done.</div>
       <div><b>Harness</b>The code around the model: the loop, tool checks, approval, trace.</div>
-      <div><b>Time horizon</b>The task length (in human time) that an agent finishes about half the time.</div>
     </div>
   </section>
 
@@ -1593,6 +1593,7 @@ writing quality, drift over time.</pre>
       <div><b>Trace</b>The step-by-step record of a run: calls, results, tokens, cost.</div>
       <div><b>Eval</b>A repeatable test: same scenario, fixed checks, many runs.</div>
       <div><b>pass^k</b>Passed in all k runs, not just on average.</div>
+      <div><b>Time horizon</b>The task length (in human time) that an agent finishes about half the time.</div>
       <div><b>Repo</b>Repository: a project's code and its full history, e.g. on GitHub.</div>
       <div><b>Pull request</b>A proposed code change that a person reviews before merging.</div>
     </div>
