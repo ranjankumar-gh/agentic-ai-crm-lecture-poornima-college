@@ -374,6 +374,7 @@
   .mq:not(:last-child)::after{ content:"↓"; position:absolute; left:50%; bottom:-21px; transform:translateX(-50%); color:var(--ink-faint); font-weight:700; font-size:1rem; }
   .mcp-warn{ margin-top:10px; padding:7px 16px; max-width:none !important; }
   .aima-big{ max-width:860px; } .aima-big svg{ max-height:48vh; }
+  [data-slide="14"] .dg.big{ max-width:960px; }
   .qa-card{ display:flex; align-items:center; gap:14px; padding:12px 16px; border-radius:12px; background:linear-gradient(120deg,#7c3aed,#ea580c); color:#fff; margin-bottom:12px; }
   .qa-ic{ flex:none; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.22); display:grid; place-items:center; font:700 1.4rem var(--font-display); }
   .qa-card b{ display:block; font:700 1.25rem var(--font-display); } .qa-card span{ opacity:.92; }
@@ -822,7 +823,6 @@
 <span class="kq">does</span>:  <span class="sq">"Create a follow-up task for a lead."</span>
 <span class="kq">input</span>: lead_id, due, note</div>
         <div class="tpills"><span class="tp tp1">The model <b>asks</b></span><span class="tp tp2">Your code <b>runs</b> it</span><span class="tp tp3">So your code controls <b>what can change</b></span></div>
-        <a class="demo" href="#43"><b>▶ Demo 3</b><span>transcript · slide 43</span></a>
       </div>
     </div>
     <div class="callout stop" data-steps="1"><b>The problem:</b> one round of tool calls, then it stops. A person decides every next step.</div>
@@ -850,8 +850,9 @@
       <rect class="bx soft" x="30" y="362" width="1040" height="50" rx="6"/>
       <text class="ks" x="550" y="393" text-anchor="middle" style="fill:var(--ink)">The model only asks for the action. Your code checks it, runs it, and can refuse.</text>
     </svg>
-      <figcaption>Claude returns a structured <b>tool_use</b> request; only your code touches the database. In demo 3 the result is shown to you. At level 5 it goes back to the model. This code around the model is the <b>harness</b>: like the straps that steer a horse (slide 24).</figcaption>
+      <figcaption>Only your code touches the database. This code around the model is the <b>harness</b>: like the straps that steer a horse (slide 24).</figcaption>
     </figure>
+    <div class="flowline"><a class="demo" href="#43"><b>▶ Demo 3</b><span>transcript · slide 43</span></a><span class="src">Run it now: watch the tool call, then the new task in the CRM.</span></div>
   </section>
 
   <!-- 15 — MCP -->
@@ -1440,7 +1441,7 @@ Result:    {&quot;task_id&quot;: 1}
 Tasks now in CRM
 - task 1: L-002 — Follow up with lead. (due 2026-12-18)</pre>
     <div class="src">Recorded 14 Dec 2026 with Sonnet 5.5, from the command line (drafts approved automatically), when the company was called Acme and the code was ACME50. Excerpt of demo/transcripts/beat3.md.</div>
-    <a class="backlink" href="#13">← back to slide 13</a>
+    <a class="backlink" href="#14">← back to slide 14</a>
   </section>
 
   <section class="slide tx" data-slide="44" data-rung="4">
@@ -1670,8 +1671,8 @@ writing quality, drift over time.</pre>
     10: ['⏱ 12:00', 'Say: Your code reads the lead\'s history from the CRM and adds it to the request. Same single call, but now the model has the facts.', 'Glance slide: skip if behind. 30 seconds. Point at the highlighted history box: that is the only change from level 1.', 'Point at "retrieve": finding the right facts first is what RAG means. Same idea, bigger search.'],
     11: ['⏱ 12:30', 'Glance slide: 45 seconds, skip if behind. Top band first: this happens once, before anyone asks. Each chunk becomes a point in space (slide 51, appendix: show it only if asked).', 'Click: the bottom band, for every question. Point at the two links: the same embedding model, and the look-up in the vector database. Our demo does not use this; it looks up one lead by ID.'],
     12: ['⏱ 13:15', 'Stay quiet for 20 seconds. Then tools.'],
-    13: ['⏱ 13:45', 'Point at the tool card: how a tool is described to the model. Then demo 3 (about 2 min). One tool call. A new task appears. Click: the problem.', 'If you are late: skip demo 3 and show slide 43.'],
-    14: ['⏱ 16:15', 'Glance slide: skip if behind; the demo already showed it. 30 seconds. Point at step 3: the model never touches the database itself.'],
+    13: ['⏱ 13:45', '1 minute. Point at the tool card: how a tool is described to the model. The model asks; your code runs it.', 'Click: the problem. Next slide: how a tool call works, then the demo.'],
+    14: ['⏱ 14:45', '30 seconds on the diagram. Point at step 3: the model never touches the database itself.', 'Then demo 3 (about 2 min). One tool call. A new task appears in the CRM.', 'If you are late: skip demo 3 and show slide 43.'],
     15: ['⏱ 16:45', 'If behind, say one sentence (MCP is a standard plug that gives an agent new tools; only plug in what you trust) and skip. Otherwise 1 minute. Left: without a standard, every app needs custom code for every system. Click: with MCP, each app has an MCP client, each system sits behind an MCP server, and each side builds once.', 'Click: how an app uses a server, steps 1 to 4. Same idea as slide 13: the model asks, but here the server runs the tool. Our demo keeps its tools in its own code. Warn: adding a server gives your agent new tools; the GitHub case on slide 29 went through an MCP server.'],
     16: ['⏱ 17:45', '1 minute. Walk the six steps: your code does steps 1, 2, 3 and 6, the model writes the email, a person approves.', 'Click: the problem. Fixed steps have no step for the unusual case. Next slide: the demo.'],
     17: ['⏱ 18:45', 'Point at the lanes: code, model, person. Only step 4 uses the model. Say: your code owns the order and the loop.', 'Demo 4 (about 2 min). Point out: the code does every step; the model only writes the emails. In the chat, each step is tagged CODE, MODEL or PERSON as it happens.', 'If you are late: skip demo 4 and show slide 44.'],
