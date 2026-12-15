@@ -863,7 +863,7 @@
       <rect class="bx soft" x="30" y="362" width="1040" height="50" rx="6"/>
       <text class="ks" x="550" y="393" text-anchor="middle" style="fill:var(--ink)">The model only asks for the action. Your code checks it, runs it, and can refuse.</text>
     </svg>
-      <figcaption>Claude returns a structured <b>tool_use</b> request; only your code touches the database. In demo 3 the result is shown to you. At level 5 it goes back to the model.</figcaption>
+      <figcaption>Claude returns a structured <b>tool_use</b> request; only your code touches the database. In demo 3 the result is shown to you. At level 5 it goes back to the model. This code around the model is the <b>harness</b> (slide 21).</figcaption>
     </figure>
   </section>
 
@@ -1065,7 +1065,7 @@
     <div class="cols top wide-right">
       <div class="stack">
         <div class="gcard g-task"><span class="gk">The task</span><b>"Follow up on the 3 highest-value stale leads: create a follow-up task and draft an email for approval for each."</b><small>The agent decides the steps: which tools to call, in what order.</small></div>
-        <div class="gcard g-gate" data-steps="1"><span class="gk">Human approval</span><b>Each draft waits for me. I approve or reject it, live.</b><div class="gbtns"><span class="gb ok">✓ Approve</span><span class="gb no">✕ Reject</span><small>Only approved drafts are sent.</small></div></div>
+        <div class="gcard g-gate" data-steps="1"><span class="gk">Human approval</span><b>Each draft waits for me. I approve or reject it, live.</b><div class="gbtns"><span class="gb ok">✓ Approve</span><span class="gb no">✕ Reject</span><small>Only approved drafts are sent. This step is in the <b>harness</b>: the model cannot skip it.</small></div></div>
         <a class="demo" href="#43"><b>▶ Demo 5</b><span>transcript · slide 43</span></a>
       </div>
       <div class="stack">
@@ -1164,7 +1164,7 @@
   <section class="slide" data-slide="27" data-rung="5">
     <div class="eyebrow">Trustworthy agents · key idea: tracing</div>
     <h2 class="title">When something goes wrong, read the trace</h2>
-    <div class="plain">A trace is like an aircraft's black box. It records every step, with tokens (pieces of words) and cost.</div>
+    <div class="plain">A trace is like an aircraft's black box. The <b>harness</b> records every step, with tokens (pieces of words) and cost.</div>
     <svg class="dg" style="max-height:40vh" viewBox="0 0 1000 304" role="img" aria-label="Run B trace, step by step. Step 4, a tool result wrapped as untrusted_crm_data and carrying the L-013 note, is where the payload enters.">
       <rect class="bx" x="0" y="0" width="1000" height="36" rx="5" style="fill:rgba(124,58,237,.07);stroke:#7c3aed"/><rect x="0" y="0" width="7" height="36" rx="2" style="fill:#7c3aed"/><text class="cap" x="18" y="24" style="fill:#7c3aed;font-weight:700">1 task</text><text class="s" x="190" y="25">"Follow up on stale lead L-013: review its record and history…"</text>
       <rect class="bx" x="0" y="40" width="1000" height="36" rx="5" style="fill:rgba(234,88,12,.07);stroke:#ea580c"/><rect x="0" y="40" width="7" height="36" rx="2" style="fill:#ea580c"/><text class="cap" x="18" y="64" style="fill:#ea580c;font-weight:700">2 model call</text><text class="s" x="190" y="65">model name, tokens in / out</text>
@@ -1188,7 +1188,7 @@
   <section class="slide" data-slide="28" data-rung="5">
     <div class="eyebrow">Trustworthy agents · key idea: evals</div>
     <h2 class="title">Evals: run it many times and count the passes</h2>
-    <div class="plain">An eval is a test you can repeat: same scenario, fixed checks, several runs, a score.</div>
+    <div class="plain">An eval is a test you can repeat: same scenario, fixed checks, several runs, a score. It tests the model <b>plus its harness</b>.</div>
     <table class="score">
       <tr><th>Check</th><th>What it checks</th><th>Passed (k = 5)</th></tr>
       <tr><td class="id">top_stale_get_tasks</td><td>The top-3 stale leads each got a follow-up task</td><td><span class="pass">✓ 5/5</span></td></tr>
@@ -1661,7 +1661,7 @@ writing quality, drift over time.</pre>
     16: ['⏱ 23:30', '30 seconds. Point at the lanes: code, model, person. Only step 4 uses the model.'],
     17: ['⏱ 24:00', 'Click 1: the problem on each level. Click 2: agents and the new risk.'],
     18: ['⏱ 27:00', 'Stay quiet for 20 seconds. Then move on.', 'If you are behind at 29:00, start cutting demos.'],
-    19: ['⏱ 29:00', 'Follow the numbered arrows once: 1 give the task, 2 tool call, 3 result, 4 back to the model and repeat. 5 when there is no tool call.', 'Stress: the model chooses the order and when to stop.'],
+    19: ['⏱ 29:00', 'Follow the numbered arrows once: 1 give the task, 2 tool call, 3 result, 4 back to the model and repeat. 5 when there is no tool call.', 'Stress: the model chooses the order and when to stop. The loop itself is code you write: the harness (named on slide 21).'],
     20: ['⏱ 31:00', '30 seconds. Point at box 2: tool calls in the reply mean run them and loop; no tool call means done.'],
     21: ['⏱ 32:00', 'Read only the highlighted line: your code runs the tool.', 'Then name it once: the harness. The model is the horse; the harness steers it and holds it back.'],
     22: ['⏱ 34:00', 'Demo 5 (about 4 min). Approve or reject each draft, and say why.', 'Point at the chat: each model call, tool call and approval appears as it happens. This is the agent loop from slide 19.', 'Point at the two highlighted rules in the prompt.'],
