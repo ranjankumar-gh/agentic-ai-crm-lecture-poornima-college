@@ -1,4 +1,4 @@
-# agentic-ai-crm-lecture-poornima-college
+# Agentic AI CRM Lecture Poornima College
 
 Materials for a 90-minute train-the-trainers session for faculty, moving from prompt engineering to agentic engineering. It has a self-contained slide deck and a small, runnable CRM agent demo that shows, in seven beats, how a plain prompt becomes a tool-using agent, how that agent can be attacked, and how to measure it.
 
