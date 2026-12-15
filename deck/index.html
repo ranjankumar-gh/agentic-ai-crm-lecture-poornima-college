@@ -789,7 +789,7 @@
     <h2 class="title">Tools: the model can now take action</h2>
     <div class="plain">A tool is a function the model can ask to use. Your code decides if it runs, and how.</div>
     <div class="lv lv10">
-      <div class="stack">
+      <div class="stack" data-steps="1,2">
         <div class="lv-k">A tool is described to the model <span>name, what it does, inputs</span></div>
         <div class="tooldef"><span class="c">// the one tool in demo 3</span>
 <span class="kq">name</span>:  <span class="sq">"create_followup_task"</span>
@@ -798,7 +798,7 @@
         <div class="tpills"><span class="tp tp1">The model <b>asks</b></span><span class="tp tp2">Your code <b>runs</b> it</span><span class="tp tp3">So your code controls <b>what can change</b></span></div>
         <a class="demo" href="#39"><b>▶ Demo 3</b><span>transcript · slide 39</span></a>
       </div>
-      <figure class="aima" data-steps="1,2">
+      <figure class="aima">
         <svg class="dg" viewBox="0 0 570 286" role="img" aria-label="An agent and its environment, after Russell and Norvig. The environment is the CRM. Percepts come in through sensors: here, tool results from read tools. Actions go out through actuators: here, tool calls such as create_followup_task. Inside the agent, the model decides what to do next.">
           <rect x="0" y="16" width="232" height="262" rx="10" style="fill:rgba(67,56,202,.05);stroke:#4338ca;stroke-width:2"/><text class="tsm" x="14" y="40" style="fill:#4338ca">Agent</text>
           <rect x="14" y="52" width="204" height="58" rx="6" style="fill:rgba(37,99,235,.08);stroke:#2563eb;stroke-width:2"/><text class="tsm" x="26" y="76" style="fill:#1d4ed8">Sensors</text><text class="k" x="26" y="98">read tools</text>
@@ -1605,7 +1605,7 @@ writing quality, drift over time.</pre>
     8: ['⏱ 11:00', 'Demo 2 (about 2 min). Same request plus the history. The email offers the real pilot (10 of 10 in testing).'],
     9: ['⏱ 13:30', '30 seconds. Point at the highlighted history box: that is the only change from level 1.', 'Point at "retrieve": finding the right facts first is what RAG means. Same idea, bigger search.'],
     10: ['⏱ 14:30', '1 minute. Top row happens once; bottom row for every question.', 'Stress: our demo does not use this. It looks up one lead by ID.'],
-    11: ['⏱ 16:00', 'Left diagram: the classic agent picture from Russell and Norvig. Sensors take in percepts, actuators take actions. Here tools are the actuators: a tool call is an action. Read tools are the sensors.', 'Demo 3 (about 2 min). One tool call. A new task appears.', 'If you are late: skip demo 3 and show slide 39.'],
+    11: ['⏱ 16:00', 'Start with the diagram: the classic agent picture from Russell and Norvig. Sensors take in percepts, actuators take actions. Here tools are the actuators: a tool call is an action. Read tools are the sensors.', 'Click: how a tool is described to the model. Then demo 3 (about 2 min). One tool call. A new task appears.', 'If you are late: skip demo 3 and show slide 39.'],
     12: ['⏱ 18:30', '30 seconds. Point at step 3: the model never touches the database itself.'],
     13: ['⏱ 20:00', 'Demo 4 (about 2 min). Point out: the code does every step; the model only writes the emails.', 'Point at the chat: each step is tagged CODE, MODEL or PERSON as it happens.', 'If you are late: skip demo 4 and show slide 40.'],
     14: ['⏱ 22:30', '30 seconds. Point at the lanes: code, model, person. Only step 4 uses the model.'],
