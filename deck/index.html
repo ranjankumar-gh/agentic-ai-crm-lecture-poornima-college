@@ -550,15 +550,17 @@
       <div class="card acc" style="--accent:#2563eb;--accent-ink:#1d4ed8;--accent-soft:rgba(37,99,235,0.10);background:rgba(37,99,235,0.05)">
         <div class="num">1</div>
         <h3>Using coding agents to write software</h3>
-        <svg class="dg" viewBox="0 0 520 214" style="margin-top:10px" role="img" aria-label="A developer writes a spec and a plan and gives the task to a ready-made coding agent such as Claude Code. In a loop it reads and edits files and runs tests through tool calls. The code change goes back to the developer to review and merge.">
+        <svg class="dg" viewBox="0 0 520 214" style="margin-top:10px" role="img" aria-label="Five steps. 1: the developer writes a spec and a plan and hands them to a ready-made coding agent such as Claude Code. 2: the agent edits files and runs tests through tool calls. 3: it reads the results. 4: it repeats until the tests pass. 5: the code change goes back to the developer, who reviews and merges it.">
           <path class="ln acc" d="M190,20 L190,12 L340,12 L340,20" style="stroke-width:2"/><text class="k" x="265" y="6" text-anchor="middle" style="fill:var(--accent-ink);font-weight:600">ready-made: you use it (e.g. Claude Code)</text>
-          <rect class="bx grnl" x="0" y="36" width="140" height="92" rx="6"/><text class="tsm" x="14" y="62">Developer</text><text class="k" x="14" y="86" style="fill:#15803d;font-weight:600">spec + plan</text><text class="k" x="14" y="110">then reviews</text>
-          <path class="ln" d="M140,76 L186,76" marker-end="url(#ah)"/><text class="k" x="146" y="66">task</text>
-          <rect class="bx acc" x="190" y="30" width="150" height="92" rx="6"/><text class="tws" x="204" y="62">Coding agent</text><text class="kw" x="204" y="88">model + tools</text><text class="kw" x="204" y="110" style="opacity:.85">in a loop</text>
+          <rect class="bx grnl" x="0" y="36" width="140" height="92" rx="6"/><text class="tsm" x="14" y="62">Developer</text><text class="k" x="14" y="86" style="fill:#15803d;font-weight:600">writes spec</text><text class="k" x="14" y="108" style="fill:#15803d;font-weight:600">and plan</text>
+          <path class="ln" d="M140,76 L186,76" marker-end="url(#ahg)" style="stroke:#16a34a"/><circle cx="160" cy="76" r="10" style="fill:#16a34a;stroke:#fff;stroke-width:2"/><text x="160" y="80.5" text-anchor="middle" style="font:700 12px var(--font-sans);fill:#fff">1</text>
+          <rect class="bx acc" x="190" y="30" width="150" height="92" rx="6"/><text class="tws" x="204" y="62">Coding agent</text><text class="kw" x="204" y="88">writes code</text><text class="kw" x="204" y="110" style="opacity:.85">model + tools</text>
           <path class="ln acc" d="M340,64 L376,64" marker-end="url(#ahb)"/><path class="ln acc" d="M380,88 L344,88" marker-end="url(#ahb)"/>
           <rect class="bx soft" x="380" y="36" width="140" height="80" rx="6"/><text class="tsm" x="394" y="66">Codebase</text><text class="k" x="394" y="92">files · tests</text>
-          <text class="k" x="450" y="138" text-anchor="middle">via tool calls</text>
-          <path class="ln grn" d="M265,122 L265,164 L70,164 L70,134" marker-end="url(#ahg)"/><text class="k" x="86" y="190" style="fill:var(--ok);font-weight:600">code change → you review and merge</text>
+          <circle cx="384" cy="136" r="10" style="fill:#2563eb;stroke:#fff;stroke-width:2"/><text x="384" y="140.5" text-anchor="middle" style="font:700 12px var(--font-sans);fill:#fff">2</text><text class="k" x="398" y="140" style="font-size:12px">edit, run tests</text>
+          <circle cx="384" cy="160" r="10" style="fill:#2563eb;stroke:#fff;stroke-width:2"/><text x="384" y="164.5" text-anchor="middle" style="font:700 12px var(--font-sans);fill:#fff">3</text><text class="k" x="398" y="164" style="font-size:12px">read results</text>
+          <circle cx="384" cy="184" r="10" style="fill:#2563eb;stroke:#fff;stroke-width:2"/><text x="384" y="188.5" text-anchor="middle" style="font:700 12px var(--font-sans);fill:#fff">4</text><text class="k" x="398" y="188" style="font-size:12px;fill:var(--accent-ink);font-weight:600">repeat to pass</text>
+          <path class="ln grn" d="M265,122 L265,164 L70,164 L70,134" marker-end="url(#ahg)"/><circle cx="200" cy="164" r="10" style="fill:#16a34a;stroke:#fff;stroke-width:2"/><text x="200" y="168.5" text-anchor="middle" style="font:700 12px var(--font-sans);fill:#fff">5</text><text class="k" x="40" y="194" style="fill:var(--ok);font-weight:600">code change → you review, merge</text>
         </svg>
         <p>The agent works on <b style="color:var(--accent-ink)">your code</b>. Its user is a developer.</p>
         <p class="why">At the end: slide 29.</p>
@@ -1576,7 +1578,7 @@ writing quality, drift over time.</pre>
   var notes = {
     1: ['⏱ 0:00', 'Paste the links in chat now: slides, PDF, repo, ranjankumar.in.', 'Say: no polls, no moderator. Questions at the end.'],
     2: ['⏱ 1:30', 'Introduce yourself in under a minute. Then move on.'],
-    3: ['⏱ 2:30', 'Say it once: two meanings. The first one comes at the end, on slide 29.', 'Most of today is the second one.'],
+    3: ['⏱ 2:30', 'Say it once: two meanings. Left, follow 1 to 5: you write the spec and plan, the agent codes and tests until they pass, you review. More on slide 29.', 'Most of today is the second one.'],
     4: ['⏱ 4:00', 'Give the admission enquiry example.', 'Open the demo screen tab now.'],
     5: ['⏱ 6:00', 'One sentence for each level. The problems come next.'],
     6: ['⏱ 7:00', 'Demo 1 (about 2 min). Say: "The prompt has no real offer in it."', 'In testing it left "[Offer, e.g. 15% off]" blank 10 of 10 times. Read the blank aloud. Ask: who fills it in?', 'Before the talk, in a terminal: cd demo → .venv\\Scripts\\activate → python demo.py reset → python demo.py console. Then open http://127.0.0.1:5000 in a tab next to the deck.'],
