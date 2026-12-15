@@ -140,6 +140,31 @@
   .terminal .cap{ display:block; font-size:.74em; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px; }
   pre.terminal{ white-space:pre-wrap; }
   .books{ margin-top:18px; }
+  .about{ display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(24px,3.5vw,48px); align-items:start; margin-top:4px; }
+  .about-left{ display:flex; flex-direction:column; gap:16px; }
+  .about-head{ display:flex; align-items:center; gap:16px; }
+  .avatar{ width:64px; height:64px; border-radius:50%; flex:none; display:grid; place-items:center; color:#fff; font:700 1.5rem var(--font-display); background:linear-gradient(135deg,#7c3aed,#2563eb 55%,#ea580c); box-shadow:0 4px 14px rgba(124,58,237,.35); }
+  .about-name{ font:700 clamp(1.5rem,2.3vw,1.9rem)/1.1 var(--font-display); color:var(--ink); }
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .chip{ font:500 .85rem var(--font-mono); padding:3px 10px; border-radius:999px; }
+  .chip.c1{ background:rgba(124,58,237,.12); color:#6d28d9; } .chip.c2{ background:rgba(37,99,235,.12); color:#1d4ed8; } .chip.c3{ background:rgba(234,88,12,.12); color:#c2410c; }
+  .about-quote{ margin:0; padding:10px 16px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; font-size:clamp(1.1rem,1.3vw,1.15rem); line-height:1.45; color:var(--ink); font-style:italic; }
+  .about-tiles{ display:grid; grid-template-columns:1.4fr 1fr; gap:12px; align-items:stretch; }
+  .about-tiles .tile{ min-height:98px; box-sizing:border-box; justify-content:center; }
+  .tile{ border-radius:10px; padding:12px 16px; display:flex; flex-direction:column; gap:2px; font-size:1.05rem; color:var(--ink-dim); }
+  .tile b{ color:var(--ink); font-size:1.12rem; }
+  .tile .big{ font:700 1.6rem var(--font-display); color:#c2410c; }
+  .tile-k{ font:500 .75rem var(--font-mono); letter-spacing:.1em; text-transform:uppercase; }
+  .t-role{ background:rgba(22,163,74,.09); border:1.5px solid rgba(22,163,74,.35); } .t-role .tile-k{ color:#15803d; }
+  .t-books{ background:rgba(234,88,12,.08); border:1.5px solid rgba(234,88,12,.35); } .t-books .tile-k{ color:#c2410c; }
+  .about-links{ display:flex; flex-wrap:wrap; gap:8px; }
+  .about-links .lk{ flex:none; }
+  .about-links a{ display:inline-flex; align-items:center; gap:7px; padding:4px 10px 4px 4px; border:1.5px solid var(--rule); border-radius:999px; font:500 .9rem var(--font-mono); color:var(--ink); text-decoration:none; background:#fff; }
+  .about-links a:hover{ border-color:var(--accent); }
+  .lk{ font:600 .78rem var(--font-mono); padding:3px 9px; border-radius:999px; color:#fff; }
+  .lk.l1{ background:#7c3aed; } .lk.l2{ background:#0a66c2; } .lk.l3{ background:#16131f; }
+  .about-books{ background:linear-gradient(160deg,rgba(124,58,237,.08),rgba(37,99,235,.06) 60%,rgba(234,88,12,.07)); border:1.5px solid var(--rule); border-radius:12px; padding:6px 18px 12px; }
+  .about-books .books-grid{ max-width:none; }
   .books-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:480px; margin-bottom:8px; }
   .books-grid img{ width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:4px; border:1px solid var(--rule); box-shadow:0 2px 6px rgba(22,19,31,.12); }
   .books small{ font-size:.85rem; color:var(--dim); }
@@ -247,7 +272,7 @@
   .toc span{ font-family:var(--font-mono); color:var(--ink-faint); margin-right:10px; }
 
   @media (max-width:900px){
-    .cols,.cols.wide-left,.cols.wide-right,.cards,.cards.three,.gloss,.toc{ grid-template-columns:1fr; }
+    .about,.cols,.cols.wide-left,.cols.wide-right,.cards,.cards.three,.gloss,.toc{ grid-template-columns:1fr; }
     html,body{ overflow:auto; } .lrow{ grid-template-columns:110px 1fr; }
   }
   @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } .eyebrow,h1.headline,h2.title,.subhead,.rung-hero,.kicker-row span{ opacity:1; transform:none; } }
@@ -303,14 +328,27 @@
   <section class="slide" data-slide="2" data-rung="0">
     <div class="eyebrow">Why now · who is talking</div>
     <h2 class="title">Who I am, and why I'm talking about this</h2>
-    <div class="cols top">
-      <div class="stack">
-        <div class="row"><span class="tick">→</span><span class="label"><b>Ranjan Kumar</b> · AI &amp; ML Engineer · Author · Educator<small>“I help AI builders design, build, and ship production-grade AI systems that actually work, cost-effectively.”</small></span></div>
-        <div class="row"><span class="tick">→</span><span class="label"><b>GM – Software Development, Jio Platforms Limited</b><small>current role</small></span></div>
-        <div class="row"><span class="tick">→</span><span class="label">Author of 7 books on production AI<small>including <i>The 7 GenAI Architectures</i>, <i>Building Real-World Agentic AI Systems with LangGraph</i>, <i>Harness Engineering for Production AI Systems</i></small></span></div>
-        <div class="row"><span class="tick">→</span><span class="label">Blog <a href="https://ranjankumar.in" target="_blank" rel="noopener">ranjankumar.in</a><small>LinkedIn <a href="https://www.linkedin.com/in/ranjankumarin" target="_blank" rel="noopener">linkedin.com/in/ranjankumarin</a><br>X <a href="https://x.com/ranjankumar" target="_blank" rel="noopener">x.com/ranjankumar</a></small></span></div>
+    <div class="about">
+      <div class="about-left">
+        <div class="about-head">
+          <div class="avatar">RK</div>
+          <div>
+            <div class="about-name">Ranjan Kumar</div>
+            <div class="chips"><span class="chip c1">AI &amp; ML Engineer</span><span class="chip c2">Author</span><span class="chip c3">Educator</span></div>
+          </div>
+        </div>
+        <blockquote class="about-quote">“I help AI builders design, build, and ship production-grade AI systems that actually work, cost-effectively.”</blockquote>
+        <div class="about-tiles">
+          <div class="tile t-role"><span class="tile-k">Current role</span><b>GM – Software Development</b><span>Jio Platforms Limited</span></div>
+          <div class="tile t-books"><span class="tile-k">Author</span><b><span class="big">7</span> books</b><span>on production AI</span></div>
+        </div>
+        <div class="about-links">
+          <a href="https://ranjankumar.in" target="_blank" rel="noopener"><span class="lk l1">Blog</span>ranjankumar.in</a>
+          <a href="https://www.linkedin.com/in/ranjankumarin" target="_blank" rel="noopener"><span class="lk l2">LinkedIn</span>/in/ranjankumarin</a>
+          <a href="https://x.com/ranjankumar" target="_blank" rel="noopener"><span class="lk l3">X</span>x.com/ranjankumar</a>
+        </div>
       </div>
-      <div class="stack"><div class="books" data-books-copy></div></div>
+      <div class="about-books"><div class="books" data-books-copy></div></div>
     </div>
   </section>
 
