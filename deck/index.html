@@ -362,6 +362,7 @@
   .rk i{ width:10px; height:10px; border-radius:50%; background:var(--c); } .rk code{ font:500 .72rem var(--font-mono); color:var(--ink-faint); } .rk b{ font:700 .84rem var(--font-mono); text-align:right; }
   .rk.top{ background:rgba(22,163,74,.12); } .rk.top b{ color:#15803d; }
   .rank-f{ margin-top:4px; font-size:.8rem; font-weight:600; color:#15803d; }
+  [data-slide="49"] .gloss{ font-size:1rem; gap:5px 40px; }
   .qa-card{ display:flex; align-items:center; gap:14px; padding:12px 16px; border-radius:12px; background:linear-gradient(120deg,#7c3aed,#ea580c); color:#fff; margin-bottom:12px; }
   .qa-ic{ flex:none; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.22); display:grid; place-items:center; font:700 1.4rem var(--font-display); }
   .qa-card b{ display:block; font:700 1.25rem var(--font-display); } .qa-card span{ opacity:.92; }
@@ -1561,6 +1562,7 @@ writing quality, drift over time.</pre>
       <div><b>API</b>How your code talks to the model (or any service).</div>
       <div><b>Prompt</b>The instructions and question you send the model.</div>
       <div><b>Context</b>The information you give the model each time: history, documents, data.</div>
+      <div><b>RAG</b>Retrieval-augmented generation: search your documents first, then give the best matches to the model (slide 10).</div>
       <div><b>Embedding</b>A list of numbers for the meaning of a text. Similar meaning, nearby numbers (slide 11).</div>
       <div><b>Cosine distance</b>How far apart two embeddings point: 1 − cos(angle). Small = similar meaning (slide 11).</div>
       <div><b>Tool</b>A function the model can ask to use. Your code runs it.</div>
