@@ -143,6 +143,37 @@
   .terminal .cap{ display:block; font-size:.74em; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px; }
   pre.terminal{ white-space:pre-wrap; }
   .books{ margin-top:18px; }
+  .tooldef{ white-space:pre; background:#16131f; color:#e9e6f2; border-radius:10px; padding:12px 16px; font:500 .95rem/1.55 var(--font-mono); overflow:hidden; }
+  .tooldef .c{ color:#8e8aa3; } .tooldef .kq{ color:#93c5fd; } .tooldef .sq{ color:#86efac; }
+  .tpills{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tp{ border-radius:999px; padding:5px 12px; font-size:.95rem; border:1.5px solid; }
+  .tp1{ background:rgba(124,58,237,.08); border-color:rgba(124,58,237,.4); color:#6d28d9; }
+  .tp2{ background:rgba(22,163,74,.08); border-color:rgba(22,163,74,.4); color:#15803d; }
+  .tp3{ background:rgba(37,99,235,.08); border-color:rgba(37,99,235,.4); color:#1d4ed8; }
+  .steps3{ display:flex; flex-direction:column; gap:4px; }
+  .st{ display:flex; gap:12px; align-items:center; border-radius:10px; padding:10px 14px; border:1.5px solid; }
+  .st i{ flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font:700 1rem var(--font-display); font-style:normal; color:#fff; }
+  .st b{ display:block; font-size:1.08rem; } .st span{ font:500 .85rem var(--font-mono); color:var(--ink-dim); }
+  .st1{ background:rgba(124,58,237,.07); border-color:rgba(124,58,237,.4); } .st1 i{ background:#7c3aed; }
+  .st2{ background:rgba(22,163,74,.07); border-color:rgba(22,163,74,.4); } .st2 i{ background:#16a34a; }
+  .st3{ background:rgba(37,99,235,.07); border-color:rgba(37,99,235,.4); } .st3 i{ background:#2563eb; }
+  .st-arr{ text-align:center; color:var(--ink-faint); line-height:1; font-size:1.1rem; }
+  .wf-legend{ display:flex; align-items:center; gap:8px; margin:4px 0 10px; }
+  .wf-legend em{ font-style:normal; color:var(--ink-faint); font-size:.95rem; margin-left:4px; }
+  .wl{ font:600 .78rem var(--font-mono); padding:3px 10px; border-radius:999px; color:#fff; text-transform:uppercase; letter-spacing:.06em; }
+  .wl.a-code{ background:#4338ca; } .wl.a-model{ background:#16a34a; } .wl.a-person{ background:#c2410c; }
+  .wf{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; counter-reset:none; }
+  .wfs{ position:relative; border-radius:10px; padding:12px 12px 12px; border:1.5px solid; font-size:1.05rem; line-height:1.3; color:var(--ink); }
+  .wfs small{ display:block; font:600 .72rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; }
+  .wfs i{ position:absolute; top:-11px; right:10px; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font:700 .85rem var(--font-display); font-style:normal; color:#fff; }
+  .wfs:not(:last-child)::after{ content:"→"; position:absolute; right:-10px; top:50%; transform:translate(50%,-50%); color:var(--ink-faint); font-size:1rem; }
+  .wfs.a-code{ background:rgba(67,56,202,.07); border-color:rgba(67,56,202,.4); } .wfs.a-code small{ color:#3730a3; } .wfs.a-code i{ background:#4338ca; }
+  .wfs.a-model{ background:rgba(22,163,74,.1); border-color:#16a34a; } .wfs.a-model small{ color:#15803d; } .wfs.a-model i{ background:#16a34a; }
+  .wfs.a-person{ background:rgba(234,88,12,.08); border-color:rgba(234,88,12,.5); } .wfs.a-person small{ color:#c2410c; } .wfs.a-person i{ background:#c2410c; }
+  .wf-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin:18px 0 14px; }
+  .pros{ display:flex; gap:6px; } .pros span{ background:rgba(22,163,74,.1); color:#15803d; border-radius:999px; padding:4px 12px; font-size:.95rem; font-weight:500; }
+  .pros span::before{ content:"✓ "; }
+  .wf-start{ font-size:1.1rem; }
   .lv{ display:grid; grid-template-columns:1.12fr .88fr; gap:clamp(20px,3vw,40px); align-items:stretch; margin:4px 0 16px; }
   .lv-k{ font:600 .8rem var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
   .lv-k span{ font:400 .95rem var(--font-sans); letter-spacing:0; text-transform:none; color:var(--ink-faint); margin-left:6px; }
@@ -324,7 +355,7 @@
   .toc span{ font-family:var(--font-mono); color:var(--ink-faint); margin-right:10px; }
 
   @media (max-width:900px){
-    .lv,.ex-main,.about,.cols,.cols.wide-left,.cols.wide-right,.cards,.cards.three,.gloss,.toc{ grid-template-columns:1fr; }
+    .wf,.lv,.ex-main,.about,.cols,.cols.wide-left,.cols.wide-right,.cards,.cards.three,.gloss,.toc{ grid-template-columns:1fr; }
     html,body{ overflow:auto; } .lrow{ grid-template-columns:110px 1fr; }
   }
   @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } .eyebrow,h1.headline,h2.title,.subhead,.rung-hero,.kicker-row span{ opacity:1; transform:none; } }
@@ -608,20 +639,22 @@
     <div class="eyebrow">The journey · Level 3 of 5</div>
     <h2 class="title">Tools: the model can now take action</h2>
     <div class="plain">A tool is a function the model can ask to use. Your code decides if it runs, and how.</div>
-    <div class="cols wide-right">
+    <div class="lv">
       <div class="stack">
-        <div class="row"><span class="tick">→</span><span class="label"><b>Each tool has a clear description.</b><small>Its name, what it does, and what inputs it needs.</small></span></div>
-        <div class="row"><span class="tick">→</span><span class="label"><b>The model asks. Your code runs the tool.</b><small>So your code controls what the model can change.</small></span></div>
+        <div class="lv-k">A tool is described to the model <span>name, what it does, inputs</span></div>
+        <div class="tooldef"><span class="c">// the one tool in demo 3</span>
+<span class="kq">name</span>:  <span class="sq">"create_followup_task"</span>
+<span class="kq">does</span>:  <span class="sq">"Create a follow-up task for a lead."</span>
+<span class="kq">input</span>: lead_id, due, note</div>
+        <div class="tpills"><span class="tp tp1">The model <b>asks</b></span><span class="tp tp2">Your code <b>runs</b> it</span><span class="tp tp3">So your code controls <b>what can change</b></span></div>
         <a class="demo" href="#38"><b>▶ Demo 3</b><span>transcript · slide 38</span></a>
       </div>
-      <div class="stack" data-steps="1,2">
-        <div class="flowline">
-          <div class="box model"><small>Model asks</small>create a follow-up task for L-002, due 18 Dec</div>
-          <span class="arr">→</span>
-          <div class="box code"><small>Your code</small>checks the request, saves the task</div>
-          <span class="arr">→</span>
-          <div class="box"><small>Result</small>task created</div>
-        </div>
+      <div class="steps3" data-steps="1,2">
+        <div class="st st1"><i>1</i><div><b>Model asks</b><span>create_followup_task(L-002, due 18 Dec)</span></div></div>
+        <div class="st-arr">↓</div>
+        <div class="st st2"><i>2</i><div><b>Your code checks and runs it</b><span>tool allowed? lead exists? → INSERT task</span></div></div>
+        <div class="st-arr">↓</div>
+        <div class="st st3"><i>3</i><div><b>Result</b><span>task_id = 1 · a new task appears in the CRM</span></div></div>
       </div>
     </div>
     <div class="callout stop" data-steps="2"><b>The problem:</b> only one action per request. A person still decides every next step.</div>
@@ -659,15 +692,20 @@
     <div class="eyebrow">The journey · Level 4 of 5</div>
     <h2 class="title">Workflows: your code runs the steps in order</h2>
     <div class="plain">A workflow is a fixed list of steps: step 1, then step 2, then step 3. The model does some of the steps.</div>
-    <div class="flowline" data-steps="1,2">
-      <div class="box code"><small>Code</small>find stale leads</div><span class="arr">→</span>
-      <div class="box code"><small>Code</small>read each history</div><span class="arr">→</span>
-      <div class="box code"><small>Code</small>create a task</div><span class="arr">→</span>
-      <div class="box model"><small>Model</small>write a draft email</div><span class="arr">→</span>
-      <div class="box human"><small>Person</small>approves</div><span class="arr">→</span>
-      <div class="box code"><small>Code</small>sends</div>
+    <div class="wf-legend"><span class="wl a-code">Code</span><span class="wl a-model">Model</span><span class="wl a-person">Person</span><em>who does each step</em></div>
+    <div class="wf" data-steps="1,2">
+      <div class="wfs a-code"><i>1</i><small>Code</small>find stale leads</div>
+      <div class="wfs a-code"><i>2</i><small>Code</small>read each history</div>
+      <div class="wfs a-code"><i>3</i><small>Code</small>create a task</div>
+      <div class="wfs a-model"><i>4</i><small>Model</small>write a draft email</div>
+      <div class="wfs a-person"><i>5</i><small>Person</small>approve or reject</div>
+      <div class="wfs a-code"><i>6</i><small>Code</small>send if approved</div>
     </div>
-    <div class="flowline" data-steps="1,2" style="align-items:center"><div class="row"><span class="tick">→</span><span class="label">Predictable, easy to test, low cost. <b>Most real systems should start here.</b></span></div><a class="demo" href="#39"><b>▶ Demo 4</b><span>transcript · slide 39</span></a></div>
+    <div class="wf-foot" data-steps="1,2">
+      <div class="pros"><span>Predictable</span><span>Easy to test</span><span>Low cost</span></div>
+      <b class="wf-start">Most real systems should start here.</b>
+      <a class="demo" href="#39"><b>▶ Demo 4</b><span>transcript · slide 39</span></a>
+    </div>
     <div class="callout stop" data-steps="2"><b>The problem:</b> the steps are fixed. If a lead is unusual, data is missing, or the request changes, there is no step for it.</div>
   </section>
 
@@ -1132,8 +1170,9 @@
       <a href="#44"><span>44</span>The landscape</a>
       <a href="#45"><span>45</span>Planning and multi-agent</a>
       <a href="#46"><span>46</span>What an agent costs</a>
-      <a href="#47"><span>47</span>Glossary 1: building blocks</a>
-      <a href="#48"><span>48</span>Glossary 2: safety, evidence and code</a>
+      <a href="#47"><span>47</span>How RAG works</a>
+      <a href="#48"><span>48</span>Glossary 1: building blocks</a>
+      <a href="#49"><span>49</span>Glossary 2: safety, evidence and code</a>
     </div>
   </section>
 
@@ -1325,8 +1364,40 @@ writing quality, drift over time.</pre>
     <div class="src">Source: Carlini, "Building a C compiler with a team of parallel Claudes", anthropic.com/engineering, 5 Feb 2026</div>
   </section>
 
-  <!-- 47 — Glossary 1 -->
+  <!-- 47 — How RAG works -->
   <section class="slide" data-slide="47" data-rung="0">
+    <div class="eyebrow">Appendix · extra topic</div>
+    <h2 class="title">How RAG works: search by meaning first</h2>
+    <div class="plain">An <b>embedding</b> is a list of numbers for the meaning of a text. Similar meaning, nearby numbers: so “trial” also finds “pilot”.</div>
+    <figure class="dgfig">
+    <svg class="dg big" viewBox="0 0 1100 330" role="img" aria-label="Top row, done once: documents are split into chunks, an embedding model turns each chunk into numbers, and they are stored in a vector database. Bottom row, for each question: the question is turned into numbers, the vector database finds the chunks with the nearest meaning, and those chunks go into the context window with the question, then to the model.">
+      <text class="cap" x="0" y="18">1 · Before: index your documents (once)</text>
+      <rect class="bx" x="0" y="32" width="180" height="90" rx="6" style="fill:rgba(234,88,12,.08);stroke:#ea580c"/><text class="tsm" x="14" y="62">Documents</text><text class="k" x="14" y="86">policies, notes,</text><text class="k" x="14" y="106">past emails</text>
+      <path class="ln" d="M180,77 L226,77" marker-end="url(#ah)" style="stroke:#16131f"/>
+      <rect class="bx" x="230" y="32" width="180" height="90" rx="6" style="fill:rgba(234,88,12,.08);stroke:#ea580c"/><text class="tsm" x="244" y="62">Chunks</text><text class="k" x="244" y="86">small pieces,</text><text class="k" x="244" y="106">a paragraph each</text>
+      <path class="ln" d="M410,77 L456,77" marker-end="url(#ah)" style="stroke:#16131f"/>
+      <rect class="bx" x="460" y="32" width="190" height="90" rx="6" style="fill:rgba(67,56,202,.08);stroke:#4338ca"/><text class="tsm" x="474" y="62">Embedding model</text><text class="k" x="474" y="86">text → numbers</text><text class="k" x="474" y="106">[0.12, -0.80, …]</text>
+      <path class="ln" d="M650,77 L696,77" marker-end="url(#ah)" style="stroke:#16131f"/>
+      <rect class="bx" x="700" y="32" width="210" height="90" rx="6" style="fill:rgba(234,88,12,.08);stroke:#ea580c;stroke-width:3"/><text class="tsm" x="714" y="62">Vector database</text><text class="k" x="714" y="86">chunks + their</text><text class="k" x="714" y="106">numbers</text>
+      <text class="cap" x="0" y="190">2 · Each question</text>
+      <rect class="bx" x="0" y="204" width="180" height="100" rx="6" style="fill:rgba(37,99,235,.07);stroke:#2563eb"/><text class="tsm" x="14" y="234">Question</text><text class="k" x="14" y="258">“When can Rajesh</text><text class="k" x="14" y="278">start the trial?”</text>
+      <path class="ln" d="M180,254 L226,254" marker-end="url(#ah)" style="stroke:#16131f"/>
+      <rect class="bx" x="230" y="204" width="180" height="100" rx="6" style="fill:rgba(67,56,202,.08);stroke:#4338ca"/><text class="tsm" x="244" y="234">Embedding</text><text class="k" x="244" y="258">same model:</text><text class="k" x="244" y="278">question → numbers</text>
+      <path class="ln" d="M410,254 L456,254" marker-end="url(#ah)" style="stroke:#16131f"/>
+      <rect class="bx" x="460" y="204" width="190" height="100" rx="6" style="fill:rgba(234,88,12,.08);stroke:#ea580c"/><text class="tsm" x="474" y="234">Search by meaning</text><text class="k" x="474" y="258">nearest chunks,</text><text class="k" x="474" y="278">e.g. top 3</text>
+      <path class="ln" d="M805,122 L805,170 L560,170 L560,200" marker-end="url(#aho)" style="stroke:#ea580c;stroke-dasharray:6 5"/><text class="k" x="590" y="162" style="fill:#c2410c">look up</text>
+      <path class="ln" d="M650,254 L696,254" marker-end="url(#aho)" style="stroke:#ea580c"/>
+      <rect class="bx" x="700" y="204" width="210" height="100" rx="6" style="fill:rgba(37,99,235,.07);stroke:#2563eb;stroke-width:3"/><text class="tsm" x="714" y="234">Context window</text><text class="k" x="714" y="258">question + the</text><text class="k" x="714" y="278">3 chunks (slide 9)</text>
+      <path class="ln" d="M910,254 L946,254" marker-end="url(#ahv)" style="stroke:#7c3aed"/>
+      <rect class="bx acc" x="950" y="204" width="150" height="100" rx="6"/><text class="tws" x="966" y="240">Model</text><text class="kw" x="966" y="266">writes the</text><text class="kw" x="966" y="288">answer</text>
+    </svg>
+    </figure>
+    <div class="callout">Our demo skips this: it looks up one lead by its ID (slide 9). Use RAG when the facts are in <b>many documents</b>: policies, course notes, past emails.</div>
+  </section>
+
+
+  <!-- 48 — Glossary 1 -->
+  <section class="slide" data-slide="48" data-rung="0">
     <div class="eyebrow">Appendix · glossary 1 of 2</div>
     <h2 class="title">Glossary: building blocks</h2>
     <div class="gloss">
@@ -1343,8 +1414,8 @@ writing quality, drift over time.</pre>
     </div>
   </section>
 
-  <!-- 48 — Glossary 2 -->
-  <section class="slide" data-slide="48" data-rung="0">
+  <!-- 49 — Glossary 2 -->
+  <section class="slide" data-slide="49" data-rung="0">
     <div class="eyebrow">Appendix · glossary 2 of 2</div>
     <h2 class="title">Glossary: safety, evidence and code</h2>
     <div class="gloss">
@@ -1377,8 +1448,8 @@ writing quality, drift over time.</pre>
     document.querySelectorAll('[data-books-copy]').forEach(function(el){ var c=src.cloneNode(true); c.removeAttribute('id'); el.replaceWith(c); }); })();
 (function(){
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-  var sectionNames = {1:'Why now',2:'Why now',3:'Why now',4:'Why now',5:'The journey',6:'Level 1 · Prompt',7:'Level 1 · Prompt',8:'Level 2 · Context',9:'Level 2 · Context',10:'Level 3 · Tools',11:'Level 3 · Tools',12:'Level 4 · Workflows',13:'Level 4 · Workflows',14:'The journey',15:'The journey',16:'Level 5 · Agents',17:'Level 5 · Agents',18:'Level 5 · Agents',19:'Level 5 · Agents',20:'Level 5 · Agents',21:'Level 5 · Agents',22:'Level 5 · Agents',23:'Level 5 · Agents',24:'Trustworthy agents',25:'Trustworthy agents',26:'Trustworthy agents',27:'Trustworthy agents',28:'Trustworthy agents',29:'Bigger picture',30:'Bigger picture',31:'Bigger picture',32:'Close',33:'Close',34:'Close',35:'Appendix',36:'Appendix · demo 1',37:'Appendix · demo 2',38:'Appendix · demo 3',39:'Appendix · demo 4',40:'Appendix · demo 5',41:'Appendix · demo 6',42:'Appendix · demo 7',43:'Appendix · demo 8',44:'Appendix',45:'Appendix',46:'Appendix',47:'Appendix',48:'Appendix'};
-  var maxSteps = {1:0,2:0,3:1,4:2,5:1,6:1,7:0,8:1,9:0,10:2,11:0,12:2,13:0,14:2,15:0,16:2,17:0,18:1,19:1,20:2,21:2,22:3,23:0,24:2,25:1,26:2,27:2,28:0,29:2,30:1,31:2,32:1,33:0,34:0,35:0,36:0,37:0,38:0,39:0,40:0,41:0,42:0,43:0,44:0,45:0,46:0,47:0,48:0};
+  var sectionNames = {1:'Why now',2:'Why now',3:'Why now',4:'Why now',5:'The journey',6:'Level 1 · Prompt',7:'Level 1 · Prompt',8:'Level 2 · Context',9:'Level 2 · Context',10:'Level 3 · Tools',11:'Level 3 · Tools',12:'Level 4 · Workflows',13:'Level 4 · Workflows',14:'The journey',15:'The journey',16:'Level 5 · Agents',17:'Level 5 · Agents',18:'Level 5 · Agents',19:'Level 5 · Agents',20:'Level 5 · Agents',21:'Level 5 · Agents',22:'Level 5 · Agents',23:'Level 5 · Agents',24:'Trustworthy agents',25:'Trustworthy agents',26:'Trustworthy agents',27:'Trustworthy agents',28:'Trustworthy agents',29:'Bigger picture',30:'Bigger picture',31:'Bigger picture',32:'Close',33:'Close',34:'Close',35:'Appendix',36:'Appendix · demo 1',37:'Appendix · demo 2',38:'Appendix · demo 3',39:'Appendix · demo 4',40:'Appendix · demo 5',41:'Appendix · demo 6',42:'Appendix · demo 7',43:'Appendix · demo 8',44:'Appendix',45:'Appendix',46:'Appendix',47:'Appendix',48:'Appendix',49:'Appendix'};
+  var maxSteps = {1:0,2:0,3:1,4:2,5:1,6:1,7:0,8:1,9:0,10:2,11:0,12:2,13:0,14:2,15:0,16:2,17:0,18:1,19:1,20:2,21:2,22:3,23:0,24:2,25:1,26:2,27:2,28:0,29:2,30:1,31:2,32:1,33:0,34:0,35:0,36:0,37:0,38:0,39:0,40:0,41:0,42:0,43:0,44:0,45:0,46:0,47:0,48:0,49:0};
   /* notes: [timing, bullet, bullet] — at most two short bullets per slide */
   var notes = {
     1: ['⏱ 0:00', 'Paste the links in chat now: slides, PDF, repo, ranjankumar.in.', 'Say: no polls, no moderator. Questions at the end.'],
@@ -1427,8 +1498,9 @@ writing quality, drift over time.</pre>
     44: ['⏱ backup', 'For "which tool should I use?" questions.'],
     45: ['⏱ backup', 'For multi-agent questions: start with one agent. Add more only at the end.'],
     46: ['⏱ backup', 'For cost questions.'],
-    47: ['⏱ backup', 'Glossary page 1, for the PDF handout.'],
-    48: ['⏱ backup', 'Glossary page 2, for the PDF handout.']
+    47: ['⏱ backup', 'For RAG questions. Top row happens once; bottom row for every question.', 'Stress: our demo does not use this. It looks up one lead by ID.'],
+    48: ['⏱ backup', 'Glossary page 1, for the PDF handout.'],
+    49: ['⏱ backup', 'Glossary page 2, for the PDF handout.']
   };
   var slideIndex = 0, step = 0, total = slides.length;
   var rungColors = ['', '#7c3aed', '#4338ca', '#2563eb', '#16a34a', '#ea580c'];
