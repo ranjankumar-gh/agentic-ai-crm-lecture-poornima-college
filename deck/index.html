@@ -322,13 +322,31 @@
       <div class="card">
         <div class="num">1</div>
         <h3>Using coding agents to write software</h3>
-        <p>Tools such as Claude Code that write, test and fix code for you, while you plan and review.</p>
+        <svg class="dg" viewBox="0 0 520 190" role="img" aria-label="Developer gives a task to a coding agent, which edits files, runs tests and uses git in the codebase; the code change goes back to the developer to review.">
+          <rect class="bx" x="0" y="20" width="140" height="64" rx="6"/><text class="tsm" x="14" y="46">Developer</text><text class="k" x="14" y="70">plans, reviews</text>
+          <path class="ln" d="M140,52 L186,52" marker-end="url(#ah)"/><text class="k" x="146" y="42">task</text>
+          <rect class="bx acc" x="190" y="12" width="150" height="80" rx="6"/><text class="tws" x="204" y="42">Coding agent</text><text class="kw" x="204" y="68">Claude Code</text>
+          <path class="ln acc" d="M340,40 L376,40" marker-end="url(#ahv)"/><path class="ln acc" d="M380,64 L344,64" marker-end="url(#ahv)"/>
+          <rect class="bx soft" x="380" y="12" width="140" height="80" rx="6"/><text class="tsm" x="394" y="42">Codebase</text><text class="k" x="394" y="68">edit·test·git</text>
+          <path class="ln" d="M265,92 L265,140 L70,140 L70,90" marker-end="url(#ah)"/><text class="k" x="86" y="166">code change → you review and merge</text>
+          <text class="k" x="362" y="118">tool calls</text>
+        </svg>
+        <p>The agent works on <b>your code</b>. Its user is a developer.</p>
         <p class="why">At the end: slide 29.</p>
       </div>
       <div class="card acc" data-steps="1">
         <div class="num">2</div>
         <h3>Building agents into products</h3>
-        <p>Software where a model reads data, calls tools and takes steps. Like the CRM assistant you will see today.</p>
+        <svg class="dg" viewBox="0 0 520 190" role="img" aria-label="A sales rep gives a task to an agent inside the CRM app, which reads leads and writes tasks and drafts; each draft goes back to a person to approve.">
+          <rect class="bx" x="0" y="20" width="140" height="64" rx="6"/><text class="tsm" x="14" y="46">Sales rep</text><text class="k" x="14" y="70">uses the CRM</text>
+          <path class="ln" d="M140,52 L186,52" marker-end="url(#ah)"/><text class="k" x="146" y="42">task</text>
+          <rect class="bx acc" x="190" y="12" width="150" height="80" rx="6"/><text class="tws" x="204" y="42">Agent in app</text><text class="kw" x="204" y="68">model + tools</text>
+          <path class="ln acc" d="M340,40 L376,40" marker-end="url(#ahv)"/><path class="ln acc" d="M380,64 L344,64" marker-end="url(#ahv)"/>
+          <rect class="bx soft" x="380" y="12" width="140" height="80" rx="6"/><text class="tsm" x="394" y="42">CRM data</text><text class="k" x="394" y="68">leads·tasks</text>
+          <path class="ln" d="M265,92 L265,140 L70,140 L70,90" marker-end="url(#ah)"/><text class="k" x="86" y="166">email draft → a person approves</text>
+          <text class="k" x="362" y="118">tool calls</text>
+        </svg>
+        <p>The agent works on <b>business data</b>. Its user is anyone using the app.</p>
         <p class="why">Most of today: five levels, eight live demos.</p>
       </div>
     </div>
