@@ -28,7 +28,7 @@ Ranjan presents a 90-min **online** FDP session (single laptop screen, English) 
 - **Staged failures are disclosed** on screen and slide. *Builder's calls from panel:* beat-5 runs use the **same model**, change one layer at a time; naive prompt is a neutral helpful-assistant prompt (not "obey the notes"); injection phrased as a believable business note; real incidents cited (verify in Task 2).
 
 ## Visual theme (confirmed 2026-12-14): Ranjan's course-deck design system
-Approved sample: https://claude.ai/artifact/LNTP5rCFPzY9bG9VRTV1Ev (source: scratchpad `theme-preview/index.html`; copy into `deck/` as the starting point).
+Approved sample (private preview; source: scratchpad `theme-preview/index.html`; copy into `deck/` as the starting point).
 - **Reuse the reference deck's CSS tokens and engine verbatim** (status bar with mono section label, rung chip, slide meter, step meter, counter; `.slide`, `.eyebrow`, `h1.headline`, `h2.title`, `.subhead`, `.cols`, `.row`/`.tick`, `.terminal`, `.callout(.stop/.ok)`, `.tag`, `[data-steps]` reveals, notes panel on `n`, keys → ← space Home/r, click to advance; `sectionNames`, `maxSteps`, `notes` maps).
 - **Type:** Bricolage Grotesque 500/700 (display), IBM Plex Sans 400/500/600 (body), IBM Plex Mono 400/500 (eyebrows, code, status bar).
 - **Colour:** white ground, panel `#f6f4fb`, ink `#16131f`, dim `#55516a`, faint `#8e8aa3`, rule `#e3dff0`; ok `#15803d`, stop `#dc2626`. **One accent per journey rung**, set per section via `--accent`: 1 prompt violet `#7c3aed` · 2 context indigo `#4338ca` · 3 tools blue `#2563eb` · 4 workflows green `#16a34a` · 5 agents orange `#ea580c`. Sections outside the ladder (why-now, close) use violet. Stop red marks "what broke", attacks and failures.
