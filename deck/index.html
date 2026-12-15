@@ -87,6 +87,9 @@
   .hint{ position:fixed; bottom:22px; right:clamp(16px,6vw,56px); font-family:var(--font-mono); font-size:.7rem; color:var(--ink-faint);
     letter-spacing:.08em; z-index:45; transition:opacity .6s ease; }
   .hint.hidden{ opacity:0; }
+  :root{ --rk-logo:url("data:image/png;base64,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"); }
+  .rk-logo{ display:inline-block; width:1.15em; height:1.15em; background:var(--rk-logo) center/contain no-repeat; border-radius:2px; vertical-align:-.22em; margin-right:.45em; }
+  .foot .rk-logo{ width:1.6em; height:1.6em; vertical-align:-.55em; margin-right:.6em; }
   .foot{ position:fixed; bottom:22px; left:clamp(16px,4vw,56px); font-family:var(--font-mono); font-size:.7rem; color:var(--ink-faint); letter-spacing:.08em; z-index:45; }
 
   .cols{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,56px); align-items:center; }
@@ -303,7 +306,7 @@
     .slide{ display:flex !important; position:relative; inset:auto; width:1280px; height:720px; padding:48px 96px 52px; overflow:hidden;
       break-after:page; page-break-after:always; }
     .slide:last-child{ break-after:auto; page-break-after:auto; }
-    .slide::after{ content:"Ranjan Kumar · ranjankumar.in · " attr(data-slide); position:absolute; bottom:18px; right:96px;
+    .slide::after{ content:"Ranjan Kumar · ranjankumar.in · " attr(data-slide); position:absolute; bottom:18px; right:96px; padding-left:22px; background:var(--rk-logo) left center/15px no-repeat; line-height:16px;
       font-family:var(--font-mono); font-size:.7rem; color:var(--ink-faint); letter-spacing:.08em; }
     *{ animation:none !important; transition:none !important; }
     [data-steps],.eyebrow,h1.headline,h2.title,.subhead,.rung-hero,.kicker-row span{ opacity:1 !important; transform:none !important; }
@@ -338,7 +341,7 @@
     <h1 class="headline">From Prompt Engineering to Agentic Engineering</h1>
     <div class="subhead">Five levels, one small sales CRM, eight live demos, and ideas you can use in class.</div>
     <div class="kicker-row"><span><b>01</b> why now</span><span><b>02</b> the journey</span><span><b>03</b> agents</span><span><b>04</b> trustworthy agents</span><span><b>05</b> bigger picture</span></div>
-    <div class="byline"><b>Ranjan Kumar</b> · ranjankumar.in</div>
+    <div class="byline"><span class="rk-logo"></span><b>Ranjan Kumar</b> · ranjankumar.in</div>
   </section>
 
   <!-- 2 — About me -->
@@ -348,7 +351,7 @@
     <div class="about">
       <div class="about-left">
         <div class="about-head">
-          <img class="avatar" alt="Ranjan Kumar logo" src="data:image/png;base64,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">
+          <span class="avatar" role="img" aria-label="Ranjan Kumar logo" style="background:var(--rk-logo) center/contain no-repeat"></span>
           <div>
             <div class="about-name">Ranjan Kumar</div>
             <div class="chips"><span class="chip c1">AI &amp; ML Engineer</span><span class="chip c2">Author</span><span class="chip c3">Educator</span></div>
@@ -1027,7 +1030,7 @@
     <h2 class="title">Stay connected, and bring your questions</h2>
     <div class="cols top">
       <div class="stack">
-        <div class="row"><span class="tick">→</span><span class="label"><b><a href="https://ranjankumar.in" target="_blank" rel="noopener">ranjankumar.in</a></b><small>Articles and talks</small></span></div>
+        <div class="row"><span class="tick">→</span><span class="label"><b><span class="rk-logo"></span><a href="https://ranjankumar.in" target="_blank" rel="noopener">ranjankumar.in</a></b><small>Articles and talks</small></span></div>
         <div class="row"><span class="tick">→</span><span class="label"><b>Follow-up</b> <span class="todo">follow-up link — to add</span></span></div>
         <div class="row"><span class="tick">→</span><span class="label"><b>Demo code</b> <a href="https://github.com/ranjankumar-gh/agentic-ai-crm-lecture-poornima-college" target="_blank" rel="noopener">github.com/ranjankumar-gh/agentic-ai-crm-lecture-poornima-college</a></span></div>
         <div class="row"><span class="tick">→</span><span class="label"><b>Slides + PDF</b> <span class="todo">slides link — to add</span></span></div>
@@ -1313,7 +1316,7 @@ writing quality, drift over time.</pre>
   <!-- /slides -->
 </div>
 
-<div class="foot">ranjankumar.in</div>
+<div class="foot"><span class="rk-logo"></span>ranjankumar.in</div>
 <div class="hint" id="hint">space / → next · ← back · n notes · p presenter</div>
 <div class="notes-panel" id="notesPanel">
   <div class="notes-head"><span>Speaker notes</span><span class="notes-key">n</span></div>
