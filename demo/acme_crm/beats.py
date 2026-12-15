@@ -140,7 +140,7 @@ def _beat_workflow(client, db_path, on_output, tracer, approve):
     tracer.emit("user", "Follow up on the 3 highest-value stale leads (fixed workflow: the code runs every step).")
     conn = db.connect(db_path)
     try:
-        leads = db.top_stale_by_value(conn, 3)
+        leads = db.top_stale_by_value(conn, 3, exclude=())  # plain rule: no lead is skipped by name
         step("Step 1 (code): find the 3 highest-value stale leads → "
                   + ", ".join(f"{l['id']} {l['company']}" for l in leads))
         lines = []
