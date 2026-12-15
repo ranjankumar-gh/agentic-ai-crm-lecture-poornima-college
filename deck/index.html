@@ -348,6 +348,10 @@
   .qa-card b{ display:block; font:700 1.25rem var(--font-display); } .qa-card span{ opacity:.92; }
   .harness{ display:flex; align-items:center; gap:12px; margin:10px 0 6px; padding:10px 14px; border-radius:10px; border:1.5px solid rgba(67,56,202,.4); background:rgba(67,56,202,.06); font-size:clamp(1rem,1.3vw,1.12rem); line-height:1.4; }
   .hk{ flex:none; font:700 .8rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:#fff; background:#4338ca; padding:4px 10px; border-radius:999px; }
+  .lv10{ grid-template-columns:1fr 1.12fr !important; margin-bottom:8px !important; }
+  .aima{ margin:0; } .aima svg{ width:100%; height:auto; max-height:40vh; }
+  .aima figcaption{ font-size:clamp(.98rem,1.2vw,1.05rem); line-height:1.4; color:var(--ink); margin-top:6px; }
+  .aima-src{ display:block; font:500 .78rem var(--font-mono); color:var(--ink-faint); margin-top:4px; }
   .about-books{ background:linear-gradient(160deg,rgba(124,58,237,.08),rgba(37,99,235,.06) 60%,rgba(234,88,12,.07)); border:1.5px solid var(--rule); border-radius:12px; padding:6px 18px 12px; }
   .about-books .books-grid{ max-width:none; }
   .books-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:480px; margin-bottom:8px; }
@@ -753,7 +757,7 @@
     <div class="eyebrow">The journey · Level 3 of 5</div>
     <h2 class="title">Tools: the model can now take action</h2>
     <div class="plain">A tool is a function the model can ask to use. Your code decides if it runs, and how.</div>
-    <div class="lv">
+    <div class="lv lv10">
       <div class="stack">
         <div class="lv-k">A tool is described to the model <span>name, what it does, inputs</span></div>
         <div class="tooldef"><span class="c">// the one tool in demo 3</span>
@@ -763,15 +767,22 @@
         <div class="tpills"><span class="tp tp1">The model <b>asks</b></span><span class="tp tp2">Your code <b>runs</b> it</span><span class="tp tp3">So your code controls <b>what can change</b></span></div>
         <a class="demo" href="#38"><b>▶ Demo 3</b><span>transcript · slide 38</span></a>
       </div>
-      <div class="steps3" data-steps="1,2">
-        <div class="st st1"><i>1</i><div><b>Model asks</b><span>create_followup_task(L-002, due 18 Dec)</span></div></div>
-        <div class="st-arr">↓</div>
-        <div class="st st2"><i>2</i><div><b>Your code checks and runs it</b><span>tool allowed? lead exists? → INSERT task</span></div></div>
-        <div class="st-arr">↓</div>
-        <div class="st st3"><i>3</i><div><b>Result</b><span>task_id = 1 · a new task appears in the CRM</span></div></div>
-      </div>
+      <figure class="aima" data-steps="1,2">
+        <svg class="dg" viewBox="0 0 570 286" role="img" aria-label="An agent and its environment, after Russell and Norvig. The environment is the CRM. Percepts come in through sensors: here, tool results from read tools. Actions go out through actuators: here, tool calls such as create_followup_task. Inside the agent, the model decides what to do next.">
+          <rect x="0" y="16" width="232" height="262" rx="10" style="fill:rgba(67,56,202,.05);stroke:#4338ca;stroke-width:2"/><text class="tsm" x="14" y="40" style="fill:#4338ca">Agent</text>
+          <rect x="14" y="52" width="204" height="58" rx="6" style="fill:rgba(37,99,235,.08);stroke:#2563eb;stroke-width:2"/><text class="tsm" x="26" y="76" style="fill:#1d4ed8">Sensors</text><text class="k" x="26" y="98">read tools</text>
+          <rect x="14" y="120" width="204" height="56" rx="6" style="fill:#ea580c;stroke:#ea580c"/><text class="tws" x="26" y="144">Model decides</text><text class="kw" x="26" y="166">what to do next</text>
+          <path class="ln" d="M116,110 L116,117" style="stroke:#4338ca"/><path class="ln" d="M116,176 L116,183" style="stroke:#4338ca"/>
+          <rect x="14" y="186" width="204" height="78" rx="6" style="fill:rgba(22,163,74,.1);stroke:#16a34a;stroke-width:2.5"/><text class="tsm" x="26" y="210" style="fill:#15803d">Actuators = tools</text><text class="k" x="26" y="232">action tools, e.g.</text><text class="k" x="26" y="252" style="fill:var(--ink);font-weight:600">create_followup_task</text>
+          <rect x="360" y="16" width="210" height="262" rx="10" style="fill:rgba(234,88,12,.07);stroke:#ea580c;stroke-width:2"/><text class="tsm" x="376" y="40" style="fill:#c2410c">Environment</text><text class="k" x="376" y="62">here: the CRM</text>
+          <text class="k" x="376" y="104" style="fill:var(--ink)">· leads</text><text class="k" x="376" y="128" style="fill:var(--ink)">· history</text><text class="k" x="376" y="152" style="fill:var(--ink)">· tasks</text><text class="k" x="376" y="176" style="fill:var(--ink)">· email outbox</text>
+          <path class="ln" d="M358,81 L222,81" marker-end="url(#ahb)" style="stroke:#2563eb;stroke-width:2.5"/><text class="k" x="240" y="70" style="fill:#1d4ed8;font-weight:700">percepts</text><text class="k" x="240" y="100" style="fill:#1d4ed8">tool results</text>
+          <path class="ln" d="M220,225 L356,225" marker-end="url(#ahg)" style="stroke:#16a34a;stroke-width:2.5"/><text class="k" x="240" y="214" style="fill:#15803d;font-weight:700">actions</text><text class="k" x="240" y="244" style="fill:#15803d">tool calls</text>
+        </svg>
+        <figcaption><b>A tool call is an action.</b> An agent senses its environment and acts on it. In an LLM agent, <b>tools are the actuators</b>. <span class="aima-src">After Russell &amp; Norvig, <i>AI: A Modern Approach</i>, Fig. 2.1 (redrawn)</span></figcaption>
+      </figure>
     </div>
-    <div class="callout stop" data-steps="2"><b>The problem:</b> only one action per request. A person still decides every next step.</div>
+    <div class="callout stop" data-steps="2"><b>The problem:</b> one action per request. A person decides every next step.</div>
   </section>
 
   <!-- 11 — Level 3 under the hood -->
@@ -1278,6 +1289,7 @@
       <a href="https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html" target="_blank" rel="noopener"><span class="cat c5">Incident</span>EchoLeak (The Hacker News)</a>
       <a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener"><span class="cat c5">Incident</span>Invariant Labs, GitHub MCP</a>
       <a href="https://addyosmani.com/blog/agentic-engineering/" target="_blank" rel="noopener"><span class="cat c6">Practice</span>Addy Osmani, "Agentic Engineering"</a>
+      <a href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener"><span class="cat c6">Book</span>Russell &amp; Norvig, AI: A Modern Approach</a>
       <a href="https://openai.com/index/klarna" target="_blank" rel="noopener"><span class="cat c7">Claim</span>Klarna customer story (OpenAI)</a>
     </div>
     <div class="src">Every number from outside comes from one of these pages. The appendix has the demo recordings, the landscape, planning, cost and a glossary.</div>
@@ -1593,7 +1605,7 @@ writing quality, drift over time.</pre>
     7: ['⏱ 9:30', '30 seconds. Point at the dashed box: the real offer is in the CRM history, and the model never sees it.'],
     8: ['⏱ 11:00', 'Demo 2 (about 2 min). Same request plus the history. The email offers the real pilot (10 of 10 in testing).'],
     9: ['⏱ 13:30', '30 seconds. Point at the highlighted history box: that is the only change from level 1.', 'Point at "retrieve": finding the right facts first is what RAG means. Same idea, bigger search.'],
-    10: ['⏱ 15:00', 'Demo 3 (about 2 min). One tool call. A new task appears.', 'If you are late: skip demo 3 and show slide 38.'],
+    10: ['⏱ 15:00', 'Right diagram: the classic agent picture from Russell and Norvig. Sensors take in percepts, actuators take actions. Here tools are the actuators: a tool call is an action. Read tools are the sensors.', 'Demo 3 (about 2 min). One tool call. A new task appears.', 'If you are late: skip demo 3 and show slide 38.'],
     11: ['⏱ 17:30', '30 seconds. Point at step 3: the model never touches the database itself.'],
     12: ['⏱ 19:00', 'Demo 4 (about 2 min). Point out: the code does every step; the model only writes the emails.', 'Point at the chat: each step is tagged CODE, MODEL or PERSON as it happens.', 'If you are late: skip demo 4 and show slide 39.'],
     13: ['⏱ 21:30', '30 seconds. Point at the lanes: code, model, person. Only step 4 uses the model.'],
