@@ -143,6 +143,15 @@
   .terminal .cap{ display:block; font-size:.74em; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px; }
   pre.terminal{ white-space:pre-wrap; }
   .books{ margin-top:18px; }
+  .run{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px; }
+  .run-k{ font:600 .75rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); margin-right:6px; }
+  .rc{ font:500 .85rem var(--font-mono); padding:4px 10px; border-radius:999px; border:1.5px solid; }
+  .rc.t1{ background:rgba(234,88,12,.08); border-color:rgba(234,88,12,.45); color:#c2410c; }
+  .rc.t2{ background:rgba(234,88,12,.08); border-color:rgba(234,88,12,.45); color:#c2410c; }
+  .rc.t3{ background:rgba(67,56,202,.08); border-color:rgba(67,56,202,.4); color:#3730a3; }
+  .rc.t4{ background:rgba(124,58,237,.08); border-color:rgba(124,58,237,.4); color:#6d28d9; }
+  .rc.t5{ background:rgba(22,163,74,.1); border-color:rgba(22,163,74,.45); color:#15803d; }
+  .ra{ color:var(--ink-faint); }
   .pz-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   .pz-head .pause-mark{ margin:0; }
   .pz-timer{ display:inline-block; font:600 .8rem var(--font-mono); letter-spacing:.04em; padding:3px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); vertical-align:middle; }
@@ -787,21 +796,22 @@
     <h2 class="title">The agent loop: decide, act, check the result, repeat</h2>
     <div class="plain">An agent is a model that runs in a loop. It chooses its own next step until the job is done.</div>
     <svg class="dg" viewBox="0 0 1000 280" role="img" aria-label="Agent loop: your task goes to the model; the model either finishes or asks for a tool; your code runs the tool; the result goes back to the model; repeat.">
-      <rect class="bx" x="0" y="110" width="170" height="60" rx="6"/><text class="t" x="16" y="137">1 Your task</text><text class="s" x="16" y="160">goal + tools</text>
-      <path class="ln" d="M170,130 C230,120 240,50 286,45" marker-end="url(#ah)"/>
-      <rect class="bx acc" x="290" y="10" width="270" height="66" rx="6"/><text class="tw" x="308" y="38">2 Model decides</text><text class="sw" x="308" y="62">the next step</text>
+      <rect class="bx" x="0" y="110" width="170" height="60" rx="6" style="fill:rgba(124,58,237,.08);stroke:#7c3aed;stroke-width:2.5"/><text class="t" x="16" y="137" style="fill:#6d28d9">Your task</text><text class="s" x="16" y="160">goal + tools</text>
+      <path class="ln" d="M170,130 C230,120 240,50 286,45" marker-end="url(#ahv)" style="stroke:#7c3aed"/><circle cx="236" cy="92" r="14" style="fill:#7c3aed;stroke:#fff;stroke-width:2.5"/><text x="236" y="97" text-anchor="middle" style="font:700 15px var(--font-sans);fill:#fff">1</text>
+      <rect class="bx acc" x="290" y="10" width="270" height="66" rx="6"/><text class="tw" x="308" y="38">Model decides</text><text class="sw" x="308" y="62">the next step</text>
       <g data-steps="1,2">
-        <path class="ln acc" d="M520,76 C580,112 650,130 716,140" marker-end="url(#aho)"/><text class="m" x="560" y="140">tool call</text>
-        <rect class="bx" x="720" y="110" width="280" height="66" rx="6" style="stroke:#16131f"/><text class="t" x="738" y="138">3 Your code runs</text><text class="s" x="738" y="162">the tool it asked for</text>
-        <path class="ln" d="M860,176 C860,236 700,250 566,240" marker-end="url(#ah)"/><text class="m" x="720" y="266">result</text>
-        <rect class="bx soft" x="290" y="204" width="270" height="66" rx="6"/><text class="t" x="308" y="232">4 Result goes back</text><text class="s" x="308" y="256">in as the next message</text>
-        <path class="ln acc" d="M310,204 C250,170 250,110 300,80" marker-end="url(#aho)"/><text class="m" x="196" y="214">repeat</text>
+        <path class="ln acc" d="M520,76 C580,112 650,130 716,140" marker-end="url(#aho)"/><text class="m" x="560" y="146" style="fill:#c2410c">tool call</text><circle cx="612" cy="112" r="14" style="fill:#ea580c;stroke:#fff;stroke-width:2.5"/><text x="612" y="117" text-anchor="middle" style="font:700 15px var(--font-sans);fill:#fff">2</text>
+        <rect class="bx" x="720" y="110" width="280" height="66" rx="6" style="fill:rgba(67,56,202,.08);stroke:#4338ca;stroke-width:2.5"/><text class="t" x="738" y="138" style="fill:#3730a3">Your code runs</text><text class="s" x="738" y="162">the tool it asked for</text>
+        <path class="ln" d="M860,176 C860,236 700,250 566,240" marker-end="url(#ahb)" style="stroke:#2563eb"/><text class="m" x="720" y="266" style="fill:#1d4ed8">result</text><circle cx="800" cy="230" r="14" style="fill:#2563eb;stroke:#fff;stroke-width:2.5"/><text x="800" y="235" text-anchor="middle" style="font:700 15px var(--font-sans);fill:#fff">3</text>
+        <rect class="bx" x="290" y="204" width="270" height="66" rx="6" style="fill:rgba(37,99,235,.08);stroke:#2563eb;stroke-width:2.5"/><text class="t" x="308" y="232" style="fill:#1d4ed8">Result goes back</text><text class="s" x="308" y="256">in as the next message</text>
+        <path class="ln acc" d="M310,204 C250,170 250,110 300,80" marker-end="url(#aho)"/><text class="m" x="190" y="214" style="fill:#c2410c;font-weight:700">repeat</text><circle cx="263" cy="142" r="14" style="fill:#ea580c;stroke:#fff;stroke-width:2.5"/><text x="263" y="147" text-anchor="middle" style="font:700 15px var(--font-sans);fill:#fff">4</text>
       </g>
       <g data-steps="2">
-        <path class="ln grn" d="M560,38 L716,38" marker-end="url(#ahg)"/><text class="m grn" x="574" y="28">no tool call</text>
-        <rect class="bx grnl" x="720" y="10" width="280" height="56" rx="6"/><text class="t grn" x="738" y="45">5 Done: final answer</text>
+        <path class="ln grn" d="M560,38 L716,38" marker-end="url(#ahg)"/><text class="m grn" x="594" y="26" style="font-size:14px">no tool call</text><circle cx="575" cy="38" r="14" style="fill:#16a34a;stroke:#fff;stroke-width:2.5"/><text x="575" y="43" text-anchor="middle" style="font:700 15px var(--font-sans);fill:#fff">5</text>
+        <rect class="bx grnl" x="720" y="10" width="280" height="56" rx="6"/><text class="t grn" x="738" y="45">Done: final answer</text>
       </g>
     </svg>
+    <div class="run" data-steps="2"><span class="run-k">Demo 5, as recorded</span><span class="rc t1">find_stale_leads</span><span class="ra">→</span><span class="rc t3">for each of 3 leads: history · task · draft</span><span class="ra">+</span><span class="rc t4">flag L-013</span><span class="ra">→</span><span class="rc t5">done</span></div>
     <div class="row" data-steps="2"><span class="tick">→</span><span class="label">You give the goal and the tools. <b>The model chooses the order, and when to stop.</b></span></div>
   </section>
 
@@ -812,30 +822,30 @@
     <figure class="dgfig">
     <svg class="dg big" viewBox="0 0 1100 440" role="img" aria-label="The agent loop in code: messages grow each turn; the loop calls Claude, reads stop_reason, runs the requested guarded tools and repeats until end_turn. Drafted emails wait for a person.">
 
-      <rect class="bx soft" x="0" y="8" width="270" height="424" rx="8"/><text class="cap" x="14" y="36">messages[] grows</text>
-      <rect class="bx" x="12" y="48" width="246" height="52" rx="5"/><text class="k" x="24" y="68" style="fill:var(--ink-faint)">user</text><text class="k" x="24" y="89" style="fill:var(--ink)">Follow up on 3 stale leads</text><rect class="bx" x="12" y="108" width="246" height="52" rx="5"/><text class="k" x="24" y="128" style="fill:var(--ink-faint)">assistant</text><text class="k" x="24" y="149" style="fill:var(--ink)">tool_use find_stale_leads</text>
-      <rect class="bx" x="12" y="168" width="246" height="52" rx="5"/><text class="k" x="24" y="188" style="fill:var(--ink-faint)">user</text><text class="k" x="24" y="209" style="fill:var(--ink)">tool_result [8 leads …]</text><rect class="bx" x="12" y="228" width="246" height="52" rx="5"/><text class="k" x="24" y="248" style="fill:var(--ink-faint)">assistant</text><text class="k" x="24" y="269" style="fill:var(--ink)">tool_use draft_email_…</text>
-      <rect class="bx" x="12" y="288" width="246" height="52" rx="5"/><text class="k" x="24" y="308" style="fill:var(--ink-faint)">user</text><text class="k" x="24" y="329" style="fill:var(--ink)">tool_result approved</text><rect class="bx" x="12" y="348" width="246" height="52" rx="5"/><text class="k" x="24" y="368" style="fill:var(--ink-faint)">assistant</text><text class="k" x="24" y="389" style="fill:var(--ink)">text only: final answer</text>
-      <rect class="bx" x="320" y="20" width="260" height="76" rx="6" style="stroke:var(--ink)"/><text class="t" x="336" y="50">1 Call Claude</text><text class="k" x="336" y="78">system + messages + tools</text>
-      <rect class="bx" x="320" y="150" width="260" height="76" rx="6" style="stroke:var(--ink)"/><text class="t" x="336" y="180">2 Any tool calls?</text><text class="k" x="336" y="208">tool_use blocks in reply</text>
-      <rect class="bx" x="320" y="280" width="260" height="76" rx="6" style="stroke:var(--ink)"/><text class="t" x="336" y="310">3 Run the tools</text><text class="k" x="336" y="338">all results, 1 message</text>
-      <path class="ln" d="M450,96 L450,146" marker-end="url(#ah)"/>
+      <rect class="bx" x="0" y="8" width="270" height="424" rx="8" style="fill:rgba(37,99,235,.05);stroke:rgba(37,99,235,.35)"/><text class="cap" x="14" y="36" style="fill:#1d4ed8">messages[] grows</text>
+      <rect class="bx" x="12" y="48" width="246" height="52" rx="5" style="fill:rgba(37,99,235,.08);stroke:#2563eb"/><text class="k" x="24" y="68" style="fill:#1d4ed8;font-weight:600">user</text><text class="k" x="24" y="89" style="fill:var(--ink)">Follow up on 3 stale leads</text><rect class="bx" x="12" y="108" width="246" height="52" rx="5" style="fill:rgba(124,58,237,.08);stroke:#7c3aed"/><text class="k" x="24" y="128" style="fill:#6d28d9;font-weight:600">assistant</text><text class="k" x="24" y="149" style="fill:var(--ink)">tool_use find_stale_leads</text>
+      <rect class="bx" x="12" y="168" width="246" height="52" rx="5" style="fill:rgba(37,99,235,.08);stroke:#2563eb"/><text class="k" x="24" y="188" style="fill:#1d4ed8;font-weight:600">user</text><text class="k" x="24" y="209" style="fill:var(--ink)">tool_result [8 leads …]</text><rect class="bx" x="12" y="228" width="246" height="52" rx="5" style="fill:rgba(124,58,237,.08);stroke:#7c3aed"/><text class="k" x="24" y="248" style="fill:#6d28d9;font-weight:600">assistant</text><text class="k" x="24" y="269" style="fill:var(--ink)">tool_use draft_email_…</text>
+      <rect class="bx" x="12" y="288" width="246" height="52" rx="5" style="fill:rgba(37,99,235,.08);stroke:#2563eb"/><text class="k" x="24" y="308" style="fill:#1d4ed8;font-weight:600">user</text><text class="k" x="24" y="329" style="fill:var(--ink)">tool_result approved</text><rect class="bx" x="12" y="348" width="246" height="52" rx="5" style="fill:rgba(124,58,237,.08);stroke:#7c3aed"/><text class="k" x="24" y="368" style="fill:#6d28d9;font-weight:600">assistant</text><text class="k" x="24" y="389" style="fill:var(--ink)">text only: final answer</text>
+      <rect class="bx" x="320" y="20" width="260" height="76" rx="6" style="fill:rgba(67,56,202,.07);stroke:#4338ca;stroke-width:2.5"/><text class="t" x="336" y="50">1 Call Claude</text><text class="k" x="336" y="78">system + messages + tools</text>
+      <rect class="bx" x="320" y="150" width="260" height="76" rx="6" style="fill:rgba(67,56,202,.07);stroke:#4338ca;stroke-width:2.5"/><text class="t" x="336" y="180">2 Any tool calls?</text><text class="k" x="336" y="208">tool_use blocks in reply</text>
+      <rect class="bx" x="320" y="280" width="260" height="76" rx="6" style="fill:rgba(67,56,202,.07);stroke:#4338ca;stroke-width:2.5"/><text class="t" x="336" y="310">3 Run the tools</text><text class="k" x="336" y="338">all results, 1 message</text>
+      <path class="ln" d="M450,96 L450,146" marker-end="url(#ahi)" style="stroke:#4338ca"/>
       <path class="ln acc" d="M450,226 L450,276" marker-end="url(#aho)"/><text class="k" x="462" y="258" style="fill:var(--accent-ink)">yes</text>
       <path class="ln acc" d="M320,318 L298,318 L298,58 L316,58" marker-end="url(#aho)"/>
       <text class="k" x="320" y="384">stops: no tool call,</text><text class="k" x="320" y="404">a refusal, or 40 turns</text>
-      <path class="ln" d="M580,46 L676,46" marker-end="url(#ah)"/><text class="k" x="592" y="38">request</text>
-      <path class="ln" d="M680,78 L584,78" marker-end="url(#ah)"/><text class="k" x="592" y="98">response</text>
+      <path class="ln" d="M580,46 L676,46" marker-end="url(#ahv)" style="stroke:#7c3aed"/><text class="k" x="592" y="38" style="fill:#6d28d9">request</text>
+      <path class="ln" d="M680,78 L584,78" marker-end="url(#ahb)" style="stroke:#2563eb"/><text class="k" x="592" y="98" style="fill:#1d4ed8">response</text>
       <rect class="bx acc" x="680" y="20" width="190" height="76" rx="6"/><text class="tw" x="698" y="52">Claude</text><text class="kw" x="698" y="78">Sonnet 5.5</text>
       <path class="ln grn" d="M580,188 L676,188" marker-end="url(#ahg)"/><text class="k" x="590" y="178" style="fill:var(--ok)">no</text>
       <rect class="bx grnl" x="680" y="150" width="190" height="76" rx="6"/><text class="t" x="698" y="182">Done</text><text class="k" x="698" y="208">final answer</text>
-      <rect class="bx" x="910" y="150" width="190" height="76" rx="6" style="stroke:#b45309"/><text class="t" x="928" y="182">Person</text><text class="k" x="928" y="208">approve / reject</text>
-      <path class="ln" d="M580,318 L676,318" marker-end="url(#ah)"/><text class="k" x="592" y="308">execute</text>
-      <rect class="bx soft" x="680" y="250" width="420" height="182" rx="8"/><text class="cap" x="698" y="278">Guarded tools</text>
+      <rect class="bx" x="910" y="150" width="190" height="76" rx="6" style="fill:#ffedd5;stroke:#ea580c;stroke-width:2.5"/><text class="t" x="928" y="182">Person</text><text class="k" x="928" y="208">approve / reject</text>
+      <path class="ln" d="M580,318 L676,318" marker-end="url(#ahgr)" style="stroke:#16a34a"/><text class="k" x="592" y="308" style="fill:#15803d">execute</text>
+      <rect class="bx" x="680" y="250" width="420" height="182" rx="8" style="fill:rgba(22,163,74,.07);stroke:#16a34a;stroke-width:2"/><text class="cap" x="698" y="278" style="fill:#15803d">Guarded tools</text>
       <text class="k" x="698" y="304" style="fill:var(--ink)">find_stale_leads</text><text class="k" x="698" y="328" style="fill:var(--ink)">get_lead_history</text>
       <text class="k" x="698" y="352" style="fill:var(--ink)">create_followup_task</text><text class="k" x="698" y="376" style="fill:var(--ink);font-weight:600">draft_email_for_approval</text>
       <text class="k" x="698" y="400" style="fill:var(--ink)">flag_suspicious_record</text>
-      <text class="k" x="698" y="424">CRM data arrives as untrusted_crm_data</text>
-      <path class="ln" d="M912,370 C1005,370 1005,280 1005,230" marker-end="url(#ah)" style="stroke:#b45309"/><text class="k" x="1012" y="300" style="fill:#b45309">waits</text>
+      <text class="k" x="698" y="424" style="fill:#c2410c">CRM data arrives as untrusted_crm_data</text>
+      <path class="ln" d="M912,370 C1005,370 1005,280 1005,230" marker-end="url(#aho)" style="stroke:#ea580c"/><text class="k" x="1012" y="300" style="fill:#c2410c">waits</text>
     </svg>
       <figcaption>Your code runs the loop. Each turn it sends the whole conversation, checks the reply for <b>tool calls</b>, runs them, and adds the results. No tool call means done. Only drafts reach a person.</figcaption>
     </figure>
@@ -1478,7 +1488,7 @@ writing quality, drift over time.</pre>
     13: ['⏱ 21:30', '30 seconds. Point at the lanes: code, model, person. Only step 4 uses the model.'],
     14: ['⏱ 22:00', 'Click 1: the problem on each level. Click 2: agents and the new risk.'],
     15: ['⏱ 25:00', 'Stay quiet for 20 seconds. Then move on.', 'If you are behind at 27:00, start cutting demos.'],
-    16: ['⏱ 27:00', 'Go round the loop once with the CRM task: 1 task, 2 model decides, 3 code runs the tool, 4 result goes back, then 2 again. 5 when no tool call.', 'Stress: the model chooses the order and when to stop.'],
+    16: ['⏱ 27:00', 'Follow the numbered arrows once: 1 give the task, 2 tool call, 3 result, 4 back to the model and repeat. 5 when there is no tool call.', 'Stress: the model chooses the order and when to stop.'],
     17: ['⏱ 29:00', '30 seconds. Point at box 2: tool calls in the reply mean run them and loop; no tool call means done.'],
     18: ['⏱ 30:00', 'Read only the highlighted line: your code runs the tool.'],
     19: ['⏱ 32:00', 'Demo 5 (about 4 min). Approve or reject each draft, and say why.', 'Point at the chat: each model call, tool call and approval appears as it happens. This is the agent loop from slide 16.', 'Point at the two highlighted rules in the prompt.'],
