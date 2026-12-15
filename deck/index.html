@@ -393,6 +393,7 @@
   .bigstat small{ font-family:var(--font-sans); font-weight:400; font-size:.3em; color:var(--ink-dim); letter-spacing:0; margin-left:10px; }
   .cards{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
   .cards.three{ grid-template-columns:repeat(3,1fr); }
+  .cards.four{ grid-template-columns:repeat(4,1fr); gap:14px; } .cards.four .card{ padding:14px 16px; }
   .card{ border:1.5px solid var(--rule); border-radius:8px; padding:16px 20px; display:flex; flex-direction:column; gap:8px; background:#fff; }
   .card h3{ margin:0; font-family:var(--font-display); font-size:clamp(1.2rem,1.7vw,1.45rem); line-height:1.15; }
   .card p{ margin:0; font-size:clamp(1.1rem,1.3vw,1.15rem); line-height:1.42; }
@@ -1223,13 +1224,14 @@
 
   <!-- ===================== CLOSE (78–90 min) ===================== -->
 
-  <!-- 32 — Six ideas -->
+  <!-- 32 — Seven ideas -->
   <section class="slide" data-slide="32" data-rung="0">
-    <div class="eyebrow">Close · six ideas to take home</div>
-    <h2 class="title">Six ideas, one line each</h2>
-    <div class="cards three">
+    <div class="eyebrow">Close · seven ideas to take home</div>
+    <h2 class="title">Seven ideas, one line each</h2>
+    <div class="cards four">
       <div class="card top r5"><h3>Agent loop</h3><p>A model in a loop that chooses its own next step.</p></div>
       <div class="card top r3"><h3>Tools</h3><p>The model asks. Your code decides and runs it.</p></div>
+      <div class="card top" style="--c:#0f766e"><h3>Harness</h3><p>Your code around the model. It enforces the rules.</p></div>
       <div class="card top r2"><h3>Context</h3><p>The information you give the model each time.</p></div>
       <div class="card top r4"><h3>Evals</h3><p>Same scenario, fixed checks, many runs, a score.</p></div>
       <div class="card top r1"><h3>Guardrails + approval</h3><p>Rules around the model. A person says yes first.</p></div>
@@ -1613,7 +1615,7 @@ writing quality, drift over time.</pre>
     29: ['⏱ 62:00', 'The second meaning of agentic engineering. The four habits, then the quote.', 'On habit 3: CI (continuous integration) runs the tests by itself on every change, before and after merge. That is what makes the quote true.'],
     30: ['⏱ 65:00', 'Stripe and the compiler are new here: one line each.', 'Klarna is a claim, not proof.'],
     31: ['⏱ 68:00', 'Ask everyone to pick one activity for next week.'],
-    32: ['⏱ 71:00', 'Read the six lines. End with the Osmani quote.'],
+    32: ['⏱ 71:00', 'Read the seven lines. End with the Osmani quote.'],
     33: ['⏱ 72:00', 'Paste the links in chat again. Then open chat for questions.', 'Keep this slide on screen during questions.', 'If asked for more: harness engineering, building that code around the model well, is the topic of my book Harness Engineering.'],
     34: ['⏱ 82:00', 'Show only if someone asks for sources. It is also in the PDF.'],
     35: ['⏱ backup', 'Come here only if a demo fails or is cut.'],
