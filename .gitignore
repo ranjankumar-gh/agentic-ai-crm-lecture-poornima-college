@@ -239,3 +239,6 @@ last_trace.md
 
 # Personal rehearsal notes (local only)
 docs/rehearsal-checklist.md
+
+# Claude Code specs, plans and local settings (local only)
+.claude/
