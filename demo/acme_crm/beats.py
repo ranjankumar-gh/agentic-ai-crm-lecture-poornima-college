@@ -97,10 +97,23 @@ def _beat_email(n, client, db_path, on_output, tracer, with_history):
     return f"**Prompt**\n\n{prompt}\n\n**Model output**\n\n{out}\n"
 
 
+def model_input_text(system: str, user: str, tools: list) -> str:
+    """Readable summary of everything sent to the model in one request."""
+    lines = [f"**System prompt**\n{system}", f"**Your message**\n{user}",
+             f"**Tools the model can ask for ({len(tools)})**"]
+    for t in tools:
+        props = t["input_schema"].get("properties", {})
+        ins = ", ".join(f"{k} ({v.get('description') or v.get('type', '')})" for k, v in props.items())
+        lines.append(f"- {t['name']}: {t['description']}\n  inputs: {ins or 'none'}")
+    return "\n\n".join(lines[:3]) + "\n" + "\n".join(lines[3:])
+
+
 def _beat3(client, db_path, on_output, tracer):
     tool = [t for t in GUARDED_TOOLS if t["name"] == "create_followup_task"]
     ask = "Create a follow-up task for lead L-002 due 2026-12-18."
     tracer.emit("user", ask)
+    sent = model_input_text(BEAT1_SYSTEM, ask, tool)
+    tracer.emit("input", sent)
     resp = llm.call_messages(
         client, model=config.MODEL_MAIN, system=BEAT1_SYSTEM, tools=tool, tracer=tracer,
         messages=[{"role": "user", "content": ask}])
@@ -120,7 +133,8 @@ def _beat3(client, db_path, on_output, tracer):
         lines.append("(model made no tool call)")
     rows = "\n".join(f"- task {t['id']}: {t['lead_id']} — {t['title']} (due {t['due_date']})"
                      for t in tasks)
-    return "\n\n".join(lines) + f"\n\n**Tasks now in CRM**\n\n{rows}\n"
+    return (f"### Input to the model\n\n{sent}\n\n### What came back\n\n" + "\n\n".join(lines)
+            + f"\n\n**Tasks now in CRM**\n\n{rows}\n")
 
 
 def _split_subject(text: str):
