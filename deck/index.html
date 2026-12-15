@@ -1562,12 +1562,12 @@ writing quality, drift over time.</pre>
       <div><b>Prompt</b>The instructions and question you send the model.</div>
       <div><b>Context</b>The information you give the model each time: history, documents, data.</div>
       <div><b>Embedding</b>A list of numbers for the meaning of a text. Similar meaning, nearby numbers (slide 11).</div>
+      <div><b>Cosine distance</b>How far apart two embeddings point: 1 − cos(angle). Small = similar meaning (slide 11).</div>
       <div><b>Tool</b>A function the model can ask to use. Your code runs it.</div>
       <div><b>Action</b>What an agent does to change its environment. In an LLM agent, a tool call.</div>
       <div><b>MCP</b>Model Context Protocol: a standard way to connect tools to an agent.</div>
       <div><b>Workflow</b>A fixed list of steps. The model does some of them.</div>
       <div><b>Agent / agent loop</b>A model in a loop that chooses its own next step until done.</div>
-      <div><b>Harness</b>The code around the model: the loop, tool checks, approval, trace.</div>
     </div>
   </section>
 
@@ -1577,6 +1577,7 @@ writing quality, drift over time.</pre>
     <h2 class="title">Glossary: safety, evidence and code</h2>
     <div class="gloss">
       <div><b>Guardrail</b>A rule around the model: in the prompt (soft) or in code (hard).</div>
+      <div><b>Harness</b>The code around the model: the loop, tool checks, approval, trace.</div>
       <div><b>Human approval</b>A person says yes before an action leaves the system.</div>
       <div><b>Prompt injection</b>Text in the data that the model treats as orders.</div>
       <div><b>Lethal trifecta</b>Private data + untrusted content + a way to send out.</div>
