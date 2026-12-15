@@ -143,6 +143,13 @@
   .terminal .cap{ display:block; font-size:.74em; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px; }
   pre.terminal{ white-space:pre-wrap; }
   .books{ margin-top:18px; }
+  .pz-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .pz-head .pause-mark{ margin:0; }
+  .pz-timer{ display:inline-block; font:600 .8rem var(--font-mono); letter-spacing:.04em; padding:3px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); vertical-align:middle; }
+  .pz-levels{ display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 12px; }
+  .pz{ display:inline-flex; align-items:center; gap:8px; padding:8px 16px 8px 8px; border-radius:999px; background:var(--c); color:#fff; font:600 1.05rem var(--font-sans); }
+  .pz b{ width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.25); display:grid; place-items:center; font:700 .95rem var(--font-display); }
+  .pz-ex{ font-size:1.05rem; color:var(--ink-dim); margin-bottom:6px; } .pz-ex span{ font:600 .8rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); margin-right:6px; }
   .tooldef{ white-space:pre; background:#16131f; color:#e9e6f2; border-radius:10px; padding:12px 16px; font:500 .95rem/1.55 var(--font-mono); overflow:hidden; }
   .tooldef .c{ color:#8e8aa3; } .tooldef .kq{ color:#93c5fd; } .tooldef .sq{ color:#86efac; }
   .tpills{ display:flex; flex-wrap:wrap; gap:8px; }
@@ -667,18 +674,18 @@
     <figure class="dgfig">
     <svg class="dg big" viewBox="0 0 1100 420" role="img" aria-label="Sequence: your app sends the request with a tool list; Claude replies with a tool_use request; your code checks it and inserts the task into the CRM; the CRM returns the task id.">
 
-      <rect class="bx" x="30" y="10" width="260" height="66" rx="6" style="stroke:var(--ink)"/><text class="t" x="48" y="40">Your app</text><text class="k" x="48" y="64">your code</text>
+      <rect class="bx grnl" x="30" y="10" width="260" height="66" rx="6" style="stroke-width:2.5"/><text class="t" x="48" y="40" style="fill:#15803d">Your app</text><text class="k" x="48" y="64">your code</text>
       <rect class="bx acc" x="420" y="10" width="260" height="66" rx="6"/><text class="tw" x="438" y="40">Claude</text><text class="kw" x="438" y="64">Sonnet 5.5</text>
-      <rect class="bx" x="810" y="10" width="260" height="66" rx="6"/><text class="t" x="828" y="40">CRM database</text><text class="k" x="828" y="64">tasks table</text>
+      <rect class="bx" x="810" y="10" width="260" height="66" rx="6" style="fill:rgba(234,88,12,.08);stroke:#ea580c;stroke-width:2.5"/><text class="t" x="828" y="40" style="fill:#c2410c">CRM database</text><text class="k" x="828" y="64">tasks table</text>
       <line x1="160" y1="76" x2="160" y2="350" style="stroke:var(--ink-faint);stroke-width:2;stroke-dasharray:6 6"/><line x1="550" y1="76" x2="550" y2="350" style="stroke:var(--ink-faint);stroke-width:2;stroke-dasharray:6 6"/><line x1="940" y1="76" x2="940" y2="350" style="stroke:var(--ink-faint);stroke-width:2;stroke-dasharray:6 6"/>
-      <path class="ln" d="M160,122 L546,122" marker-end="url(#ah)"/>
-      <text class="m2" x="178" y="110">1. request + tool list</text><text class="k" x="178" y="146">create_followup_task(lead_id, due, note)</text>
+      <path class="ln" d="M160,122 L546,122" marker-end="url(#ahv)" style="stroke:#7c3aed"/>
+      <text class="m2" x="178" y="110" style="fill:#6d28d9">1. request + tool list</text><text class="k" x="178" y="146">create_followup_task(lead_id, due, note)</text>
       <path class="ln acc" d="M550,200 L164,200" marker-end="url(#ahb)"/>
       <text class="m2" x="178" y="188" style="fill:var(--accent-ink)">2. tool_use: create_followup_task</text><text class="k" x="178" y="224">{"lead_id": "L-002", "due": "2026-12-18",</text><text class="k" x="186" y="242"> "note": "Follow up with lead."}</text>
-      <rect x="150" y="236" width="20" height="74" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
-      <text class="k" x="10" y="258">3. tool allowed?</text><text class="k" x="10" y="276">lead exists?</text><text class="k" x="10" y="294">then runs it</text>
-      <path class="ln" d="M170,262 L936,262" marker-end="url(#ah)"/><text class="m2" x="580" y="252">4. INSERT INTO tasks</text>
-      <path class="ln" d="M940,310 L174,310" marker-end="url(#ah)" style="stroke-dasharray:8 6"/><text class="m2" x="580" y="300">5. task_id = 1</text>
+      <rect x="150" y="236" width="20" height="74" rx="3" style="fill:rgba(22,163,74,.15);stroke:#16a34a;stroke-width:2"/>
+      <text class="k" x="10" y="258" style="fill:#15803d;font-weight:600">3. tool allowed?</text><text class="k" x="10" y="276" style="fill:#15803d">lead exists?</text><text class="k" x="10" y="294" style="fill:#15803d">then runs it</text>
+      <path class="ln" d="M170,262 L936,262" marker-end="url(#ahgr)" style="stroke:#16a34a"/><text class="m2" x="580" y="252" style="fill:#15803d">4. INSERT INTO tasks</text>
+      <path class="ln" d="M940,310 L174,310" marker-end="url(#aho)" style="stroke-dasharray:8 6;stroke:#ea580c"/><text class="m2" x="580" y="300" style="fill:#c2410c">5. task_id = 1</text>
       <rect class="bx soft" x="30" y="362" width="1040" height="50" rx="6"/>
       <text class="ks" x="550" y="393" text-anchor="middle" style="fill:var(--ink)">The model only asks for the action. Your code checks it, runs it, and can refuse.</text>
     </svg>
@@ -716,18 +723,18 @@
     <figure class="dgfig">
     <svg class="dg big" viewBox="0 0 1100 390" role="img" aria-label="Swimlanes for code, model and person. Code finds leads, reads history and creates a task; the model writes the email; a person approves; code sends. Steps 2 to 6 repeat for each of the 3 leads.">
 
-      <rect x="0" y="50" width="1100" height="130" rx="6" style="fill:#f6f4fb;stroke:var(--rule)"/><rect x="0" y="190" width="1100" height="90" rx="6" style="fill:rgba(22,163,74,0.07);stroke:var(--rule)"/><rect x="0" y="290" width="1100" height="90" rx="6" style="fill:#fff7ed;stroke:var(--rule)"/>
-      <text class="cap" x="14" y="120">Code</text><text class="cap" x="14" y="240">Model</text><text class="cap" x="14" y="340">Person</text>
-      <rect class="bx" x="125" y="75" width="140" height="80" rx="6"/><text class="tsm" x="139" y="102">1 Find leads</text><text class="k" x="139" y="126">stale leads</text><text class="k" x="139" y="145">top 3 by value</text>
-      <rect class="bx" x="287" y="75" width="140" height="80" rx="6"/><text class="tsm" x="301" y="102">2 Read history</text><text class="k" x="301" y="126">SELECT history</text><text class="k" x="301" y="145">for this lead</text>
-      <rect class="bx" x="449" y="75" width="140" height="80" rx="6"/><text class="tsm" x="463" y="102">3 Create task</text><text class="k" x="463" y="126">INSERT task</text><text class="k" x="463" y="145">due 18 Dec</text>
+      <rect x="0" y="50" width="1100" height="130" rx="6" style="fill:rgba(67,56,202,.05);stroke:rgba(67,56,202,.3)"/><rect x="0" y="190" width="1100" height="90" rx="6" style="fill:rgba(22,163,74,0.07);stroke:rgba(22,163,74,.35)"/><rect x="0" y="290" width="1100" height="90" rx="6" style="fill:#fff7ed;stroke:rgba(234,88,12,.35)"/>
+      <text class="cap" x="14" y="120" style="fill:#4338ca;font-weight:700">Code</text><text class="cap" x="14" y="240" style="fill:#15803d;font-weight:700">Model</text><text class="cap" x="14" y="340" style="fill:#c2410c;font-weight:700">Person</text>
+      <rect class="bx" x="125" y="75" width="140" height="80" rx="6" style="fill:#fff;stroke:#4338ca;stroke-width:2"/><text class="tsm" x="139" y="102">1 Find leads</text><text class="k" x="139" y="126">stale leads</text><text class="k" x="139" y="145">top 3 by value</text>
+      <rect class="bx" x="287" y="75" width="140" height="80" rx="6" style="fill:#fff;stroke:#4338ca;stroke-width:2"/><text class="tsm" x="301" y="102">2 Read history</text><text class="k" x="301" y="126">SELECT history</text><text class="k" x="301" y="145">for this lead</text>
+      <rect class="bx" x="449" y="75" width="140" height="80" rx="6" style="fill:#fff;stroke:#4338ca;stroke-width:2"/><text class="tsm" x="463" y="102">3 Create task</text><text class="k" x="463" y="126">INSERT task</text><text class="k" x="463" y="145">due 18 Dec</text>
       <rect class="bx acc" x="611" y="200" width="150" height="70" rx="6"/><text class="tws" x="625" y="228">4 Write email</text><text class="kw" x="625" y="252">no tools here</text>
-      <rect class="bx" x="773" y="300" width="140" height="70" rx="6" style="stroke:#b45309"/><text class="tsm" x="787" y="328">5 Approve?</text><text class="k" x="787" y="352">yes / no</text>
-      <rect class="bx" x="935" y="75" width="140" height="80" rx="6"/><text class="tsm" x="949" y="102">6 Send</text><text class="k" x="949" y="126">yes: sent</text><text class="k" x="949" y="145">no: not sent</text>
-      <path class="ln" d="M265,115 L284,115" marker-end="url(#ah)"/><path class="ln" d="M427,115 L446,115" marker-end="url(#ah)"/>
-      <path class="ln" d="M519,155 L519,235 L608,235" marker-end="url(#ah)"/>
-      <path class="ln" d="M681,270 L681,335 L770,335" marker-end="url(#ah)"/>
-      <path class="ln" d="M913,335 L1005,335 L1005,158" marker-end="url(#ah)"/>
+      <rect class="bx" x="773" y="300" width="140" height="70" rx="6" style="fill:#ffedd5;stroke:#ea580c;stroke-width:2.5"/><text class="tsm" x="787" y="328">5 Approve?</text><text class="k" x="787" y="352">yes / no</text>
+      <rect class="bx" x="935" y="75" width="140" height="80" rx="6" style="fill:#fff;stroke:#4338ca;stroke-width:2"/><text class="tsm" x="949" y="102">6 Send</text><text class="k" x="949" y="126">yes: sent</text><text class="k" x="949" y="145">no: not sent</text>
+      <path class="ln" d="M265,115 L284,115" marker-end="url(#ahi)" style="stroke:#4338ca"/><path class="ln" d="M427,115 L446,115" marker-end="url(#ahi)" style="stroke:#4338ca"/>
+      <path class="ln" d="M519,155 L519,235 L608,235" marker-end="url(#ahgr)" style="stroke:#16a34a"/>
+      <path class="ln" d="M681,270 L681,335 L770,335" marker-end="url(#aho)" style="stroke:#ea580c"/>
+      <path class="ln" d="M913,335 L1005,335 L1005,158" marker-end="url(#ahi)" style="stroke:#4338ca"/>
       <path class="ln acc" d="M1005,75 L1005,28 L357,28 L357,72" marker-end="url(#ahgr)"/>
       <text class="k" x="560" y="20" style="fill:var(--accent-ink)">repeat steps 2–6 for each of the 3 leads</text>
     </svg>
@@ -763,8 +770,12 @@
   <!-- 15 — Pause and think -->
   <section class="slide pause-slide" data-slide="15" data-rung="1">
     <div class="eyebrow">The journey · pause and think</div>
-    <div class="pause-mark">Pause and think</div>
+    <div class="pz-head"><div class="pause-mark">Pause and think</div><span class="pz-timer">⏱ 20 seconds of quiet</span></div>
     <div class="question">Think of one task in your department. <span class="hl">Which level does it really need?</span> What could go wrong one level higher?</div>
+    <div class="pz-levels">
+      <span class="pz r1"><b>1</b>Prompt</span><span class="pz r2"><b>2</b>Context</span><span class="pz r3"><b>3</b>Tools</span><span class="pz r4"><b>4</b>Workflows</span><span class="pz r5"><b>5</b>Agents</span>
+    </div>
+    <div class="pz-ex"><span>For example:</span> answering admission enquiries · drafting feedback on lab reports · scheduling exam rooms</div>
     <div class="pause-note">You don't need to reply. Keep the idea in mind. We use it on the "Monday" slide.</div>
   </section>
 
