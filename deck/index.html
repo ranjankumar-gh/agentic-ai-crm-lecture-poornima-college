@@ -573,30 +573,30 @@
     <figure class="dgfig">
     <svg class="dg big" viewBox="0 0 1100 400" role="img" aria-label="Your app reads the lead's history from the CRM and puts it in the context window with the request. Claude still makes one call and returns text.">
 
-      <rect class="bx soft" x="0" y="20" width="200" height="80" rx="6"/><text class="t" x="16" y="54">CRM database</text><text class="k" x="16" y="80">history table</text>
-      <path class="ln acc" d="M100,100 L100,176" marker-end="url(#ahi)"/>
-      <text class="k" x="112" y="124" style="fill:var(--accent-ink);font-weight:600">retrieve</text><text class="k" x="112" y="144">SELECT history</text><text class="k" x="112" y="162">lead = L-002</text>
-      <rect class="bx" x="0" y="180" width="200" height="80" rx="6"/><text class="t" x="16" y="214">Your app</text><text class="k" x="16" y="240">builds the context</text>
-      <rect class="bx soft" x="0" y="290" width="200" height="100" rx="6" style="stroke-dasharray:6 5"/><text class="tsm" x="14" y="318" style="fill:var(--accent-ink)">The "R" in RAG</text><text class="k" x="14" y="344">here: by lead ID</text><text class="k" x="14" y="368">RAG: by meaning</text>
-      <path class="ln" d="M200,220 L266,220" marker-end="url(#ah)"/>
+      <rect class="bx" x="0" y="20" width="200" height="80" rx="6" style="fill:rgba(234,88,12,.08);stroke:#ea580c"/><text class="t" x="16" y="54">CRM database</text><text class="k" x="16" y="80">history table</text>
+      <path class="ln" d="M100,100 L100,176" marker-end="url(#aho)" style="stroke:#ea580c"/>
+      <text class="k" x="112" y="124" style="fill:#c2410c;font-weight:600">retrieve</text><text class="k" x="112" y="144">SELECT history</text><text class="k" x="112" y="162">lead = L-002</text>
+      <rect class="bx grnl" x="0" y="180" width="200" height="80" rx="6"/><text class="t" x="16" y="214">Your app</text><text class="k" x="16" y="240">builds the context</text>
+      <rect class="bx" x="0" y="290" width="200" height="100" rx="6" style="stroke-dasharray:6 5;fill:rgba(234,88,12,.08);stroke:#ea580c"/><text class="tsm" x="14" y="318" style="fill:#c2410c">The "R" in RAG</text><text class="k" x="14" y="344">here: by lead ID</text><text class="k" x="14" y="368">RAG: by meaning</text>
+      <path class="ln grn" d="M200,220 L266,220" marker-end="url(#ahg)"/>
       <rect class="bx soft" x="270" y="10" width="450" height="380" rx="8"/>
       <text class="cap" x="290" y="40">Context window · 1 request</text>
-      <rect class="bx" x="290" y="54" width="410" height="56" rx="6"/><text class="k" x="306" y="74">system</text><text class="ks" x="306" y="100">You are a sales assistant.</text>
-      <rect class="bx" x="290" y="120" width="410" height="262" rx="6"/><text class="k" x="306" y="142">user</text>
+      <rect class="bx" x="290" y="54" width="410" height="56" rx="6" style="fill:rgba(67,56,202,.08);stroke:#4338ca"/><text class="k" x="306" y="74" style="fill:#3730a3;font-weight:600">system · the role</text><text class="ks" x="306" y="100">You are a sales assistant.</text>
+      <rect class="bx" x="290" y="120" width="410" height="262" rx="6" style="fill:rgba(37,99,235,.07);stroke:#2563eb"/><text class="k" x="306" y="142" style="fill:#1d4ed8;font-weight:600">user · the task + the facts</text>
       <text class="ks" x="306" y="168">Lead: Rajesh Sharma at Sharma Textiles</text>
       <text class="ks" x="306" y="192">Notes: Owner is keen but travelling.</text>
-      <rect class="bx" x="302" y="202" width="386" height="126" rx="6" style="stroke:var(--accent);stroke-width:3"/>
-      <text class="k" x="316" y="222" style="fill:var(--accent-ink);font-weight:600">History · from the CRM (new)</text>
+      <rect class="bx" x="302" y="202" width="386" height="126" rx="6" style="fill:#fff7ed;stroke:#ea580c;stroke-width:3"/>
+      <text class="k" x="316" y="222" style="fill:#c2410c;font-weight:600">History · from the CRM (new)</text>
       <text class="ks" x="316" y="248">20 Oct call: interested, 40 sales staff</text>
       <text class="ks" x="316" y="272">4 Nov email: sent proposal</text>
       <text class="ks" x="316" y="296">18 Nov call: asked for a trial;</text>
-      <text class="ks" x="316" y="318" style="fill:var(--accent-ink);font-weight:600">free 2-week pilot approved</text>
+      <text class="ks" x="316" y="318" style="fill:#c2410c;font-weight:600">free 2-week pilot approved</text>
       <text class="ks" x="306" y="360" style="fill:var(--ink);font-weight:600">Write a short follow-up … compelling offer.</text>
       <path class="ln acc" d="M720,200 L756,200" marker-end="url(#ahi)"/>
       <rect class="bx acc" x="760" y="155" width="160" height="90" rx="6"/><text class="tw" x="778" y="192">Claude</text><text class="sw" x="778" y="222">Sonnet 5.5</text>
-      <path class="ln" d="M920,200 L956,200" marker-end="url(#ah)"/>
+      <path class="ln grn" d="M920,200 L956,200" marker-end="url(#ahg)"/>
       <rect class="bx grnl" x="960" y="150" width="140" height="100" rx="6"/><text class="tsm" x="974" y="180">Text reply</text><text class="ks" x="974" y="206">uses the real</text><text class="ks" x="974" y="230">2-week pilot</text>
-      <rect class="bx dash" x="760" y="290" width="340" height="80" rx="6"/><text class="ks" x="778" y="322">Still 1 call, text only.</text><text class="ks" x="778" y="348">It cannot update the CRM.</text>
+      <rect class="bx dash" x="760" y="290" width="340" height="80" rx="6" style="fill:rgba(220,38,38,.05);stroke:#dc2626"/><text class="ks" x="778" y="322">Still 1 call, text only.</text><text class="ks" x="778" y="348">It cannot update the CRM.</text>
     </svg>
       <figcaption>Your code reads the lead's history from the CRM and adds it to the request. Same single call, but now the model has the facts.</figcaption>
     </figure>
