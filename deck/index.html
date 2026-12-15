@@ -362,7 +362,7 @@
   .rk i{ width:10px; height:10px; border-radius:50%; background:var(--c); } .rk code{ font:500 .72rem var(--font-mono); color:var(--ink-faint); } .rk b{ font:700 .84rem var(--font-mono); text-align:right; }
   .rk.top{ background:rgba(22,163,74,.12); } .rk.top b{ color:#15803d; }
   .rank-f{ margin-top:4px; font-size:.8rem; font-weight:600; color:#15803d; }
-  [data-slide="50"] .gloss{ font-size:1rem; gap:5px 40px; }
+  [data-slide="50"] .gloss{ font-size:.92rem; gap:4px 36px; line-height:1.28; } [data-slide="50"] .gloss div{ padding:2px 12px; } [data-slide="50"] .gloss div b{ font-size:.84rem; }
   [data-slide="14"] .dg.big{ max-width:860px; } [data-slide="14"] .dg .k{ font-size:13px; }
   .mcp-seq{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:10px; }
   .mq{ position:relative; border:1.5px solid var(--c); border-radius:10px; padding:7px 12px 8px 40px; background:color-mix(in srgb,var(--c) 7%,#fff); }
@@ -1592,6 +1592,8 @@ writing quality, drift over time.</pre>
       <div><b>Tool</b>A function the model can ask to use. Your code runs it.</div>
       <div><b>Action</b>What an agent does to change its environment. In an LLM agent, a tool call.</div>
       <div><b>MCP</b>Model Context Protocol: a standard way to connect tools to an agent (slide 14).</div>
+      <div><b>MCP server</b>Sits in front of a system (CRM, GitHub, files) and offers its tools over MCP. It runs them when asked.</div>
+      <div><b>MCP client</b>The part of an agent app that talks to MCP servers: lists their tools and calls them.</div>
       <div><b>Workflow</b>A fixed list of steps. The model does some of them.</div>
       <div><b>Agent / agent loop</b>A model in a loop that chooses its own next step until done.</div>
     </div>
