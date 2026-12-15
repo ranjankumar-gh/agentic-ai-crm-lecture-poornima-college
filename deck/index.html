@@ -143,6 +143,36 @@
   .terminal .cap{ display:block; font-size:.74em; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px; }
   pre.terminal{ white-space:pre-wrap; }
   .books{ margin-top:18px; }
+  .lv{ display:grid; grid-template-columns:1.12fr .88fr; gap:clamp(20px,3vw,40px); align-items:stretch; margin:4px 0 16px; }
+  .lv-k{ font:600 .8rem var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
+  .lv-k span{ font:400 .95rem var(--font-sans); letter-spacing:0; text-transform:none; color:var(--ink-faint); margin-left:6px; }
+  .pparts{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .ppart{ border-radius:8px; padding:8px 10px; border:1.5px solid; display:flex; flex-direction:column; gap:2px; }
+  .ppart b{ font:700 1.05rem var(--font-display); } .ppart small{ font-size:.85rem; line-height:1.3; color:var(--ink-dim); }
+  .ppart.q1{ background:rgba(124,58,237,.08); border-color:rgba(124,58,237,.4); } .ppart.q1 b{ color:#6d28d9; }
+  .ppart.q2{ background:rgba(67,56,202,.08); border-color:rgba(67,56,202,.4); } .ppart.q2 b{ color:#3730a3; }
+  .ppart.q3{ background:rgba(37,99,235,.08); border-color:rgba(37,99,235,.4); } .ppart.q3 b{ color:#1d4ed8; }
+  .ppart.q4{ background:rgba(22,163,74,.08); border-color:rgba(22,163,74,.4); } .ppart.q4 b{ color:#15803d; }
+  .ask{ background:#16131f; color:#f3f0fa; border-radius:10px; padding:12px 16px; font:500 1rem/1.45 var(--font-mono); }
+  .ask b{ color:#fbbf24; }
+  .result{ border-radius:12px; padding:14px 18px; border:1.5px solid; display:flex; flex-direction:column; gap:10px; }
+  .result small{ font-size:.92rem; color:var(--ink-dim); }
+  .result.bad{ background:rgba(220,38,38,.05); border-color:rgba(220,38,38,.35); } .result.bad .result-num b{ color:#dc2626; }
+  .result.good{ background:rgba(22,163,74,.06); border-color:rgba(22,163,74,.4); } .result.good .result-num b{ color:#15803d; }
+  .result-top{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+  .tagx{ font:500 .78rem var(--font-mono); color:var(--stop); }
+  .result-num{ display:flex; align-items:baseline; gap:12px; }
+  .result-num > b{ font:700 3rem/1 var(--font-display); } .result-num i{ font-style:normal; font-size:.5em; opacity:.6; }
+  .result-num span{ font-size:1.1rem; color:var(--ink); }
+  .out{ font:500 .95rem var(--font-mono); background:#fff; border:1.5px dashed var(--rule); border-radius:8px; padding:8px 12px; color:var(--ink); }
+  .result.bad .out{ color:#dc2626; border-color:rgba(220,38,38,.45); } .result.good .out{ color:#15803d; border-color:rgba(22,163,74,.45); }
+  .ctx{ border:1.5px solid var(--rule); border-radius:10px; overflow:hidden; background:#fff; }
+  .ctx-row{ display:grid; grid-template-columns:120px 1fr; gap:10px; padding:6px 12px; font-size:1rem; border-top:1px solid var(--rule); }
+  .ctx-row:first-child{ border-top:0; } .ctx-row span{ font:500 .82rem var(--font-mono); color:var(--ink-faint); padding-top:2px; }
+  .ctx-row.hot{ background:var(--accent-soft); box-shadow:inset 4px 0 0 var(--accent); } .ctx-row.hot b{ color:var(--accent-ink); }
+  .rag{ display:flex; gap:12px; align-items:flex-start; border-radius:10px; padding:10px 14px; background:rgba(234,88,12,.06); border:1.5px dashed rgba(234,88,12,.45); font-size:1rem; line-height:1.4; }
+  .rag > b{ flex:none; font:700 1rem var(--font-mono); color:#fff; background:#ea580c; border-radius:6px; padding:3px 8px; }
+  .rag small{ display:block; font-size:.88rem; color:var(--ink-dim); margin-top:2px; }
   .ex-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:2px 0 18px; }
   .ex-stat{ border-radius:10px; padding:10px 14px; display:flex; align-items:center; gap:12px; border:1.5px solid; }
   .ex-stat b{ font:700 clamp(1.5rem,2.4vw,2rem)/1 var(--font-display); white-space:nowrap; }
@@ -294,7 +324,7 @@
   .toc span{ font-family:var(--font-mono); color:var(--ink-faint); margin-right:10px; }
 
   @media (max-width:900px){
-    .ex-main,.about,.cols,.cols.wide-left,.cols.wide-right,.cards,.cards.three,.gloss,.toc{ grid-template-columns:1fr; }
+    .lv,.ex-main,.about,.cols,.cols.wide-left,.cols.wide-right,.cards,.cards.three,.gloss,.toc{ grid-template-columns:1fr; }
     html,body{ overflow:auto; } .lrow{ grid-template-columns:110px 1fr; }
   }
   @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } .eyebrow,h1.headline,h2.title,.subhead,.rung-hero,.kicker-row span{ opacity:1; transform:none; } }
@@ -460,15 +490,23 @@
     <div class="eyebrow">The journey · Level 1 of 5</div>
     <h2 class="title">Prompt engineering: ask clearly</h2>
     <div class="plain">The model only knows what you write in the prompt.</div>
-    <div class="cols top">
+    <div class="lv">
       <div class="stack">
-        <div class="row"><span class="tick">→</span><span class="label">Give a role, a task, a format and an example or two.<small>Many of you already do this in ChatGPT.</small></span></div>
-        <div class="row"><span class="tick">→</span><span class="label">The test: we paste a short note about lead L-002 and ask: <b>"Write a short follow-up email with a compelling offer."</b></span></div>
+        <div class="lv-k">A good prompt has four parts <span>many of you already do this in ChatGPT</span></div>
+        <div class="pparts">
+          <div class="ppart q1"><b>Role</b><small>"You are a sales assistant."</small></div>
+          <div class="ppart q2"><b>Task</b><small>"Write a follow-up email."</small></div>
+          <div class="ppart q3"><b>Format</b><small>"Short. Subject line first."</small></div>
+          <div class="ppart q4"><b>Examples</b><small>one or two good emails</small></div>
+        </div>
+        <div class="lv-k">The test <span>a short note about lead L-002, then:</span></div>
+        <div class="ask">"Write a short follow-up email with a <b>compelling offer</b>."</div>
       </div>
-      <div class="stack">
-        <a class="demo" href="#36"><b>▶ Demo 1</b><span>transcript · slide 36</span></a>
-        <div class="staged">Simple setup: the prompt has no real offer in it.</div>
-        <div class="row"><span class="tick no">✗</span><span class="label"><b>It left the offer blank in 10 of 10 runs</b><small>It wrote "[Offer, e.g. 15% off…]" and did not make up a discount (0 of 10). Tested before the talk with Sonnet 5.5.</small></span></div>
+      <div class="result bad">
+        <div class="result-top"><a class="demo" href="#36"><b>▶ Demo 1</b><span>transcript · slide 36</span></a><span class="tagx">simple setup: no real offer in the prompt</span></div>
+        <div class="result-num"><b>10<i>/10</i></b><span>runs left the offer <b>blank</b></span></div>
+        <div class="out">[Offer, e.g. 15% off…]</div>
+        <small>Made up a discount: 0 of 10. Tested before the talk with Sonnet 5.5.</small>
       </div>
     </div>
     <div class="callout stop" data-steps="1"><b>The problem:</b> with no facts, the model can only guess or leave a blank. A busy person may fill the blank with a discount nobody approved.</div>
@@ -481,22 +519,22 @@
     <figure class="dgfig">
     <svg class="dg big" viewBox="0 0 1100 380" role="img" aria-label="One request goes to Claude and one text reply comes back. The CRM database is not connected.">
 
-      <rect class="bx" x="0" y="150" width="180" height="80" rx="6"/><text class="t" x="18" y="184">Your app</text><text class="k" x="18" y="210">sends 1 request</text>
-      <path class="ln" d="M180,190 L236,190" marker-end="url(#ah)"/>
+      <rect class="bx grnl" x="0" y="150" width="180" height="80" rx="6"/><text class="t" x="18" y="184">Your app</text><text class="k" x="18" y="210">sends 1 request</text>
+      <path class="ln grn" d="M180,190 L236,190" marker-end="url(#ahg)"/>
       <rect class="bx soft" x="240" y="20" width="440" height="340" rx="8"/>
       <text class="cap" x="262" y="52">Request · messages.create</text>
-      <rect class="bx" x="262" y="70" width="396" height="76" rx="6"/><text class="k" x="280" y="96">system</text><text class="ks" x="280" y="126">You are a sales assistant.</text>
-      <rect class="bx" x="262" y="160" width="396" height="130" rx="6"/><text class="k" x="280" y="186">user</text>
+      <rect class="bx" x="262" y="70" width="396" height="76" rx="6" style="fill:rgba(67,56,202,.08);stroke:#4338ca"/><text class="k" x="280" y="96" style="fill:#3730a3;font-weight:600">system · the role</text><text class="ks" x="280" y="126">You are a sales assistant.</text>
+      <rect class="bx" x="262" y="160" width="396" height="130" rx="6" style="fill:rgba(37,99,235,.07);stroke:#2563eb"/><text class="k" x="280" y="186" style="fill:#1d4ed8;font-weight:600">user · the task</text>
       <text class="ks" x="280" y="214">Lead: Rajesh Sharma at Sharma Textiles</text>
       <text class="ks" x="280" y="240">Notes: Owner is keen but travelling.</text>
       <text class="ks" x="280" y="270" style="fill:var(--ink);font-weight:600">Write a short follow-up … compelling offer.</text>
       <text class="k" x="262" y="330" style="fill:var(--stop)">✗ no offer data · no history · no tools</text>
       <path class="ln acc" d="M680,190 L736,190" marker-end="url(#ahv)"/>
       <rect class="bx acc" x="740" y="145" width="170" height="90" rx="6"/><text class="tw" x="758" y="182">Claude</text><text class="sw" x="758" y="212">Sonnet 5.5</text>
-      <path class="ln" d="M910,190 L946,190" marker-end="url(#ah)"/>
+      <path class="ln red" d="M910,190 L946,190" marker-end="url(#ahr)"/>
       <rect class="bx redl" x="950" y="140" width="150" height="100" rx="6"/><text class="tsm" x="966" y="172">Text reply</text>
       <text class="k" x="966" y="200" style="fill:var(--stop)">[Offer, e.g.</text><text class="k" x="966" y="222" style="fill:var(--stop)">15% off…]</text>
-      <rect class="bx dash" x="740" y="285" width="360" height="72" rx="6"/><text class="tsm" x="758" y="316" style="fill:var(--ink-faint)">CRM history (the real offer)</text><text class="ks" x="758" y="342">not in the request</text>
+      <rect class="bx dash" x="740" y="285" width="360" height="72" rx="6" style="fill:rgba(234,88,12,.06);stroke:#ea580c"/><text class="tsm" x="758" y="316" style="fill:#c2410c">CRM history (the real offer)</text><text class="ks" x="758" y="342">not in the request</text>
     </svg>
       <figcaption>One stateless call. The model sees only the words in the request: a name and a short note, but no history, no memory, no actions.</figcaption>
     </figure>
@@ -508,15 +546,21 @@
     <div class="eyebrow">The journey · Level 2 of 5</div>
     <h2 class="title">Context engineering: give it the facts</h2>
     <div class="plain">Context is the information you give the model each time: history, documents, data.</div>
-    <div class="cols top">
+    <div class="lv">
       <div class="stack">
-        <div class="row"><span class="tick">→</span><span class="label">Same request, but now we also paste L-002's real history.</span></div>
-        <div class="row"><span class="tick">→</span><span class="label">The history says: <b>"free 2-week pilot approved by sales manager"</b>.<small>Good facts help more than clever wording.</small></span></div>
-        <div class="row"><span class="tick">→</span><span class="label">Too many facts to paste? Your code first <b>searches</b> for the relevant ones, then adds them. That is <b>RAG</b> (retrieval-augmented generation).<small>Here we look up one lead by its ID. RAG usually searches documents by meaning.</small></span></div>
+        <div class="lv-k">Same request + L-002's history <span>good facts beat clever wording</span></div>
+        <div class="ctx">
+          <div class="ctx-row"><span>20 Oct · call</span><div>Interested, 40 sales staff</div></div>
+          <div class="ctx-row"><span>4 Nov · email</span><div>Sent proposal</div></div>
+          <div class="ctx-row hot"><span>18 Nov · call</span><div>Asked for a trial: <b>free 2-week pilot approved by sales manager</b></div></div>
+        </div>
+        <div class="rag"><b>RAG</b><div>Too many facts to paste? Your code first <b>searches</b> for the relevant ones, then adds them: <b>retrieval-augmented generation</b>.<small>Here: one lead, by its ID. RAG usually searches by meaning.</small></div></div>
       </div>
-      <div class="stack">
-        <a class="demo" href="#37"><b>▶ Demo 2</b><span>transcript · slide 37</span></a>
-        <div class="row"><span class="tick yes">✓</span><span class="label"><b>It offered the real pilot, and no discount, in 10 of 10 runs</b><small>Tested before the talk with Sonnet 5.5.</small></span></div>
+      <div class="result good">
+        <div class="result-top"><a class="demo" href="#37"><b>▶ Demo 2</b><span>transcript · slide 37</span></a></div>
+        <div class="result-num"><b>10<i>/10</i></b><span>runs offered the <b>real pilot</b></span></div>
+        <div class="out">free 2-week pilot ✓ · no discount ✓</div>
+        <small>Tested before the talk with Sonnet 5.5.</small>
       </div>
     </div>
     <div class="callout stop" data-steps="1"><b>The problem:</b> it can only write. A person still has to send the email, create the task and update the CRM.</div>
